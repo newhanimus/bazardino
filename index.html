@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazardino: buy, sell and discover, with honest AI reviews</title>
+<meta name="description" content="Bazardino is a friendly worldwide marketplace. Pick your country, discover trending products, sell what you don't need, and read honest AI reviews before you buy.">
+<meta property="og:title" content="Bazardino">
+<meta property="og:description" content="The friendly bazaar: trending products, local listings and honest AI reviews, in your country.">
+<meta property="og:image" content="assets/logo.svg">
+<meta name="theme-color" content="#e8562a">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="./" aria-label="Bazardino home">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <span>Bazardino</span>
+    </a>
+    <div class="topacts">
+      <button class="pillbtn" id="countryBtn" type="button" aria-haspopup="dialog"><span id="countryFlag">🌍</span> <span id="countryName">Country</span></button>
+      <label class="langwrap"><span class="sr" data-t="language">Language</span>
+        <select id="lang" aria-label="Language">
+          <option value="en">EN</option><option value="fr">FR</option><option value="ar">عربي</option>
+        </select>
+      </label>
+      <button class="iconbtn" id="savedBtn" type="button" aria-pressed="false" title="Saved">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.2 5 6.7 5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.5 0 5.5 3.6 4.2 6.8C19.5 16.4 12 21 12 21z"/></svg>
+        <span id="savedCount">0</span>
+      </button>
+      <button class="sellbtn" id="sellBtn" type="button" data-t="sell">Sell an item</button>
+    </div>
+  </div>
+  <form class="wrap search" id="searchForm" role="search">
+    <select id="catSel" aria-label="Category"></select>
+    <input id="q" type="search" autocomplete="off" data-tp="searchPh" placeholder="Search products and listings">
+    <button type="submit" data-t="search">Search</button>
+  </form>
+  <nav class="wrap cats" id="cats" aria-label="Categories"></nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap heroin">
+      <div>
+        <p class="kicker" id="heroKicker"></p>
+        <h1 id="heroTitle">The friendly bazaar</h1>
+        <p class="lead" data-t="heroSub">Find trending products, sell what you don't need, and get an honest AI opinion before you buy.</p>
+        <div class="herobtns">
+          <a class="btn primary" href="#local" data-t="browse">Browse listings</a>
+          <button class="btn ghost" type="button" id="heroSell" data-t="sellFree">Sell for free</button>
+        </div>
+        <ul class="heropoints">
+          <li data-t="p1">Honest AI review on every product</li>
+          <li data-t="p2">Listings checked before they go live</li>
+          <li data-t="p3">Free to post, in 40+ countries</li>
+        </ul>
+      </div>
+      <img class="heroimg" src="assets/logo.svg" alt="Bazardino the dino at his market stall" width="360" height="360">
+    </div>
+  </section>
+
+  <section class="band" id="deals">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="dealsTitle">Trending</h2>
+        <p class="mute" id="dealsNote"></p>
+      </div>
+      <div class="grid" id="dealsGrid"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="local">
+    <div class="wrap">
+      <div class="sechead">
+        <h2 id="localTitle">Local listings</h2>
+        <div class="filters">
+          <select id="fCond" aria-label="Condition"></select>
+          <input id="fMin" type="number" inputmode="numeric" min="0" data-tp="min" placeholder="Min price" aria-label="Min price">
+          <input id="fMax" type="number" inputmode="numeric" min="0" data-tp="max" placeholder="Max price" aria-label="Max price">
+          <select id="fSort" aria-label="Sort"></select>
+        </div>
+      </div>
+      <div class="grid" id="localGrid"></div>
+      <div class="empty" id="localEmpty" hidden>
+        <img src="assets/logo.svg" alt="" width="120" height="120">
+        <p id="localEmptyText"></p>
+        <button class="btn primary" type="button" id="emptySell" data-t="sellFree">Sell for free</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band trust">
+    <div class="wrap trustgrid">
+      <div><h3 data-t="t1h">Honest, not hype</h3><p data-t="t1p">Our AI lists the good, the bad and who should skip it. No fake stars, no paid praise.</p></div>
+      <div><h3 data-t="t2h">Stay safe</h3><p data-t="t2p">Meet in a public place, check the item before paying, and never send money in advance.</p></div>
+      <div><h3 data-t="t3h">Made for your country</h3><p data-t="t3p">Local prices in your currency, local sellers, and the right online store for where you live.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap footin">
+    <div class="brand small"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Bazardino</span></div>
+    <p data-t="disclosure">As an Amazon Associate, Bazardino may earn from qualifying purchases. Prices and availability are shown on the store's site.</p>
+    <p class="mute" data-t="aiNote">AI reviews are written from public product information, not hands-on testing. Always check the details yourself.</p>
+    <p class="mute"><a id="reportLink" href="#" data-t="report">Report a listing</a> · <a id="repoLink" href="#">GitHub</a> · © <span id="yr"></span> Bazardino</p>
+  </div>
+</footer>
+
+<dialog id="countryDlg" aria-labelledby="countryDlgTitle">
+  <div class="dlghead"><h2 id="countryDlgTitle" data-t="chooseCountry">Choose your country</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <input id="countrySearch" type="search" data-tp="searchCountry" placeholder="Search countries" autocomplete="off">
+  <div class="countrylist" id="countryList"></div>
+</dialog>
+
+<dialog id="itemDlg" aria-labelledby="itemTitle">
+  <div class="dlghead"><h2 id="itemTitle"></h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="itemBody"></div>
+</dialog>
+
+<dialog id="sellDlg" aria-labelledby="sellTitle">
+  <div class="dlghead"><h2 id="sellTitle" data-t="sell">Sell an item</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <form id="sellForm" class="sellform">
+    <label><span data-t="fTitle">What are you selling?</span><input id="sTitle" required maxlength="80"></label>
+    <div class="two">
+      <label><span data-t="fCat">Category</span><select id="sCat"></select></label>
+      <label><span data-t="condition">Condition</span><select id="sCond"></select></label>
+    </div>
+    <div class="two">
+      <label><span id="sPriceLabel">Price</span><input id="sPrice" type="number" min="0" step="any" inputmode="decimal" required></label>
+      <label><span data-t="fCity">City</span><input id="sCity" required maxlength="60"></label>
+    </div>
+    <label><span data-t="fDesc">Description</span><textarea id="sDesc" rows="4" maxlength="1500" required></textarea></label>
+    <label><span data-t="fContact">How buyers reach you (phone, WhatsApp or email)</span><input id="sContact" required maxlength="120"></label>
+    <p class="note" data-t="sellHow">Next, you'll add photos and post on GitHub (a free account). We check each listing, then publish it with an honest AI buyer's check. Your contact details will be public.</p>
+    <button class="btn primary wide" type="submit" data-t="sellGo">Continue to add photos and post</button>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

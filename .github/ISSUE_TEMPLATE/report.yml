@@ -1,0 +1,18 @@
+name: Report a listing
+description: Tell us about a scam, a wrong listing or something unsafe.
+title: "Report: "
+labels: ["report"]
+body:
+  - type: input
+    id: listing
+    attributes:
+      label: Listing
+      description: The listing title or number
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What's wrong?
+    validations:
+      required: true

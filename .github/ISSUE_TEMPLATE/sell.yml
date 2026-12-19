@@ -1,0 +1,84 @@
+name: Sell an item on Bazardino
+description: Post a listing. We check it, then publish it on the site with an honest AI buyer's check.
+title: "[Sell] "
+labels: ["listing"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for selling on Bazardino! Most fields are already filled in from the site.
+        **Add photos below** (drag and drop them into the Photos box), then press **Create**.
+        Your contact details will be public on the site. Never ask buyers for money in advance.
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      description: What are you selling?
+    validations:
+      required: true
+  - type: input
+    id: country
+    attributes:
+      label: Country code
+      description: Two letters, for example DZ, FR, US
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: City
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: Category
+      description: "One of: tech, home, fashion, beauty, kids, auto, sports, realestate, services, other"
+    validations:
+      required: true
+  - type: input
+    id: condition
+    attributes:
+      label: Condition
+      description: "One of: new, likeNew, used, forParts"
+    validations:
+      required: true
+  - type: input
+    id: price
+    attributes:
+      label: Price
+      description: Numbers only
+    validations:
+      required: true
+  - type: input
+    id: currency
+    attributes:
+      label: Currency
+      description: Three letters, for example DZD, EUR, USD
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: Photos
+      description: Drag and drop up to 6 photos here.
+  - type: input
+    id: contact
+    attributes:
+      label: Contact
+      description: Phone, WhatsApp or email. This will be shown publicly.
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: This item is mine to sell, legal in my country, and described honestly.
+          required: true

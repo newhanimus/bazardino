@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="t">
+  <title id="t">Bazardino: a cute dinosaur running a market stall</title>
+  <circle cx="100" cy="100" r="98" fill="#fff1d6"/>
+  <!-- stall posts -->
+  <rect x="30" y="58" width="9" height="118" rx="3" fill="#8a4b2a"/>
+  <rect x="161" y="58" width="9" height="118" rx="3" fill="#8a4b2a"/>
+  <!-- awning -->
+  <g>
+    <rect x="18" y="34" width="164" height="30" rx="6" fill="#e8562a"/>
+    <rect x="38.5" y="34" width="20.5" height="30" fill="#fff6e6"/>
+    <rect x="79.5" y="34" width="20.5" height="30" fill="#fff6e6"/>
+    <rect x="120.5" y="34" width="20.5" height="30" fill="#fff6e6"/>
+    <rect x="161.5" y="34" width="20.5" height="30" fill="#fff6e6"/>
+    <g fill="#e8562a">
+      <circle cx="28.25" cy="64" r="10.25"/><circle cx="69.25" cy="64" r="10.25"/><circle cx="110.25" cy="64" r="10.25"/><circle cx="151.25" cy="64" r="10.25"/>
+    </g>
+    <g fill="#fff6e6">
+      <circle cx="48.75" cy="64" r="10.25"/><circle cx="89.75" cy="64" r="10.25"/><circle cx="130.75" cy="64" r="10.25"/><circle cx="171.75" cy="64" r="10.25"/>
+    </g>
+    <path d="M100 18 l8 16 h-16z" fill="#f5b83d"/>
+  </g>
+  <!-- dino -->
+  <g>
+    <path d="M64 118 q-6 -18 6 -30 q-4 14 8 22z" fill="#2f9e5e"/>
+    <ellipse cx="100" cy="140" rx="40" ry="34" fill="#4cbf7a"/>
+    <path d="M78 74 l7 -12 l6 11 l6 -13 l6 13 l7 -11 l5 13z" fill="#2f9e5e"/>
+    <circle cx="100" cy="102" r="31" fill="#4cbf7a"/>
+    <ellipse cx="96" cy="118" rx="22" ry="12" fill="#8fe0ad"/>
+    <circle cx="110" cy="96" r="10" fill="#fff"/>
+    <circle cx="112" cy="97" r="6" fill="#1d2433"/>
+    <circle cx="114" cy="94.5" r="2" fill="#fff"/>
+    <circle cx="86" cy="96" r="7" fill="#fff"/>
+    <circle cx="87.5" cy="97" r="4.2" fill="#1d2433"/>
+    <circle cx="89" cy="95.3" r="1.4" fill="#fff"/>
+    <ellipse cx="122" cy="110" rx="6" ry="3.5" fill="#ff9aa2" opacity=".8"/>
+    <ellipse cx="76" cy="110" rx="5" ry="3" fill="#ff9aa2" opacity=".8"/>
+    <path d="M90 117 q8 8 16 0" fill="none" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+    <!-- arm holding a coin -->
+    <path d="M128 132 q14 -6 16 -18" fill="none" stroke="#4cbf7a" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="145" cy="110" r="8" fill="#f5b83d" stroke="#c98a12" stroke-width="2"/>
+  </g>
+  <!-- counter with goods -->
+  <rect x="22" y="148" width="156" height="34" rx="7" fill="#b8642f"/>
+  <rect x="18" y="144" width="164" height="10" rx="5" fill="#d98a4e"/>
+  <path d="M40 144 q-2 -16 9 -18 q11 2 9 18z" fill="#3b6fd8"/>
+  <rect x="44" y="122" width="10" height="6" rx="2" fill="#2c55b0"/>
+  <rect x="140" y="130" width="26" height="14" rx="3" fill="#f5b83d"/>
+  <rect x="146" y="124" width="14" height="8" rx="2" fill="#e8562a"/>
+  <g stroke="#8a4b2a" stroke-width="2" opacity=".5"><line x1="40" y1="166" x2="160" y2="166"/></g>
+</svg>
