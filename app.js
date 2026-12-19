@@ -41,7 +41,7 @@
       sellGo: "Continue to add photos and post", opening: "Opening the posting page…",
       cat_tech: "Phones & tech", cat_home: "Home & kitchen", cat_fashion: "Fashion", cat_beauty: "Beauty", cat_kids: "Kids & toys",
       cat_auto: "Cars & parts", cat_sports: "Sports", cat_realestate: "Real estate", cat_services: "Services", cat_other: "Other",
-      dealTag: "Trending", localTag: "Local"
+      dealTag: "Trending", localTag: "Local", fullPage: "Open the full review page"
     },
     fr: {
       skip: "Aller au contenu", language: "Langue", sell: "Vendre", sellFree: "Vendre gratuitement", search: "Rechercher",
@@ -72,7 +72,7 @@
       sellGo: "Continuer : photos et publication", opening: "Ouverture de la page de publication…",
       cat_tech: "Téléphones & tech", cat_home: "Maison & cuisine", cat_fashion: "Mode", cat_beauty: "Beauté", cat_kids: "Enfants & jouets",
       cat_auto: "Auto & pièces", cat_sports: "Sport", cat_realestate: "Immobilier", cat_services: "Services", cat_other: "Autre",
-      dealTag: "Tendance", localTag: "Local"
+      dealTag: "Tendance", localTag: "Local", fullPage: "Ouvrir la page de l'avis complet"
     },
     ar: {
       skip: "انتقل إلى المحتوى", language: "اللغة", sell: "بِع منتجًا", sellFree: "بِع مجانًا", search: "بحث",
@@ -103,7 +103,7 @@
       sellGo: "متابعة: إضافة الصور والنشر", opening: "جارٍ فتح صفحة النشر…",
       cat_tech: "هواتف وتقنية", cat_home: "المنزل والمطبخ", cat_fashion: "أزياء", cat_beauty: "تجميل", cat_kids: "أطفال وألعاب",
       cat_auto: "سيارات وقطع", cat_sports: "رياضة", cat_realestate: "عقارات", cat_services: "خدمات", cat_other: "أخرى",
-      dealTag: "رائج", localTag: "محلي"
+      dealTag: "رائج", localTag: "محلي", fullPage: "افتح صفحة المراجعة الكاملة"
     }
   };
 
@@ -250,7 +250,7 @@
         <div class="sig">${esc(L(p.signal))}</div>
         <div class="cacts">
           <button type="button" class="read" data-open="${esc(key)}">${esc(t("read"))}</button>
-          <a class="shop" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener">${esc(storeName(c.amz))}</a>
+          <a class="shop" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(storeName(c.amz))}</a>
         </div>
       </div></article>`;
   }
@@ -301,7 +301,8 @@
           <div><div class="lbl">${esc(t("skipIf"))}</div><p style="margin:2px 0 0">${esc(L(r.skipIf))}</p></div></div>
           <p class="note">${esc(t("aiNote"))}</p>
         </section>
-        <a class="btn primary wide" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>
+        <a class="btn primary wide" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>
+        <a class="note" href="${S.lang === "en" ? "" : "/" + S.lang}/p/${esc(p.id)}/">${esc(t("fullPage"))}</a>
         <p class="note">${esc(t("disclosure"))}</p>`;
     } else {
       const x = S.listings.find((y) => y.id === id); if (!x) return;
