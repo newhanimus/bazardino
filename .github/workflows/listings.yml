@@ -17,7 +17,7 @@ concurrency:
 jobs:
   update:
     if: >-
-      contains(github.event.issue.labels.*.name, 'listing') &&
+      (contains(github.event.issue.labels.*.name, 'listing') || startsWith(github.event.issue.title, '[Sell]')) &&
       (github.event.label.name == 'approved' || github.event.label.name == 'remove')
     runs-on: ubuntu-latest
     steps:

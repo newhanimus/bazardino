@@ -1,0 +1,23 @@
+name: Create listing labels
+
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/labels.yml"]
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create listing  --repo "$REPO" --color 2f9e5e --description "A seller's listing" --force
+          gh label create approved --repo "$REPO" --color f5b83d --description "Publish this listing on the site" --force
+          gh label create remove   --repo "$REPO" --color e8562a --description "Take this listing down" --force
+          gh label create report   --repo "$REPO" --color 9a2c0b --description "A report about a listing" --force
