@@ -18,7 +18,7 @@ The friendly worldwide bazaar: pick your country, discover trending products, se
 
 ## One-time setup
 
-1. **Hosting:** `.github/workflows/deploy.yml` deploys every change to Firebase Hosting. It needs the repository variable `FIREBASE_PROJECT_ID` and the secret `FIREBASE_SERVICE_ACCOUNT` (a Firebase service account key, as JSON).
+1. **Hosting:** `.github/workflows/deploy.yml` deploys every change to Firebase Hosting (project `bazardino-6d1c4`). It signs in with Workload Identity Federation, so no key or secret is stored; `scripts/setup-firebase.sh` is the one-time setup that was run in Cloud Shell.
 2. **Turn on AI reviews for listings (optional):** Settings → Secrets and variables → Actions → New repository secret → Name `ANTHROPIC_API_KEY`, value: your key from console.anthropic.com. Without it, listings are published without the AI check.
 3. **Earn from Amazon links:** once Amazon Associates approves you, open `config.js` and put your tracking ID next to each store, for example `"amazon.com": "yourname-20"`.
 
