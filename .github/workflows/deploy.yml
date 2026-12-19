@@ -36,4 +36,4 @@ jobs:
       - name: Build pages
         run: node scripts/build.mjs
       - name: Deploy
-        run: npx -y firebase-tools@latest deploy --only hosting --project bazardino-6d1c4 --non-interactive
+        run: npx -y firebase-tools@latest deploy --only hosting,firestore:rules --project bazardino-6d1c4 --non-interactive

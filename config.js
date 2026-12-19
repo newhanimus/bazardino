@@ -3,6 +3,16 @@ window.BAZARDINO = {
   // GitHub repository that holds the listings (owner/name).
   repo: "newhanimus/bazardino",
 
+  // Firebase web settings (public by design; access is controlled by firestore.rules).
+  firebase: {
+    apiKey: "AIzaSyCdx31jKomOvF8QcXMLvNvVsUv1c-apj0c",
+    authDomain: "bazardino-6d1c4.firebaseapp.com",
+    projectId: "bazardino-6d1c4",
+    appId: "1:625007438776:web:c2a94a58824391b0227d4d",
+    storageBucket: "bazardino-6d1c4.firebasestorage.app",
+    messagingSenderId: "625007438776"
+  },
+
   // Your Amazon Associates tracking IDs, one per Amazon store.
   // Leave "" until Amazon approves you. Example: "amazon.com": "bazardino-20"
   amazonTags: {
