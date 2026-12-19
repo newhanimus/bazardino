@@ -12,7 +12,7 @@ if (CFG.recaptchaSiteKey) {
   try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(CFG.recaptchaSiteKey), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn(e); }
 }
 const auth = getAuth(app), db = getFirestore(app), ai = getAI(app, { backend: new GoogleAIBackend() });
-const MODELS = CFG.aiModels || ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+const MODELS = CFG.aiModels || ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
 const CATS = ["tech", "home", "fashion", "beauty", "kids", "auto", "sports", "realestate", "services", "other"];
 const CONDS = ["new", "likeNew", "used", "forParts"];
 
