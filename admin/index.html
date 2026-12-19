@@ -80,7 +80,7 @@ td.n{text-align:right;font-weight:800}
    <div class="kpis">
     <div class="kpi"><b id="kToday">0</b><span>clicks today</span></div>
     <div class="kpi"><b id="k7">0</b><span>clicks, last 7 days</span></div>
-    <div class="kpi"><b id="kPending">0</b><span>listings waiting for you</span></div>
+    <div class="kpi"><b id="kPending">0</b><span>live listings</span></div>
     <div class="kpi"><b id="kAll">$0</b><span>earned all time</span></div>
    </div>
   </div>
@@ -116,9 +116,9 @@ td.n{text-align:right;font-weight:800}
   </section>
 
   <section class="card">
-   <h2>Waiting for your OK</h2>
+   <h2>Newest listings</h2>
    <div id="pending"><p class="mute">Loading…</p></div>
-   <p class="note">Approve a listing by adding the label <b>approved</b> on GitHub. It goes live with its AI check in about a minute.</p>
+   <p class="note">Sellers' listings go live as soon as the AI writes them. Remove anything that breaks the rules here.</p>
   </section>
 
   <section class="card">
@@ -148,7 +148,7 @@ td.n{text-align:right;font-weight:800}
    <h2>Shortcuts</h2>
    <div class="links">
     <a href="https://affiliate-program.amazon.com/home/reports" target="_blank" rel="noopener">Amazon reports</a>
-    <a href="https://github.com/newhanimus/bazardino/issues?q=is%3Aopen+label%3Alisting" target="_blank" rel="noopener">Listings on GitHub</a>
+    <a href="https://github.com/newhanimus/bazardino/issues?q=is%3Aopen+label%3Areport" target="_blank" rel="noopener">Reports from visitors</a>
     <a href="https://github.com/newhanimus/bazardino/blob/main/config.js" target="_blank" rel="noopener">Amazon tracking IDs</a>
     <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>
     <a href="https://console.firebase.google.com/project/bazardino-6d1c4/overview" target="_blank" rel="noopener">Firebase</a>
@@ -161,9 +161,9 @@ td.n{text-align:right;font-weight:800}
 
 <script src="/config.js"></script>
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, collection, query, where, orderBy, getDocs, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -255,13 +255,18 @@ $("earnForm").onsubmit = async (e) => {
 
 async function paintPending() {
   try {
-    const r = await fetch("https://api.github.com/repos/newhanimus/bazardino/issues?labels=listing&state=open&per_page=50");
-    const all = r.ok ? await r.json() : [];
-    const waiting = all.filter((i) => !(i.labels || []).some((l) => l.name === "approved"));
-    $("kPending").textContent = waiting.length;
-    $("pending").innerHTML = waiting.length ? `<table><tbody>${waiting.map((i) => `<tr><td><a href="${esc(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a></td><td class="mute">${esc(i.created_at.slice(0, 10))}</td></tr>`).join("")}</tbody></table>` : `<p class="mute">Nothing waiting. New listings show up here.</p>`;
-  } catch { $("pending").innerHTML = `<p class="mute">Couldn't reach GitHub right now.</p>`; }
+    const snap = await getDocs(query(collection(db, "listings"), orderBy("createdAt", "desc"), limit(30)));
+    const rows = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    $("kPending").textContent = rows.filter((r) => r.status === "live").length + (rows.length === 30 ? "+" : "");
+    $("pending").innerHTML = rows.length ? `<table><tbody>${rows.map((r) => `<tr><td>${esc(r.title)}<div class="note">${esc(r.city)}, ${esc(r.country)} · ${esc(r.price)} ${esc(r.currency)}</div></td><td><button type="button" data-rm="${esc(r.id)}" style="min-height:36px">Remove</button></td></tr>`).join("")}</tbody></table>` : `<p class="mute">No listings yet. They appear here as soon as sellers post.</p>`;
+  } catch (e) { $("pending").innerHTML = `<p class="mute">Couldn't load listings (${esc(e.code || "")}).</p>`; }
 }
+$("pending").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-rm]"); if (!b) return;
+  b.disabled = true;
+  try { for (let i = 0; i < 3; i++) await deleteDoc(doc(db, "listings", b.dataset.rm, "photos", String(i))).catch(() => {}); await deleteDoc(doc(db, "listings", b.dataset.rm)); toast("Removed"); paintPending(); }
+  catch (er) { b.disabled = false; toast("Couldn't remove: " + er.code); }
+});
 
 function paintSettings() {
   const tg = (id, v) => $(id).setAttribute("aria-checked", String(!!v));

@@ -1,13 +1,10 @@
 name: Deploy to Firebase Hosting
 
-# Runs on every change to main, and again after a listing is published or removed.
+# Runs on every change to main.
 # Signs in to Google with Workload Identity Federation: no key file or secret is stored.
 on:
   push:
     branches: [main]
-  workflow_run:
-    workflows: ["Publish or remove listings"]
-    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,7 +17,6 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

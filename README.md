@@ -10,11 +10,8 @@ The friendly worldwide bazaar: pick your country, discover trending products, se
 | --- | --- |
 | `index.html`, `styles.css`, `app.js` | The website (no build step). English, French and Arabic, 50 countries. |
 | `config.js` | Your settings: put your Amazon Associates tracking IDs here. |
-| `data/products.json` | Trending products and their honest AI reviews. |
-| `data/listings.json` | Sellers' listings. Updated automatically, don't edit by hand unless removing something. |
-| `.github/ISSUE_TEMPLATE/sell.yml` | The "Sell an item" form sellers fill in. |
-| `.github/workflows/listings.yml` | Publishes or removes listings when you add a label. |
-| `scripts/listing.mjs` | Turns a listing into site data and writes its AI buyer's check. |
+| `data/products.json` | Trending products and their AI-written sales copy. |
+| `sell.js` | The AI sell flow (Firebase Auth, Firestore, App Check, AI Logic). |
 
 ## One-time setup
 
@@ -24,9 +21,7 @@ The friendly worldwide bazaar: pick your country, discover trending products, se
 
 ## How selling works
 
-1. A seller taps **Sell an item** on the site. The form opens on GitHub with their details already filled in; they add photos and press Create.
-2. You get a notification. Check the listing, then add the label **approved**.
-3. The workflow publishes it on the site with an AI buyer's check and tells the seller it's live.
-4. When it's sold, or if it breaks the rules, add the label **remove** and it's taken down.
-
-Reports from the "Report a listing" link arrive as issues with the label **report**.
+1. A seller taps **Sell an item**, signs in with Google and describes the item in one sentence (plus up to 3 photos).
+2. Gemini (Firebase AI Logic) writes the title, description, highlights, category and price, and refuses prohibited items.
+3. The seller checks it and publishes. The listing is stored in Firestore and appears on the site at once.
+4. Sellers remove their own listings from "My listings"; you can remove any listing from the dashboard at /admin.

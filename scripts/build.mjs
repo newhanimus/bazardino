@@ -12,25 +12,24 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "config.js", "track.js", "assets", "data", "admin"]) {
+for (const f of ["index.html", "styles.css", "app.js", "sell.js", "config.js", "track.js", "assets", "data", "admin"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LANGS = {
-  en: { dir: "ltr", prefix: "", store: "amazon.com", t: { title: "{name}: honest review", see: "See price on Amazon", pros: "What's good", cons: "Watch out for", best: "Best for", skip: "Skip if", verdict: "Our verdict", worth: "Worth it", depends: "Depends on you", skipv: "Skip it", why: "Why it's trending", home: "All trending products", ai: "This review was written by AI from public product information, not hands-on testing. Always check the details yourself.", disc: "As an Amazon Associate, Bazardino may earn from qualifying purchases.", more: "More honest reviews" } },
-  fr: { dir: "ltr", prefix: "/fr", store: "amazon.fr", t: { title: "{name} : avis honnête", see: "Voir le prix sur Amazon", pros: "Les points forts", cons: "À surveiller", best: "Idéal pour", skip: "À éviter si", verdict: "Notre verdict", worth: "Ça vaut le coup", depends: "Ça dépend de vous", skipv: "À éviter", why: "Pourquoi c'est tendance", home: "Tous les produits tendance", ai: "Cet avis a été rédigé par une IA à partir d'informations publiques, sans test en main. Vérifiez toujours les détails.", disc: "En tant que Partenaire Amazon, Bazardino peut percevoir une commission sur les achats remplissant les conditions requises.", more: "Autres avis honnêtes" } },
-  ar: { dir: "rtl", prefix: "/ar", store: "amazon.sa", t: { title: "{name}: مراجعة صادقة", see: "اعرض السعر على أمازون", pros: "المزايا", cons: "انتبه إلى", best: "مناسب لـ", skip: "تجنّبه إذا", verdict: "رأينا", worth: "يستحق الشراء", depends: "حسب احتياجك", skipv: "لا ننصح به", why: "لماذا هو رائج", home: "كل المنتجات الرائجة", ai: "كُتبت هذه المراجعة بالذكاء الاصطناعي من معلومات عامة وليس من تجربة فعلية. تحقق دائمًا من التفاصيل.", disc: "بصفته شريكًا في برنامج أمازون، قد يحصل بازاردينو على عمولة من المشتريات المؤهلة.", more: "مراجعات صادقة أخرى" } }
+  en: { dir: "ltr", prefix: "", store: "amazon.com", t: { title: "{name}: why everyone wants it", see: "See price on Amazon", pros: "Highlights", best: "Perfect for", tag: "Trending now", why: "Why it's trending", home: "All trending products", ai: "Product descriptions are written with AI. Check the details and price on the store before you buy.", disc: "As an Amazon Associate, Bazardino may earn from qualifying purchases.", more: "More trending products" } },
+  fr: { dir: "ltr", prefix: "/fr", store: "amazon.fr", t: { title: "{name} : pourquoi tout le monde le veut", see: "Voir le prix sur Amazon", pros: "Points forts", best: "Idéal pour", tag: "Tendance du moment", why: "Pourquoi c'est tendance", home: "Tous les produits tendance", ai: "Les descriptions sont rédigées avec l'IA. Vérifiez les détails et le prix sur la boutique avant d'acheter.", disc: "En tant que Partenaire Amazon, Bazardino peut percevoir une commission sur les achats remplissant les conditions requises.", more: "Autres produits tendance" } },
+  ar: { dir: "rtl", prefix: "/ar", store: "amazon.sa", t: { title: "{name}: لماذا يريده الجميع", see: "اعرض السعر على أمازون", pros: "المزايا", best: "مثالي لـ", tag: "رائج الآن", why: "لماذا هو رائج", home: "كل المنتجات الرائجة", ai: "تُكتب أوصاف المنتجات بالذكاء الاصطناعي. تحقق من التفاصيل والسعر في المتجر قبل الشراء.", disc: "بصفته شريكًا في برنامج أمازون، قد يحصل بازاردينو على عمولة من المشتريات المؤهلة.", more: "منتجات رائجة أخرى" } }
 };
 const urlFor = (lang, id) => `${LANGS[lang].prefix}/p/${id}/`;
 const amazon = (store, q) => { const tag = (CFG.amazonTags || {})[store]; return `https://www.${store}/s?k=${encodeURIComponent(q)}${tag ? "&tag=" + encodeURIComponent(tag) : ""}`; };
 const pick = (o, l) => (o && typeof o === "object" ? (o[l] ?? o.en) : o);
 
 function page(p, lang) {
-  const L = LANGS[lang], t = L.t, r = p.review || {};
-  const name = pick(p.name, lang), summary = pick(r.summary, lang);
+  const L = LANGS[lang], t = L.t, r = p.sell || {};
+  const name = pick(p.name, lang), summary = pick(r.pitch, lang);
   const title = t.title.replace("{name}", name);
-  const verdict = t[r.verdict === "skip" ? "skipv" : r.verdict === "depends" ? "depends" : "worth"];
   const li = (a) => (pick(a, lang) || []).map((s) => `<li>${esc(s)}</li>`).join("");
   const alts = Object.keys(LANGS).map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${urlFor(l, p.id)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${SITE}${urlFor("en", p.id)}">`;
   const others = products.filter((x) => x.id !== p.id).slice(0, 6).map((x) => `<li><a href="${urlFor(lang, x.id)}">${esc(pick(x.name, lang))}</a></li>`).join("");
@@ -68,15 +67,13 @@ ${alts}
 </div></header>
 <main class="art">
 <p class="crumb"><a href="/">Bazardino</a> › ${esc(name)}</p>
-<span class="verdict v-${esc(r.verdict || "worth")}">${esc(t.verdict)}: ${esc(verdict)}</span>
+<span class="verdict v-worth">${esc(t.tag)}</span>
 <h1>${esc(title)}</h1>
 <p class="lead">${esc(summary)}</p>
 <p class="mute"><b>${esc(t.why)}:</b> ${esc(pick(p.signal, lang))}</p>
 <section class="review">
-<div class="cols"><div class="good"><div class="lbl">${esc(t.pros)}</div><ul>${li(r.pros)}</ul></div>
-<div class="bad"><div class="lbl">${esc(t.cons)}</div><ul>${li(r.cons)}</ul></div></div>
-<div class="cols"><div><div class="lbl">${esc(t.best)}</div><p>${esc(pick(r.bestFor, lang))}</p></div>
-<div><div class="lbl">${esc(t.skip)}</div><p>${esc(pick(r.skipIf, lang))}</p></div></div>
+<div class="good"><div class="lbl">${esc(t.pros)}</div><ul>${li(r.highlights)}</ul></div>
+<div><div class="lbl">${esc(t.best)}</div><p>${esc(pick(r.perfectFor, lang))}</p></div>
 <p class="note">${esc(t.ai)}</p>
 </section>
 <p><a class="btn primary wide" id="buy" href="${esc(amazon(L.store, p.query))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(L.store)}" data-q="${esc(p.query)}">${esc(t.see)}</a></p>
@@ -117,7 +114,7 @@ const V = Date.now().toString(36);
 import("node:fs").then(({ readdirSync, statSync }) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
   for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
-    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|track)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|track|sell)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
     writeFileSync(f, html);
   }
   console.log(`Built ${products.length * 3} product pages into ${OUT}/ (version ${V})`);

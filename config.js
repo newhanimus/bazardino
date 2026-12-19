@@ -13,6 +13,12 @@ window.BAZARDINO = {
     messagingSenderId: "625007438776"
   },
 
+  // reCAPTCHA Enterprise site key for App Check (public). Protects the AI from bots.
+  recaptchaSiteKey: "6Lfh9EsuAAAAAKP7xefLmjBfAETkPbeA8qXsz0So",
+
+  // Gemini models used to write listings, tried in order.
+  aiModels: ["gemini-2.5-flash", "gemini-2.5-flash-lite"],
+
   // Your Amazon Associates tracking IDs, one per Amazon store.
   // Leave "" until Amazon approves you. Example: "amazon.com": "bazardino-20"
   amazonTags: {

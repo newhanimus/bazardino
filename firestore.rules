@@ -33,6 +33,46 @@ service cloud.firestore {
       allow write: if isOwner();
     }
 
+
+    // Sellers' listings. Anyone can read live ones; a signed-in seller creates their own;
+    // the seller or the site owner can change or remove it.
+    function validListing(d) {
+      return d.keys().hasOnly(['uid','status','title','price','currency','category','condition','description','highlights','city','contact','country','thumb','photoCount','lang','createdAt'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 80
+        && (d.price is int || d.price is float) && d.price >= 0
+        && d.currency is string && d.currency.size() == 3
+        && d.category in ['tech','home','fashion','beauty','kids','auto','sports','realestate','services','other']
+        && d.condition in ['new','likeNew','used','forParts']
+        && d.description is string && d.description.size() <= 1500
+        && d.highlights is list && d.highlights.size() <= 5
+        && d.city is string && d.city.size() <= 60
+        && d.contact is string && d.contact.size() > 0 && d.contact.size() <= 120
+        && d.country is string && d.country.size() == 2
+        && d.thumb is string && d.thumb.size() <= 60000
+        && d.photoCount is int && d.photoCount >= 0 && d.photoCount <= 3
+        && d.status in ['live', 'hidden'];
+    }
+    match /listings/{id} {
+      allow read: if resource.data.status == 'live' || isOwner() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'live' && request.resource.data.createdAt == request.time
+        && validListing(request.resource.data);
+      allow update: if request.auth != null && (resource.data.uid == request.auth.uid || isOwner())
+        && request.resource.data.uid == resource.data.uid && request.resource.data.createdAt == resource.data.createdAt
+        && validListing(request.resource.data);
+      allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isOwner());
+
+      match /photos/{n} {
+        allow read: if true;
+        allow create: if request.auth != null && n in ['0','1','2']
+          && request.resource.data.keys().hasOnly(['uid','data']) && request.resource.data.uid == request.auth.uid
+          && getAfter(/databases/$(db)/documents/listings/$(id)).data.uid == request.auth.uid
+          && request.resource.data.data is string && request.resource.data.data.size() <= 400000
+          && request.resource.data.data.matches('^data:image/jpeg;base64,.*');
+        allow delete: if request.auth != null && (resource.data.uid == request.auth.uid || isOwner());
+      }
+    }
+
     match /earnings/{id} {
       allow read, write: if isOwner();
     }

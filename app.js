@@ -5,6 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const safeUrl = (u) => (/^https:\/\//i.test(String(u || "")) ? String(u) : "");
+  const safeImg = (u) => (/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(String(u || "")) ? String(u) : safeUrl(u));
   const store = {
     get(k, d) { try { const v = localStorage.getItem("bz_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem("bz_" + k, JSON.stringify(v)); } catch {} }
@@ -16,15 +17,15 @@
       skip: "Skip to content", language: "Language", sell: "Sell an item", sellFree: "Sell for free", search: "Search",
       searchPh: "Search products and listings", all: "All categories", browse: "Browse listings",
       kicker: "Bazardino {flag} {country}", heroTitle: "The friendly bazaar for {country}",
-      heroSub: "Find trending products, sell what you don't need, and get an honest AI opinion before you buy.",
-      p1: "Honest AI review on every product", p2: "Listings checked before they go live", p3: "Free to post, in 40+ countries",
+      heroSub: "Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.",
+      p1: "AI writes your listing for you", p2: "The trending products everyone wants", p3: "Free to post, in 40+ countries",
       trending: "Trending in {country}", trendingNote: "The most wanted products right now. Prices open on {store}.",
       local: "Local listings in {country}", noLocal: "No listings in {country} yet. Be the first to sell here, it's free.",
       noResults: "Nothing matches your search. Try another word or category.",
-      honest: "Honest AI review", worth: "Worth it", depends: "Depends on you", skipv: "Skip it",
-      pros: "What's good", cons: "Watch out for", bestFor: "Best for", skipIf: "Skip if",
-      read: "Read review", seeOn: "See price on {store}",
-      aiNote: "AI reviews are written from public product information, not hands-on testing. Always check the details yourself.",
+      honest: "Why people love it", worth: "Trending", depends: "Trending", skipv: "Trending",
+      pros: "Highlights", cons: "", bestFor: "Perfect for", skipIf: "",
+      read: "See details", seeOn: "See price on {store}",
+      aiNote: "Product descriptions are written with AI. Check the details and price on the store before you buy.",
       disclosure: "As an Amazon Associate, Bazardino may earn from qualifying purchases. Prices and availability are shown on the store's site.",
       condition: "Condition", anyCond: "Any condition", new: "New", likeNew: "Like new", used: "Used", forParts: "For parts",
       min: "Min price", max: "Max price", sortNew: "Newest first", sortLow: "Price: low to high", sortHigh: "Price: high to low",
@@ -32,7 +33,7 @@
       safety: "Meet in a public place, check the item before paying, and never send money in advance.",
       reportThis: "Report this listing", saved: "Saved", savedOnly: "Showing your saved items", savedNone: "Nothing saved yet. Tap the heart on any item.",
       addedSave: "Saved", removedSave: "Removed from saved",
-      t1h: "Honest, not hype", t1p: "Our AI lists the good, the bad and who should skip it. No fake stars, no paid praise.",
+      t1h: "Sell in 30 seconds", t1p: "Tell us what you're selling in one sentence. Our AI writes a listing that makes buyers want it.",
       t2h: "Stay safe", t2p: "Meet in a public place, check the item before paying, and never send money in advance.",
       t3h: "Made for your country", t3p: "Local prices in your currency, local sellers, and the right online store for where you live.",
       report: "Report a listing", chooseCountry: "Choose your country", searchCountry: "Search countries",
@@ -41,21 +42,21 @@
       sellGo: "Continue to add photos and post", opening: "Opening the posting page…",
       cat_tech: "Phones & tech", cat_home: "Home & kitchen", cat_fashion: "Fashion", cat_beauty: "Beauty", cat_kids: "Kids & toys",
       cat_auto: "Cars & parts", cat_sports: "Sports", cat_realestate: "Real estate", cat_services: "Services", cat_other: "Other",
-      dealTag: "Trending", localTag: "Local", fullPage: "Open the full review page"
+      dealTag: "Trending", localTag: "Local", fullPage: "Open the full product page"
     },
     fr: {
       skip: "Aller au contenu", language: "Langue", sell: "Vendre", sellFree: "Vendre gratuitement", search: "Rechercher",
       searchPh: "Rechercher produits et annonces", all: "Toutes les catégories", browse: "Voir les annonces",
       kicker: "Bazardino {flag} {country}", heroTitle: "Le bazar sympa de {country}",
-      heroSub: "Découvrez les produits tendance, vendez ce dont vous n'avez plus besoin et lisez un avis IA honnête avant d'acheter.",
-      p1: "Un avis IA honnête sur chaque produit", p2: "Annonces vérifiées avant publication", p3: "Publication gratuite, dans plus de 40 pays",
+      heroSub: "Découvrez les produits les plus en vogue et vendez n'importe quoi en 30 secondes : dites ce que c'est, notre IA rédige l'annonce.",
+      p1: "L'IA rédige votre annonce", p2: "Les produits tendance que tout le monde veut", p3: "Publication gratuite, dans plus de 40 pays",
       trending: "Tendances en {country}", trendingNote: "Les produits les plus recherchés en ce moment. Les prix s'ouvrent sur {store}.",
       local: "Annonces en {country}", noLocal: "Aucune annonce en {country} pour l'instant. Soyez le premier à vendre ici, c'est gratuit.",
       noResults: "Aucun résultat. Essayez un autre mot ou une autre catégorie.",
-      honest: "Avis IA honnête", worth: "Ça vaut le coup", depends: "Ça dépend de vous", skipv: "À éviter",
-      pros: "Les points forts", cons: "À surveiller", bestFor: "Idéal pour", skipIf: "À éviter si",
-      read: "Lire l'avis", seeOn: "Voir le prix sur {store}",
-      aiNote: "Les avis IA sont rédigés à partir d'informations publiques, sans test en main. Vérifiez toujours les détails.",
+      honest: "Pourquoi on l'adore", worth: "Tendance", depends: "Tendance", skipv: "Tendance",
+      pros: "Points forts", cons: "", bestFor: "Idéal pour", skipIf: "",
+      read: "Voir les détails", seeOn: "Voir le prix sur {store}",
+      aiNote: "Les descriptions sont rédigées avec l'IA. Vérifiez les détails et le prix sur la boutique avant d'acheter.",
       disclosure: "En tant que Partenaire Amazon, Bazardino peut percevoir une commission sur les achats remplissant les conditions requises. Prix et disponibilité sur le site du marchand.",
       condition: "État", anyCond: "Tous les états", new: "Neuf", likeNew: "Comme neuf", used: "Occasion", forParts: "Pour pièces",
       min: "Prix min", max: "Prix max", sortNew: "Plus récentes", sortLow: "Prix croissant", sortHigh: "Prix décroissant",
@@ -63,7 +64,7 @@
       safety: "Rencontrez-vous dans un lieu public, vérifiez l'article avant de payer et n'envoyez jamais d'argent à l'avance.",
       reportThis: "Signaler cette annonce", saved: "Favoris", savedOnly: "Vos favoris", savedNone: "Aucun favori. Touchez le cœur d'un article.",
       addedSave: "Ajouté aux favoris", removedSave: "Retiré des favoris",
-      t1h: "Honnête, pas de pub", t1p: "Notre IA liste le bon, le moins bon et pour qui ce n'est pas fait. Pas de fausses étoiles.",
+      t1h: "Vendez en 30 secondes", t1p: "Dites en une phrase ce que vous vendez. Notre IA rédige une annonce qui donne envie d'acheter.",
       t2h: "En toute sécurité", t2p: "Rencontrez-vous dans un lieu public, vérifiez l'article avant de payer et n'envoyez jamais d'argent à l'avance.",
       t3h: "Pensé pour votre pays", t3p: "Prix dans votre monnaie, vendeurs locaux et la bonne boutique en ligne pour votre pays.",
       report: "Signaler une annonce", chooseCountry: "Choisissez votre pays", searchCountry: "Rechercher un pays",
@@ -72,21 +73,21 @@
       sellGo: "Continuer : photos et publication", opening: "Ouverture de la page de publication…",
       cat_tech: "Téléphones & tech", cat_home: "Maison & cuisine", cat_fashion: "Mode", cat_beauty: "Beauté", cat_kids: "Enfants & jouets",
       cat_auto: "Auto & pièces", cat_sports: "Sport", cat_realestate: "Immobilier", cat_services: "Services", cat_other: "Autre",
-      dealTag: "Tendance", localTag: "Local", fullPage: "Ouvrir la page de l'avis complet"
+      dealTag: "Tendance", localTag: "Local", fullPage: "Ouvrir la fiche produit complète"
     },
     ar: {
       skip: "انتقل إلى المحتوى", language: "اللغة", sell: "بِع منتجًا", sellFree: "بِع مجانًا", search: "بحث",
       searchPh: "ابحث عن منتجات وإعلانات", all: "كل الفئات", browse: "تصفح الإعلانات",
       kicker: "بازاردينو {flag} {country}", heroTitle: "البازار الودود في {country}",
-      heroSub: "اكتشف المنتجات الرائجة، بِع ما لا تحتاجه، واقرأ رأيًا صادقًا من الذكاء الاصطناعي قبل الشراء.",
-      p1: "مراجعة صادقة بالذكاء الاصطناعي لكل منتج", p2: "نراجع الإعلانات قبل نشرها", p3: "النشر مجاني في أكثر من 40 دولة",
+      heroSub: "اكتشف أكثر المنتجات رواجًا الآن، وبِع أي شيء في 30 ثانية: قل ما هو ويكتب الذكاء الاصطناعي الإعلان.",
+      p1: "الذكاء الاصطناعي يكتب إعلانك", p2: "المنتجات الرائجة التي يريدها الجميع", p3: "النشر مجاني في أكثر من 40 دولة",
       trending: "الرائج في {country}", trendingNote: "أكثر المنتجات طلبًا الآن. تظهر الأسعار على {store}.",
       local: "إعلانات في {country}", noLocal: "لا توجد إعلانات في {country} بعد. كن أول من يبيع هنا، النشر مجاني.",
       noResults: "لا توجد نتائج. جرّب كلمة أو فئة أخرى.",
-      honest: "مراجعة صادقة بالذكاء الاصطناعي", worth: "يستحق الشراء", depends: "حسب احتياجك", skipv: "لا ننصح به",
-      pros: "المزايا", cons: "انتبه إلى", bestFor: "مناسب لـ", skipIf: "تجنّبه إذا",
-      read: "اقرأ المراجعة", seeOn: "اعرض السعر على {store}",
-      aiNote: "تُكتب مراجعات الذكاء الاصطناعي من معلومات عامة عن المنتج وليس من تجربة فعلية. تحقق دائمًا من التفاصيل.",
+      honest: "لماذا يحبه الجميع", worth: "رائج", depends: "رائج", skipv: "رائج",
+      pros: "المزايا", cons: "", bestFor: "مثالي لـ", skipIf: "",
+      read: "عرض التفاصيل", seeOn: "اعرض السعر على {store}",
+      aiNote: "تُكتب أوصاف المنتجات بالذكاء الاصطناعي. تحقق من التفاصيل والسعر في المتجر قبل الشراء.",
       disclosure: "بصفته شريكًا في برنامج أمازون، قد يحصل بازاردينو على عمولة من المشتريات المؤهلة. الأسعار والتوفر على موقع المتجر.",
       condition: "الحالة", anyCond: "كل الحالات", new: "جديد", likeNew: "شبه جديد", used: "مستعمل", forParts: "قطع غيار",
       min: "أدنى سعر", max: "أعلى سعر", sortNew: "الأحدث أولًا", sortLow: "السعر: من الأقل", sortHigh: "السعر: من الأعلى",
@@ -94,7 +95,7 @@
       safety: "التقِ في مكان عام، افحص المنتج قبل الدفع، ولا ترسل المال مسبقًا أبدًا.",
       reportThis: "الإبلاغ عن هذا الإعلان", saved: "المحفوظات", savedOnly: "محفوظاتك", savedNone: "لا محفوظات بعد. اضغط على القلب في أي منتج.",
       addedSave: "تم الحفظ", removedSave: "أُزيل من المحفوظات",
-      t1h: "صدق لا مبالغة", t1p: "يذكر الذكاء الاصطناعي المزايا والعيوب ومن يجب أن يتجنب المنتج. لا نجوم مزيفة.",
+      t1h: "بِع في 30 ثانية", t1p: "قل في جملة واحدة ما تبيعه، ويكتب الذكاء الاصطناعي إعلانًا يجذب المشترين.",
       t2h: "ابقَ آمنًا", t2p: "التقِ في مكان عام، افحص المنتج قبل الدفع، ولا ترسل المال مسبقًا أبدًا.",
       t3h: "مصمم لبلدك", t3p: "أسعار بعملتك المحلية، بائعون محليون، والمتجر الإلكتروني المناسب لبلدك.",
       report: "الإبلاغ عن إعلان", chooseCountry: "اختر بلدك", searchCountry: "ابحث عن بلد",
@@ -103,7 +104,7 @@
       sellGo: "متابعة: إضافة الصور والنشر", opening: "جارٍ فتح صفحة النشر…",
       cat_tech: "هواتف وتقنية", cat_home: "المنزل والمطبخ", cat_fashion: "أزياء", cat_beauty: "تجميل", cat_kids: "أطفال وألعاب",
       cat_auto: "سيارات وقطع", cat_sports: "رياضة", cat_realestate: "عقارات", cat_services: "خدمات", cat_other: "أخرى",
-      dealTag: "رائج", localTag: "محلي", fullPage: "افتح صفحة المراجعة الكاملة"
+      dealTag: "رائج", localTag: "محلي", fullPage: "افتح صفحة المنتج الكاملة"
     }
   };
 
@@ -202,15 +203,12 @@
     $("dealsTitle").textContent = t("trending", { country: name });
     $("dealsNote").textContent = t("trendingNote", { store: storeName(c.amz) });
     $("localTitle").textContent = t("local", { country: name });
-    $("sPriceLabel").textContent = t("price", { cur: c.cur });
     $("savedBtn").title = t("saved");
     const catOpts = `<option value="all">${esc(t("all"))}</option>` + CATS.map((k) => `<option value="${k}">${esc(t("cat_" + k))}</option>`).join("");
     $("catSel").innerHTML = catOpts; $("catSel").value = S.cat;
-    $("sCat").innerHTML = CATS.map((k) => `<option value="${k}">${esc(t("cat_" + k))}</option>`).join("");
     const conds = ["new", "likeNew", "used", "forParts"];
     $("fCond").innerHTML = `<option value="any">${esc(t("anyCond"))}</option>` + conds.map((k) => `<option value="${k}">${esc(t(k))}</option>`).join("");
     $("fCond").value = S.cond;
-    $("sCond").innerHTML = conds.map((k) => `<option value="${k}">${esc(t(k))}</option>`).join("");
     $("fSort").innerHTML = [["new", "sortNew"], ["low", "sortLow"], ["high", "sortHigh"]].map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join("");
     $("fSort").value = S.sort;
     $("cats").innerHTML = ["all", ...CATS].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
@@ -224,7 +222,7 @@
   const matches = (text) => !S.q || text.toLowerCase().includes(S.q.toLowerCase());
   function dealsList() {
     return S.products.filter((p) => (S.cat === "all" || p.category === S.cat)
-      && matches([p.name.en, p.name.fr, p.name.ar, p.query, L(p.review.summary)].join(" "))
+      && matches([p.name.en, p.name.fr, p.name.ar, p.query, L(p.sell.pitch)].join(" "))
       && (!S.savedOnly || S.saved.has("p:" + p.id)));
   }
   function localList() {
@@ -240,10 +238,10 @@
 
   /* ---------- rendering ---------- */
   function dealCard(p) {
-    const key = "p:" + p.id, c = country(), v = p.review.verdict;
+    const key = "p:" + p.id, c = country();
     return `<article class="card">
       <button type="button" class="thumb" style="background:${pColor(p)}" data-open="${esc(key)}" aria-label="${esc(t("read"))}: ${esc(L(p.name))}">${pIcon(p)}
-        <span class="badge v-${esc(v)}">${esc(verdictLabel(v))}</span></button>
+        <span class="badge v-worth">${esc(t("dealTag"))}</span></button>
       <button type="button" class="heart" data-save="${esc(key)}" aria-pressed="${S.saved.has(key)}" aria-label="${esc(t("saved"))}">${HEART}</button>
       <div class="cbody">
         <h3><button type="button" data-open="${esc(key)}">${esc(L(p.name))}</button></h3>
@@ -255,7 +253,7 @@
       </div></article>`;
   }
   function listingCard(x) {
-    const key = "l:" + x.id, photo = safeUrl((x.photos || [])[0]);
+    const key = "l:" + x.id, photo = safeImg(x.thumb);
     return `<article class="card">
       <button type="button" class="thumb" style="background:${CAT_COLOR[x.category] || CAT_COLOR.other}" data-open="${esc(key)}" aria-label="${esc(x.title)}">
         ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : svg(x.category)}</button>
@@ -287,18 +285,16 @@
     const dlg = $("itemDlg"), body = $("itemBody");
     if (kind === "p") {
       const p = S.products.find((x) => x.id === id); if (!p) return;
-      const r = p.review, c = country();
+      const r = p.sell || {}, c = country();
       $("itemTitle").textContent = L(p.name);
       body.innerHTML = `
         <div class="ibig" style="background:${pColor(p)}">${pIcon(p)}</div>
-        <div class="facts"><span>${esc(t("cat_" + p.category))}</span><span>${esc(L(p.signal))}</span></div>
+        <div class="facts"><span>${esc(t("dealTag"))}</span><span>${esc(t("cat_" + p.category))}</span><span>${esc(L(p.signal))}</span></div>
+        <p style="margin:0;font-size:18px">${esc(L(r.pitch))}</p>
         <section class="review">
-          <h3>${esc(t("honest"))} <span class="badge v-${esc(r.verdict)}" style="position:static">${esc(verdictLabel(r.verdict))}</span></h3>
-          <p style="margin:0">${esc(L(r.summary))}</p>
-          <div class="cols"><div class="good"><div class="lbl">${esc(t("pros"))}</div>${list(L(r.pros))}</div>
-          <div class="bad"><div class="lbl">${esc(t("cons"))}</div>${list(L(r.cons))}</div></div>
-          <div class="cols"><div><div class="lbl">${esc(t("bestFor"))}</div><p style="margin:2px 0 0">${esc(L(r.bestFor))}</p></div>
-          <div><div class="lbl">${esc(t("skipIf"))}</div><p style="margin:2px 0 0">${esc(L(r.skipIf))}</p></div></div>
+          <h3>${esc(t("honest"))}</h3>
+          <div class="good"><div class="lbl">${esc(t("pros"))}</div>${list(L(r.highlights))}</div>
+          <div><div class="lbl">${esc(t("bestFor"))}</div><p style="margin:2px 0 0">${esc(L(r.perfectFor))}</p></div>
           <p class="note">${esc(t("aiNote"))}</p>
         </section>
         <a class="btn primary wide" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>
@@ -306,24 +302,21 @@
         <p class="note">${esc(t("disclosure"))}</p>`;
     } else {
       const x = S.listings.find((y) => y.id === id); if (!x) return;
-      const r = x.review || null, photos = (x.photos || []).map(safeUrl).filter(Boolean);
+      const thumb = safeImg(x.thumb);
       $("itemTitle").textContent = x.title;
-      const date = x.date ? new Date(x.date + "T12:00:00").toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }) : "";
+      const date = x.created ? x.created.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }) : "";
       body.innerHTML = `
-        ${photos.length ? `<div class="photos">${photos.map((u) => `<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>` : `<div class="ibig" style="background:${CAT_COLOR[x.category] || CAT_COLOR.other}">${svg(x.category)}</div>`}
+        <div class="photos" id="lPhotos">${thumb ? `<img src="${esc(thumb)}" alt="">` : `<div class="ibig" style="background:${CAT_COLOR[x.category] || CAT_COLOR.other};width:100%">${svg(x.category)}</div>`}</div>
         <div class="price">${esc(money(Number(x.price) || 0, x.currency || country().cur))}</div>
         <div class="facts"><span>${esc(x.city)}</span><span>${esc(t(x.condition))}</span><span>${esc(t("cat_" + x.category))}</span>${date ? `<span>${esc(t("posted", { date }))}</span>` : ""}</div>
         <p style="margin:0;white-space:pre-line">${esc(x.description)}</p>
-        ${r ? `<section class="review"><h3>${esc(t("aiCheck"))}</h3><p style="margin:0">${esc(r.summary)}</p>
-          <div class="cols"><div class="good"><div class="lbl">${esc(t("checks"))}</div>${list(r.checks)}</div>
-          <div class="bad"><div class="lbl">${esc(t("flags"))}</div>${list(r.redFlags)}</div></div>
-          ${r.priceNote ? `<div><div class="lbl">${esc(t("priceNote"))}</div><p style="margin:2px 0 0">${esc(r.priceNote)}</p></div>` : ""}
-          <p class="note">${esc(t("aiNote"))}</p></section>` : ""}
+        ${(x.highlights || []).length ? `<section class="review"><div class="good"><div class="lbl">${esc(t("pros"))}</div>${list(x.highlights)}</div></section>` : ""}
         <p class="note">${esc(t("safety"))}</p>
         <button type="button" class="btn primary wide" id="showContact">${esc(t("contact"))}</button>
         <div class="contact" id="contactBox" hidden></div>
         <a class="note" href="https://github.com/${esc(CFG.repo)}/issues/new?labels=report&title=${encodeURIComponent("Report listing " + x.id)}" target="_blank" rel="noopener">${esc(t("reportThis"))}</a>`;
       $("showContact").onclick = () => { const b = $("contactBox"); b.textContent = x.contact || ""; b.hidden = false; $("showContact").hidden = true; };
+      if (x.photoCount > 0) loadPhotos(x).then((ph) => { if (ph.length && $("lPhotos")) $("lPhotos").innerHTML = ph.map((u) => `<img src="${esc(u)}" alt="">`).join(""); });
     }
     dlg.showModal();
     store.set("recent", [key, ...store.get("recent", []).filter((k) => k !== key)].slice(0, 20));
@@ -340,32 +333,42 @@
   function setCountry(code) {
     S.country = code; store.set("country", code);
     const u = new URL(location.href); u.searchParams.set("country", code); history.replaceState(null, "", u);
-    applyText(); render();
+    applyText(); render(); reloadListings();
   }
 
-  /* ---------- sell flow (GitHub issue form, prefilled) ---------- */
-  function submitSell(e) {
-    e.preventDefault();
-    const c = country();
-    const p = new URLSearchParams({
-      template: "sell.yml",
-      title: "[Sell] " + $("sTitle").value.trim(),
-      item: $("sTitle").value.trim(),
-      country: c.code,
-      city: $("sCity").value.trim(),
-      category: $("sCat").value,
-      condition: $("sCond").value,
-      price: $("sPrice").value,
-      currency: c.cur,
-      description: $("sDesc").value.trim(),
-      contact: $("sContact").value.trim()
-    });
-    toast(t("opening"));
-    window.open(`https://github.com/${CFG.repo}/issues/new?${p.toString()}`, "_blank", "noopener");
-    $("sellDlg").close();
-    $("sellForm").reset();
+  /* ---------- sell flow (AI, in sell.js) ---------- */
+  const openSell = () => { if (window.BZSell) window.BZSell.open(); else toast(t("opening")); };
+
+  /* ---------- listings from Firestore (public REST, no SDK) ---------- */
+  const FB = CFG.firebase || {};
+  const FS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+  const val = (v) => v == null ? null : "stringValue" in v ? v.stringValue : "integerValue" in v ? Number(v.integerValue) : "doubleValue" in v ? v.doubleValue
+    : "booleanValue" in v ? v.booleanValue : "timestampValue" in v ? new Date(v.timestampValue) : "arrayValue" in v ? (v.arrayValue.values || []).map(val)
+    : "mapValue" in v ? obj(v.mapValue.fields || {}) : null;
+  const obj = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, val(v)]));
+  async function fetchListings(code) {
+    if (!FB.projectId) return [];
+    const body = { structuredQuery: { from: [{ collectionId: "listings" }], where: { compositeFilter: { op: "AND", filters: [
+      { fieldFilter: { field: { fieldPath: "country" }, op: "EQUAL", value: { stringValue: code } } },
+      { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "live" } } }] } }, limit: 300 } };
+    try {
+      const r = await fetch(`${FS}:runQuery?key=${FB.apiKey}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const rows = r.ok ? await r.json() : [];
+      return rows.filter((x) => x.document).map((x) => { const d = obj(x.document.fields || {}); d.id = x.document.name.split("/").pop(); d.created = d.createdAt instanceof Date ? d.createdAt : null; d.date = d.created ? d.created.toISOString() : ""; return d; });
+    } catch { return []; }
   }
-  const openSell = () => { $("sPriceLabel").textContent = t("price", { cur: country().cur }); $("sellDlg").showModal(); $("sTitle").focus(); };
+  async function loadPhotos(x) {
+    try {
+      const r = await fetch(`${FS}/listings/${encodeURIComponent(x.id)}/photos?key=${FB.apiKey}`);
+      const j = r.ok ? await r.json() : {};
+      return (j.documents || []).map((d) => safeImg(obj(d.fields || {}).data)).filter(Boolean);
+    } catch { return []; }
+  }
+  async function reloadListings(openId) {
+    S.listings = await fetchListings(S.country); render();
+    if (openId) { document.getElementById("local").scrollIntoView({ behavior: "smooth" }); if (S.listings.some((l) => l.id === openId)) openItem("l:" + openId); }
+  }
+  window.BZAPP = { country, t, reloadListings };
 
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
@@ -394,12 +397,11 @@
   $("fSort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
   $("savedBtn").addEventListener("click", () => { S.savedOnly = !S.savedOnly; if (S.savedOnly) toast(t("savedOnly")); render(); });
   ["sellBtn", "heroSell", "emptySell"].forEach((id) => $(id).addEventListener("click", openSell));
-  $("sellForm").addEventListener("submit", submitSell);
 
   /* ---------- boot ---------- */
   applyText(); render();
   const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
-  Promise.all([getJSON("data/products.json"), getJSON("data/listings.json")]).then(([p, l]) => {
+  Promise.all([getJSON("data/products.json"), fetchListings(S.country)]).then(([p, l]) => {
     S.products = Array.isArray(p) ? p : [];
     S.listings = Array.isArray(l) ? l : [];
     render();

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bazardino: buy, sell and discover, with honest AI reviews</title>
-<meta name="description" content="Bazardino is a friendly worldwide marketplace. Pick your country, discover trending products, sell what you don't need, and read honest AI reviews before you buy.">
+<title>Bazardino: trending products, and sell anything in 30 seconds with AI</title>
+<meta name="description" content="Bazardino is a friendly worldwide marketplace. Pick your country, discover trending products, sell what you don't need, and and sell anything in 30 seconds: just say what it is and AI writes the listing.">
 <meta property="og:title" content="Bazardino">
-<meta property="og:description" content="The friendly bazaar: trending products, local listings and honest AI reviews, in your country.">
+<meta property="og:description" content="The friendly bazaar: trending products and local listings in your country. Sell anything in 30 seconds with AI.">
 <meta property="og:image" content="https://bazardino.com/assets/og.jpg">
 <link rel="canonical" href="https://bazardino.com/">
 <meta property="og:url" content="https://bazardino.com/">
@@ -55,14 +55,14 @@
       <div>
         <p class="kicker" id="heroKicker"></p>
         <h1 id="heroTitle">The friendly bazaar</h1>
-        <p class="lead" data-t="heroSub">Find trending products, sell what you don't need, and get an honest AI opinion before you buy.</p>
+        <p class="lead" data-t="heroSub">Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.</p>
         <div class="herobtns">
           <a class="btn primary" href="#local" data-t="browse">Browse listings</a>
           <button class="btn ghost" type="button" id="heroSell" data-t="sellFree">Sell for free</button>
         </div>
         <ul class="heropoints">
-          <li data-t="p1">Honest AI review on every product</li>
-          <li data-t="p2">Listings checked before they go live</li>
+          <li data-t="p1">AI writes your listing for you</li>
+          <li data-t="p2">The trending products everyone wants</li>
           <li data-t="p3">Free to post, in 40+ countries</li>
         </ul>
       </div>
@@ -102,7 +102,7 @@
 
   <section class="band trust">
     <div class="wrap trustgrid">
-      <div><h3 data-t="t1h">Honest, not hype</h3><p data-t="t1p">Our AI lists the good, the bad and who should skip it. No fake stars, no paid praise.</p></div>
+      <div><h3 data-t="t1h">Sell in 30 seconds</h3><p data-t="t1p">Tell us what you're selling in one sentence. Our AI writes a listing that makes buyers want it.</p></div>
       <div><h3 data-t="t2h">Stay safe</h3><p data-t="t2p">Meet in a public place, check the item before paying, and never send money in advance.</p></div>
       <div><h3 data-t="t3h">Made for your country</h3><p data-t="t3p">Local prices in your currency, local sellers, and the right online store for where you live.</p></div>
     </div>
@@ -113,7 +113,7 @@
   <div class="wrap footin">
     <div class="brand small"><img src="assets/logo-160.webp" alt="" width="40" height="39"><span>Bazardino</span></div>
     <p data-t="disclosure">As an Amazon Associate, Bazardino may earn from qualifying purchases. Prices and availability are shown on the store's site.</p>
-    <p class="mute" data-t="aiNote">AI reviews are written from public product information, not hands-on testing. Always check the details yourself.</p>
+    <p class="mute" data-t="aiNote">Product descriptions are written with AI. Check the details and price on the store before you buy.</p>
     <!--SEO_LINKS-->
     <p class="mute"><a id="reportLink" href="#" data-t="report">Report a listing</a> · <a id="repoLink" href="#">GitHub</a> · © <span id="yr"></span> Bazardino</p>
   </div>
@@ -131,22 +131,8 @@
 </dialog>
 
 <dialog id="sellDlg" aria-labelledby="sellTitle">
-  <div class="dlghead"><h2 id="sellTitle" data-t="sell">Sell an item</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
-  <form id="sellForm" class="sellform">
-    <label><span data-t="fTitle">What are you selling?</span><input id="sTitle" required maxlength="80"></label>
-    <div class="two">
-      <label><span data-t="fCat">Category</span><select id="sCat"></select></label>
-      <label><span data-t="condition">Condition</span><select id="sCond"></select></label>
-    </div>
-    <div class="two">
-      <label><span id="sPriceLabel">Price</span><input id="sPrice" type="number" min="0" step="any" inputmode="decimal" required></label>
-      <label><span data-t="fCity">City</span><input id="sCity" required maxlength="60"></label>
-    </div>
-    <label><span data-t="fDesc">Description</span><textarea id="sDesc" rows="4" maxlength="1500" required></textarea></label>
-    <label><span data-t="fContact">How buyers reach you (phone, WhatsApp or email)</span><input id="sContact" required maxlength="120"></label>
-    <p class="note" data-t="sellHow">Next, you'll add photos and post on GitHub (a free account). We check each listing, then publish it with an honest AI buyer's check. Your contact details will be public.</p>
-    <button class="btn primary wide" type="submit" data-t="sellGo">Continue to add photos and post</button>
-  </form>
+  <div class="dlghead"><h2 id="sellTitle">Sell with AI</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="sellBody" class="sellform"></div>
 </dialog>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -154,5 +140,6 @@
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script src="app.js"></script>
+<script type="module" src="sell.js"></script>
 </body>
 </html>
