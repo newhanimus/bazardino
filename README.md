@@ -2,7 +2,7 @@
 
 The friendly worldwide bazaar: pick your country, discover trending products, sell what you don't need, and read an honest AI review before you buy.
 
-**Live site:** https://newhanimus.github.io/bazardino/
+**Live site:** https://bazardino.com (hosted on Firebase Hosting, deployed automatically from `main`)
 
 ## What's inside
 
@@ -18,7 +18,7 @@ The friendly worldwide bazaar: pick your country, discover trending products, se
 
 ## One-time setup
 
-1. **Turn on the website:** Settings → Pages → Build and deployment → Source: *Deploy from a branch* → Branch: `main` / `(root)` → Save. The site appears at the link above in about a minute.
+1. **Hosting:** `.github/workflows/deploy.yml` deploys every change to Firebase Hosting. It needs the repository variable `FIREBASE_PROJECT_ID` and the secret `FIREBASE_SERVICE_ACCOUNT` (a Firebase service account key, as JSON).
 2. **Turn on AI reviews for listings (optional):** Settings → Secrets and variables → Actions → New repository secret → Name `ANTHROPIC_API_KEY`, value: your key from console.anthropic.com. Without it, listings are published without the AI check.
 3. **Earn from Amazon links:** once Amazon Associates approves you, open `config.js` and put your tracking ID next to each store, for example `"amazon.com": "yourname-20"`.
 
