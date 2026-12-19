@@ -1,7 +1,7 @@
 // Bazardino "Sell with AI": the seller describes the item in one sentence, Gemini writes the listing,
 // the seller checks it and publishes. Uses Firebase Auth, Firestore, App Check and AI Logic.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, collection, doc, writeBatch, serverTimestamp, query, where, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js";
@@ -71,11 +71,22 @@ function stepDescribe() {
   window.__bzSellCountry = c;
 }
 
+const PENDING = "bz_sell_pending";
 async function ensureSignedIn() {
   if (auth.currentUser) return auth.currentUser;
-  const r = await signInWithPopup(auth, new GoogleAuthProvider());
-  return r.user;
+  try {
+    const r = await signInWithPopup(auth, new GoogleAuthProvider());
+    return r.user;
+  } catch (e) {
+    // Pop-up blocked or closed by the browser: fall back to a full-page sign-in, then resume.
+    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported", "auth/internal-error"].includes(e.code)) {
+      try { sessionStorage.setItem(PENDING, JSON.stringify({ what: $("sWhat")?.value || "", city: $("sCity")?.value || "", contact: $("sContact")?.value || "", photos })); } catch {}
+      await signInWithRedirect(auth, new GoogleAuthProvider());
+    }
+    throw e;
+  }
 }
+const signinMsg = (e) => e && e.code === "auth/popup-closed-by-user" ? t("signin") : `${t("signin")} (${(e && (e.code || e.message)) || ""})`;
 
 async function callAI(prompt) {
   let lastErr;
@@ -92,7 +103,7 @@ async function callAI(prompt) {
 async function generate() {
   const what = $("sWhat").value.trim(), city = $("sCity").value.trim(), contact = $("sContact").value.trim();
   if (!what || !city || !contact) { $("sMsg").textContent = "⚠ " + [!what && t("what"), !city && t("city"), !contact && t("contact")].filter(Boolean).join(" · "); return; }
-  try { await ensureSignedIn(); } catch (e) { $("sMsg").textContent = t("signin"); return; }
+  try { await ensureSignedIn(); } catch (e) { console.warn(e); $("sMsg").textContent = signinMsg(e); return; }
   const c = window.__bzSellCountry || { code: "US", cur: "USD" };
   $("sGo").disabled = true; $("sMsg").textContent = t("working");
   const prompt = `You are the best marketplace copywriter in the world, writing for Bazardino, a classifieds site.
@@ -192,3 +203,13 @@ function alertMsg(e) { const p = document.createElement("p"); p.className = "not
 
 window.BZSell = { open() { draft = null; photos = []; stepDescribe(); $("sellDlg").showModal(); setTimeout(() => $("sWhat") && $("sWhat").focus(), 50); } };
 onAuthStateChanged(auth, () => {});
+// Coming back from a full-page sign-in: reopen the sell panel and continue where the seller left off.
+getRedirectResult(auth).catch(() => null).finally(() => {
+  let p = null; try { p = JSON.parse(sessionStorage.getItem(PENDING) || "null"); sessionStorage.removeItem(PENDING); } catch {}
+  if (!p) return;
+  window.BZSell.open();
+  photos = Array.isArray(p.photos) ? p.photos : [];
+  $("sWhat").value = p.what; $("sCity").value = p.city; $("sContact").value = p.contact;
+  $("sThumbs").innerHTML = photos.map((x) => `<img src="${x}" alt="" style="height:70px;border-radius:8px">`).join("");
+  if (auth.currentUser && p.what) generate();
+});
