@@ -247,3 +247,6 @@ dialog::backdrop{background:#0d1020a6}
 .menulist{display:flex;flex-direction:column}
 .menulist button{display:flex;align-items:center;gap:10px;text-align:start;border:0;border-bottom:1px solid light-dark(#0001,#fff1);background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:600;padding:14px 4px;cursor:pointer}
 .badge.inline{position:static;margin-inline-start:auto}
+/* small phones: favorites live in the account menu, so the header keeps room for Sell */
+.sellbtn{white-space:nowrap;flex-shrink:0}
+@media (max-width:440px){#savedBtn{display:none}.topacts{gap:6px}}
