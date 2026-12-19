@@ -228,3 +228,22 @@ dialog::backdrop{background:#0d1020a6}
 .offersheet{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:light-dark(#fff8e8,#2e2720)}
 .chatacts{display:flex;gap:14px;justify-content:center}
 .chatacts button{border:0;background:transparent;color:inherit;opacity:.7;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
+
+/* ---------- accounts ---------- */
+.acctbtn{display:inline-flex;align-items:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1.5px solid light-dark(#0002,#fff3);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.acctbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.acctbtn.in{padding:0;width:40px;justify-content:center;border-color:#e8562a;overflow:hidden}
+.acctbtn img{width:100%;height:100%;object-fit:cover}
+.acctbtn .initial{width:100%;height:100%;display:grid;place-items:center;background:#e8562a;color:#fff;font-family:Fredoka,system-ui,sans-serif;font-size:18px}
+@media (max-width:640px){.acctbtn .lbl{display:none}.acctbtn{padding:0;width:40px;justify-content:center}}
+.authdlg{width:min(440px,100vw)}
+.authbody{display:flex;flex-direction:column;gap:12px}
+.authhero{display:flex;gap:12px;align-items:center}
+.authhero img{border-radius:16px;flex:0 0 auto}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;border:1.5px solid light-dark(#0003,#fff4);background:light-dark(#fff,#1f1a17);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.ordiv{display:flex;align-items:center;gap:10px;opacity:.6;font-size:13px}
+.ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
+.linkbtn{border:0;background:transparent;color:#e8562a;font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+.menulist{display:flex;flex-direction:column}
+.menulist button{display:flex;align-items:center;gap:10px;text-align:start;border:0;border-bottom:1px solid light-dark(#0001,#fff1);background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:600;padding:14px 4px;cursor:pointer}
+.badge.inline{position:static;margin-inline-start:auto}

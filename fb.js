@@ -16,10 +16,18 @@ export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&a
 export const lang = () => (["en", "fr", "ar"].includes(document.documentElement.lang) ? document.documentElement.lang : "en");
 export const firstName = (u) => String((u && u.displayName) || "").trim().split(/\s+/)[0].slice(0, 30) || "Bazardino user";
 
-// Google sign-in: pop-up first; if the browser blocks it, a full-page sign-in.
-// `beforeRedirect` lets the caller save what the person was doing so it can resume afterwards.
+// One way in for every feature: if signed out, open the Sign in / Create account window
+// (account.js registers it) and wait until the person is signed in or closes it.
+let authUI = null;
+export function setAuthUI(fn) { authUI = fn; }
 export async function signIn(beforeRedirect) {
   if (auth.currentUser) return auth.currentUser;
+  if (authUI) return authUI(beforeRedirect);
+  return googleSignIn(beforeRedirect);
+}
+
+// Google: pop-up first; if the browser blocks it, a full-page sign-in.
+export async function googleSignIn(beforeRedirect) {
   try {
     return (await signInWithPopup(auth, new GoogleAuthProvider())).user;
   } catch (e) {

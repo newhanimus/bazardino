@@ -42,6 +42,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
         <span id="inboxCount" class="badge" hidden>0</span>
       </button>
+      <button class="acctbtn" id="acctBtn" type="button" title="Sign in"><span class="lbl">Sign in</span></button>
       <button class="sellbtn" id="sellBtn" type="button" data-t="sell">Sell an item</button>
     </div>
   </div>
@@ -144,6 +145,16 @@
   <div id="chatBody"></div>
 </dialog>
 
+<dialog id="authDlg" class="authdlg" aria-labelledby="authTitle">
+  <div class="dlghead"><h2 id="authTitle">Sign in</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="authBody" class="authbody"></div>
+</dialog>
+
+<dialog id="acctDlg" aria-labelledby="acctTitle">
+  <div class="dlghead"><h2 id="acctTitle">Account</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="acctBody" class="authbody"></div>
+</dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
@@ -151,5 +162,6 @@
 <script src="app.js"></script>
 <script type="module" src="sell.js"></script>
 <script type="module" src="chat.js"></script>
+<script type="module" src="account.js"></script>
 </body>
 </html>

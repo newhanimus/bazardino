@@ -184,7 +184,7 @@ async function myListings() {
 }
 function alertMsg(e) { const p = document.createElement("p"); p.className = "note"; p.textContent = t("err") + " (" + (e.code || "") + ")"; $("sellBody").append(p); }
 
-window.BZSell = { open() { draft = null; photos = []; stepDescribe(); $("sellDlg").showModal(); setTimeout(() => $("sWhat") && $("sWhat").focus(), 50); } };
+window.BZSell = { mine() { $("sellDlg").showModal(); myListings(); }, open() { draft = null; photos = []; stepDescribe(); $("sellDlg").showModal(); setTimeout(() => $("sWhat") && $("sWhat").focus(), 50); } };
 onAuthStateChanged(auth, () => {});
 // Coming back from a full-page sign-in: reopen the sell panel and continue where the seller left off.
 getRedirectResult(auth).catch(() => null).finally(() => {

@@ -123,5 +123,15 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(["threadId", "listingId", "by", "at"]);
       allow read, delete: if isOwner();
     }
+
+    // ---------- Accounts: each person reads and writes only their own profile and favorites ----------
+    match /users/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(["name", "saved", "createdAt", "updatedAt"])
+        && (!("name" in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 30))
+        && (!("saved" in request.resource.data) || (request.resource.data.saved is list && request.resource.data.saved.size() <= 500));
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
 }
 }

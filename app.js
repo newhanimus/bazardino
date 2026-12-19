@@ -378,7 +378,10 @@
     S.listings = await fetchListings(S.country); render();
     if (openId) { document.getElementById("local").scrollIntoView({ behavior: "smooth" }); if (S.listings.some((l) => l.id === openId)) openItem("l:" + openId); }
   }
-  window.BZAPP = { country, t, reloadListings, listing: (id) => S.listings.find((l) => l.id === id) };
+  window.BZAPP = { country, t, reloadListings, listing: (id) => S.listings.find((l) => l.id === id),
+    getSaved: () => [...S.saved],
+    setSaved: (arr) => { S.saved = new Set(arr); store.set("saved", arr); render(); },
+    showSaved: () => { S.savedOnly = true; render(); toast(t("savedOnly")); document.getElementById("deals").scrollIntoView({ behavior: "smooth" }); } };
 
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
@@ -389,6 +392,7 @@
       e.preventDefault();
       if (S.saved.has(d.save)) { S.saved.delete(d.save); toast(t("removedSave")); } else { S.saved.add(d.save); toast(t("addedSave")); }
       store.set("saved", [...S.saved]); render();
+      window.BZAccount && window.BZAccount.savedChanged([...S.saved]);
     } else if (d.open) openItem(d.open);
     else if (d.cat) { S.cat = d.cat; $("catSel").value = d.cat; render(); }
     else if (d.country) { setCountry(d.country); $("countryDlg").close(); }
