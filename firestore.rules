@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function ownerDoc() { return /databases/$(db)/documents/meta/owner; }
+    function isOwner() {
+      return request.auth != null && exists(ownerDoc()) && get(ownerDoc()).data.uid == request.auth.uid;
+    }
+
+    // Anonymous affiliate clicks: anyone can add one small, well-formed record; only the owner reads them.
+    match /clicks/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['p', 'c', 's', 'pg', 't'])
+        && request.resource.data.p is string && request.resource.data.p.size() <= 60
+        && request.resource.data.c is string && request.resource.data.c.size() <= 2
+        && request.resource.data.s is string && request.resource.data.s.size() <= 30
+        && request.resource.data.pg is string && request.resource.data.pg.size() <= 80
+        && request.resource.data.t is timestamp
+        && request.resource.data.t > request.time - duration.value(10, 'm')
+        && request.resource.data.t < request.time + duration.value(10, 'm');
+      allow read, delete: if isOwner();
+    }
+
+    // The first signed-in Google account to claim the dashboard becomes the only owner.
+    match /meta/owner {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && !exists(ownerDoc())
+        && request.resource.data.keys().hasOnly(['uid', 'at'])
+        && request.resource.data.uid == request.auth.uid;
+    }
+
+    // Autopilot switches: public to read (the weekly job reads them), owner-only to change.
+    match /settings/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
+
+    match /earnings/{id} {
+      allow read, write: if isOwner();
+    }
+  }
+}

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bazardino money dashboard</title>
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6e6,#14182a);--bg2:light-dark(#ffecc9,#1b2036);--card:light-dark(#fff,#21283f);--ink:light-dark(#1d2433,#f3eee4);--mute:light-dark(#5d6476,#aab0c2);--line:light-dark(#efdcb8,#2e3653);--brand:#e8562a;--green:#2f9e5e;--gold:#f5b83d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+h1,h2{font-family:"Fredoka",system-ui,sans-serif;line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:800;cursor:pointer;background:var(--bg2)}
+.primary{background:var(--brand);color:#fff}
+input,select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mute{color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+header{background:var(--brand);color:#fff8ee;padding:18px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:#fff8ee}
+.brand{display:flex;gap:10px;align-items:center;font-family:Fredoka,sans-serif;font-size:24px;font-weight:700}
+.brand img{width:46px;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;align-items:end;padding:22px 0 6px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Fredoka,sans-serif;font-size:clamp(48px,10vw,84px);font-weight:700;line-height:1}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:#ffffff26;border-radius:14px;padding:12px}
+.kpi b{display:block;font-family:Fredoka,sans-serif;font-size:28px}
+.kpi span{font-size:14px;opacity:.9}
+main{padding:22px 0 50px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h2{font-size:22px;margin-bottom:12px}
+.wide{grid-column:1/-1}
+.bars{display:flex;align-items:flex-end;gap:3px;height:170px}
+.bars i{flex:1;background:var(--brand);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars i.today{background:var(--gold)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.row .t{height:12px;background:var(--bg2);border-radius:6px;overflow:hidden}
+.row .t i{display:block;height:100%;background:var(--green)}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sw:last-child{border:0}
+.sw p{margin:2px 0 0;font-size:14px}
+.toggle{width:54px;height:30px;border-radius:999px;background:var(--line);position:relative;min-height:30px;padding:0;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.toggle[aria-checked=true]{background:var(--green)}
+.toggle[aria-checked=true]::after{left:27px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mute);font-weight:600;font-size:14px}
+td.n{text-align:right;font-weight:800}
+.form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.form input{flex:1 1 120px}
+.note{font-size:14px;color:var(--mute)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg2);color:var(--ink);font-weight:700;text-decoration:none}
+.gate{max-width:520px;margin:60px auto;text-align:center;display:grid;gap:14px;justify-items:center}
+.gate img{width:180px;height:auto}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top"><div class="brand"><img src="/assets/logo-160.webp" alt="">Money dashboard</div>
+   <div><a href="/">Open site</a> · <button id="signout" type="button" hidden style="min-height:36px;background:#ffffff33;color:#fff">Sign out</button></div></div>
+  <div class="hero" id="heroBox" hidden>
+   <div><div class="mute" style="color:#fff8ee;opacity:.9" id="monthLbl">This month</div>
+    <div class="big" id="mReal">$0</div>
+    <div style="opacity:.95">earned for real · <b id="mEst">$0</b> estimated from clicks</div></div>
+   <div class="kpis">
+    <div class="kpi"><b id="kToday">0</b><span>clicks today</span></div>
+    <div class="kpi"><b id="k7">0</b><span>clicks, last 7 days</span></div>
+    <div class="kpi"><b id="kPending">0</b><span>listings waiting for you</span></div>
+    <div class="kpi"><b id="kAll">$0</b><span>earned all time</span></div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="gate" id="gate">
+ <img src="/assets/logo.webp" alt="Bazardino">
+ <h1 id="gateTitle">Sign in to your dashboard</h1>
+ <p class="mute" id="gateText">Only the owner of Bazardino can see this page.</p>
+ <button class="primary" type="button" id="signin">Sign in with Google</button>
+ <button class="primary" type="button" id="claim" hidden>Make this my dashboard</button>
+</section>
+
+<main class="wrap" id="app" hidden>
+ <div class="grid">
+  <section class="card wide">
+   <h2>Affiliate clicks, last 30 days</h2>
+   <div class="bars" id="bars"></div>
+   <div class="axis"><span id="axFrom"></span><span>today</span></div>
+   <p class="note">Each click is a visitor opening Amazon from Bazardino. Amazon pays only when they buy, usually 1–10% of the price.</p>
+  </section>
+  <section class="card"><h2>Top products</h2><div id="topP"></div></section>
+  <section class="card"><h2>Top countries</h2><div id="topC"></div></section>
+
+  <section class="card">
+   <h2>Autopilot</h2>
+   <div class="sw"><div><b>Add trending products every week</b><p class="mute">Finds new products, writes honest reviews in 3 languages and publishes their pages.</p></div><button class="toggle" role="switch" id="sWeekly" aria-checked="true" aria-label="Weekly products"></button></div>
+   <div class="sw"><div><b>Products per week</b><p class="mute">More pages means more Google traffic.</p></div><input id="sPer" type="number" min="1" max="15" style="width:80px" aria-label="Products per week"></div>
+   <div class="sw"><div><b>Post to social media</b><p class="mute">Queues posts in Buffer for each new product. Needs your accounts linked in Buffer.</p></div><button class="toggle" role="switch" id="sSocial" aria-checked="false" aria-label="Social posting"></button></div>
+   <div class="sw"><div><b>Pause everything</b><p class="mute">Stops all automatic changes until you turn it back on.</p></div><button class="toggle" role="switch" id="sPause" aria-checked="false" aria-label="Pause"></button></div>
+   <p class="note" id="lastRun"></p>
+  </section>
+
+  <section class="card">
+   <h2>Waiting for your OK</h2>
+   <div id="pending"><p class="mute">Loading…</p></div>
+   <p class="note">Approve a listing by adding the label <b>approved</b> on GitHub. It goes live with its AI check in about a minute.</p>
+  </section>
+
+  <section class="card">
+   <h2>Real earnings</h2>
+   <table><thead><tr><th>Month</th><th>Source</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody id="earn"></tbody></table>
+   <form class="form" id="earnForm">
+    <input id="eMonth" type="month" required aria-label="Month">
+    <select id="eSrc" aria-label="Source"><option>Amazon Associates</option><option>TikTok Shop</option><option>Listings / ads</option><option>Other</option></select>
+    <input id="eAmt" type="number" step="0.01" min="0" placeholder="Amount ($)" required aria-label="Amount">
+    <button class="primary" type="submit">Add</button>
+   </form>
+   <p class="note">Copy the monthly total from your Amazon Associates and TikTok Shop reports. Those stores don't let other sites read your earnings automatically.</p>
+  </section>
+
+  <section class="card">
+   <h2>How the estimate works</h2>
+   <div class="form" style="margin-top:0">
+    <label class="note">Buy rate %<input id="aConv" type="number" step="0.5" min="0" max="100"></label>
+    <label class="note">Average order $<input id="aAov" type="number" step="1" min="0"></label>
+    <label class="note">Commission %<input id="aRate" type="number" step="0.5" min="0" max="20"></label>
+   </div>
+   <p class="note">Estimated money = clicks × buy rate × average order × commission. It's a guide only; your real earnings above are what counts.</p>
+   <button type="button" id="saveAssump">Save</button>
+  </section>
+
+  <section class="card wide">
+   <h2>Shortcuts</h2>
+   <div class="links">
+    <a href="https://affiliate-program.amazon.com/home/reports" target="_blank" rel="noopener">Amazon reports</a>
+    <a href="https://github.com/newhanimus/bazardino/issues?q=is%3Aopen+label%3Alisting" target="_blank" rel="noopener">Listings on GitHub</a>
+    <a href="https://github.com/newhanimus/bazardino/blob/main/config.js" target="_blank" rel="noopener">Amazon tracking IDs</a>
+    <a href="https://publish.buffer.com" target="_blank" rel="noopener">Buffer</a>
+    <a href="https://console.firebase.google.com/project/bazardino-6d1c4/overview" target="_blank" rel="noopener">Firebase</a>
+    <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>
+   </div>
+  </section>
+ </div>
+</main>
+<div id="toast" role="status"></div>
+
+<script src="/config.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, collection, query, where, orderBy, getDocs, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const money = (n) => "$" + Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+const toast = (m) => { const t = $("toast"); t.textContent = m; t.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => t.style.display = "none", 2500); };
+const pad = (n) => String(n).padStart(2, "0");
+const dayKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+const monthKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1);
+
+const FB = (window.BAZARDINO || {}).firebase;
+if (!FB || !FB.apiKey) { $("gateTitle").textContent = "Dashboard not connected yet"; $("gateText").textContent = "The Firebase settings are missing from config.js."; $("signin").hidden = true; throw new Error("no firebase config"); }
+const app = initializeApp(FB), auth = getAuth(app), db = getFirestore(app);
+const DEFAULTS = { weeklyProducts: true, perWeek: 5, autoSocial: false, paused: false, conv: 5, aov: 35, rate: 3 };
+let settings = { ...DEFAULTS };
+
+$("signin").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => toast("Sign-in failed: " + e.code));
+$("signout").onclick = () => signOut(auth);
+
+onAuthStateChanged(auth, async (user) => {
+  $("signout").hidden = !user;
+  if (!user) { show(false); $("signin").hidden = false; $("claim").hidden = true; return; }
+  $("signin").hidden = true;
+  const owner = await getDoc(doc(db, "meta", "owner")).catch(() => null);
+  if (!owner || !owner.exists()) {
+    $("gateTitle").textContent = "Claim your dashboard";
+    $("gateText").textContent = "No owner yet. Tap below to make this Google account the only one that can open this dashboard.";
+    $("claim").hidden = false; show(false); return;
+  }
+  if (owner.data().uid !== user.uid) { $("gateTitle").textContent = "Not allowed"; $("gateText").textContent = "This account isn't the owner of Bazardino."; show(false); return; }
+  show(true); load();
+});
+$("claim").onclick = async () => {
+  try { await setDoc(doc(db, "meta", "owner"), { uid: auth.currentUser.uid, at: serverTimestamp() }); toast("Done, it's yours"); $("claim").hidden = true; show(true); load(); }
+  catch (e) { toast("Couldn't claim: " + e.code); }
+};
+function show(on) { $("gate").hidden = on; $("app").hidden = !on; $("heroBox").hidden = !on; }
+
+async function load() {
+  const s = await getDoc(doc(db, "settings", "automation")).catch(() => null);
+  settings = { ...DEFAULTS, ...(s && s.exists() ? s.data() : {}) };
+  paintSettings();
+  const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - 29);
+  const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
+  const clicks = snap ? snap.docs.map((d) => d.data()) : [];
+  paintClicks(clicks);
+  await paintEarnings(clicks);
+  paintPending();
+  fetch("/data/autopilot.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((a) => {
+    $("lastRun").textContent = a && a.lastRun ? `Last autopilot run: ${a.lastRun}. Added: ${(a.added || []).join(", ") || "nothing new"}.` : "The autopilot hasn't run yet. Its first run is next Monday.";
+  }).catch(() => {});
+}
+
+function paintClicks(clicks) {
+  const days = [...Array(30)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 29 + i); return dayKey(d); });
+  const per = Object.fromEntries(days.map((k) => [k, 0]));
+  const byP = {}, byC = {};
+  for (const c of clicks) { const k = dayKey(c.t.toDate()); if (k in per) per[k]++; byP[c.p] = (byP[c.p] || 0) + 1; byC[c.c] = (byC[c.c] || 0) + 1; }
+  const max = Math.max(1, ...Object.values(per));
+  $("bars").innerHTML = days.map((k, i) => `<i class="${i === 29 ? "today" : ""}" style="height:${per[k] / max * 100}%" title="${k}: ${per[k]} clicks"></i>`).join("");
+  $("axFrom").textContent = days[0];
+  $("kToday").textContent = per[days[29]];
+  $("k7").textContent = days.slice(23).reduce((a, k) => a + per[k], 0);
+  const list = (o, name) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6); const top = e[0]?.[1] || 1; return e.length ? e.map(([k, v]) => `<div class="row"><span>${esc(name(k))}</span><div class="t"><i style="width:${v / top * 100}%"></i></div><b>${v}</b></div>`).join("") : `<p class="mute">No clicks yet. They'll show here as visitors arrive.</p>`; };
+  let names = {};
+  fetch("/data/products.json").then((r) => r.json()).then((ps) => { ps.forEach((p) => names[p.id] = p.name.en); $("topP").innerHTML = list(byP, (k) => names[k] || k); }).catch(() => { $("topP").innerHTML = list(byP, (k) => k); });
+  let dn; try { dn = new Intl.DisplayNames(["en"], { type: "region" }); } catch {}
+  $("topC").innerHTML = list(byC, (k) => { try { return dn ? dn.of(k) : k; } catch { return k; } });
+  const thisMonth = monthKey(new Date());
+  const monthClicks = clicks.filter((c) => monthKey(c.t.toDate()) === thisMonth).length;
+  $("mEst").textContent = money(monthClicks * settings.conv / 100 * settings.aov * settings.rate / 100);
+}
+
+async function paintEarnings() {
+  const snap = await getDocs(collection(db, "earnings")).catch(() => null);
+  const rows = snap ? snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.month).localeCompare(a.month)) : [];
+  $("earn").innerHTML = rows.map((r) => `<tr><td>${esc(r.month)}</td><td>${esc(r.source)}</td><td class="n">${esc(money(r.amount))}</td><td><button type="button" data-del="${esc(r.id)}" style="min-height:36px">Remove</button></td></tr>`).join("") || `<tr><td colspan="4" class="mute">Nothing yet. Add your first payout below.</td></tr>`;
+  const m = monthKey(new Date());
+  $("mReal").textContent = money(rows.filter((r) => r.month === m).reduce((a, r) => a + Number(r.amount || 0), 0));
+  $("kAll").textContent = money(rows.reduce((a, r) => a + Number(r.amount || 0), 0));
+  $("monthLbl").textContent = new Date().toLocaleString("en-US", { month: "long", year: "numeric" });
+}
+$("earn").addEventListener("click", async (e) => { const b = e.target.closest("[data-del]"); if (!b) return; await deleteDoc(doc(db, "earnings", b.dataset.del)); toast("Removed"); paintEarnings(); });
+$("eMonth").value = monthKey(new Date());
+$("earnForm").onsubmit = async (e) => {
+  e.preventDefault();
+  await addDoc(collection(db, "earnings"), { month: $("eMonth").value, source: $("eSrc").value, amount: Math.round(parseFloat($("eAmt").value) * 100) / 100, at: serverTimestamp() }).catch((er) => toast("Couldn't save: " + er.code));
+  $("eAmt").value = ""; toast("Saved"); paintEarnings();
+};
+
+async function paintPending() {
+  try {
+    const r = await fetch("https://api.github.com/repos/newhanimus/bazardino/issues?labels=listing&state=open&per_page=50");
+    const all = r.ok ? await r.json() : [];
+    const waiting = all.filter((i) => !(i.labels || []).some((l) => l.name === "approved"));
+    $("kPending").textContent = waiting.length;
+    $("pending").innerHTML = waiting.length ? `<table><tbody>${waiting.map((i) => `<tr><td><a href="${esc(i.html_url)}" target="_blank" rel="noopener">${esc(i.title)}</a></td><td class="mute">${esc(i.created_at.slice(0, 10))}</td></tr>`).join("")}</tbody></table>` : `<p class="mute">Nothing waiting. New listings show up here.</p>`;
+  } catch { $("pending").innerHTML = `<p class="mute">Couldn't reach GitHub right now.</p>`; }
+}
+
+function paintSettings() {
+  const tg = (id, v) => $(id).setAttribute("aria-checked", String(!!v));
+  tg("sWeekly", settings.weeklyProducts); tg("sSocial", settings.autoSocial); tg("sPause", settings.paused);
+  $("sPer").value = settings.perWeek; $("aConv").value = settings.conv; $("aAov").value = settings.aov; $("aRate").value = settings.rate;
+}
+async function saveSettings(msg) {
+  try { await setDoc(doc(db, "settings", "automation"), { ...settings, updatedAt: serverTimestamp() }); toast(msg || "Saved"); }
+  catch (e) { toast("Couldn't save: " + e.code); }
+}
+const flip = (id, key) => $(id).onclick = () => { settings[key] = !settings[key]; paintSettings(); saveSettings(settings[key] ? "Turned on" : "Turned off"); };
+flip("sWeekly", "weeklyProducts"); flip("sSocial", "autoSocial"); flip("sPause", "paused");
+$("sPer").onchange = () => { settings.perWeek = Math.max(1, Math.min(15, parseInt($("sPer").value) || 5)); saveSettings(); };
+$("saveAssump").onclick = () => { settings.conv = +$("aConv").value || 0; settings.aov = +$("aAov").value || 0; settings.rate = +$("aRate").value || 0; saveSettings(); load(); };
+</script>
+</body>
+</html>
