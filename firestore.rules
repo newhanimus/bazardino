@@ -37,7 +37,7 @@ service cloud.firestore {
     // Sellers' listings. Anyone can read live ones; a signed-in seller creates their own;
     // the seller or the site owner can change or remove it.
     function validListing(d) {
-      return d.keys().hasOnly(['uid','status','title','price','currency','category','condition','description','highlights','city','contact','country','thumb','photoCount','lang','createdAt'])
+      return d.keys().hasOnly(['uid','sellerName','status','title','price','currency','category','condition','description','highlights','city','contact','country','thumb','photoCount','lang','createdAt'])
         && d.title is string && d.title.size() > 0 && d.title.size() <= 80
         && (d.price is int || d.price is float) && d.price >= 0
         && d.currency is string && d.currency.size() == 3
@@ -46,11 +46,11 @@ service cloud.firestore {
         && d.description is string && d.description.size() <= 1500
         && d.highlights is list && d.highlights.size() <= 5
         && d.city is string && d.city.size() <= 60
-        && d.contact is string && d.contact.size() > 0 && d.contact.size() <= 120
+        && d.contact is string && d.contact.size() <= 120
         && d.country is string && d.country.size() == 2
         && d.thumb is string && d.thumb.size() <= 60000
         && d.photoCount is int && d.photoCount >= 0 && d.photoCount <= 3
-        && d.status in ['live', 'hidden'];
+        && d.status in ['live', 'hidden', 'sold'];
     }
     match /listings/{id} {
       allow read: if resource.data.status == 'live' || isOwner() || (request.auth != null && resource.data.uid == request.auth.uid);
@@ -76,5 +76,52 @@ service cloud.firestore {
     match /earnings/{id} {
       allow read, write: if isOwner();
     }
-  }
+  
+    // ---------- Messages: only the buyer, the seller (and the site owner) can see a chat ----------
+    match /threads/{tid} {
+      function inThread(d) { return request.auth != null && request.auth.uid in d.participants; }
+      allow get: if resource == null ? request.auth != null : (inThread(resource.data) || isOwner());
+      allow list: if request.auth != null && request.auth.uid in resource.data.participants;
+      allow create: if request.auth != null
+        && tid == request.resource.data.listingId + "_" + request.auth.uid
+        && request.resource.data.buyerUid == request.auth.uid
+        && request.resource.data.sellerUid != request.auth.uid
+        && request.resource.data.participants == [request.resource.data.sellerUid, request.auth.uid]
+        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.uid == request.resource.data.sellerUid
+        && request.resource.data.blockedBy == null && request.resource.data.status == "open"
+        && request.resource.data.listingTitle is string && request.resource.data.listingTitle.size() <= 80
+        && request.resource.data.listingThumb is string && request.resource.data.listingThumb.size() <= 60000;
+      allow update: if inThread(resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastText", "lastAt", "lastFrom", "unread", "blockedBy", "status"])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["blockedBy"]) || (resource.data.blockedBy == null && request.resource.data.blockedBy == request.auth.uid))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["status"]) || (request.auth.uid == resource.data.sellerUid && request.resource.data.status == "sold"))
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["lastFrom"]) || request.resource.data.lastFrom == request.auth.uid)
+        && request.resource.data.lastText is string && request.resource.data.lastText.size() <= 120;
+      allow delete: if isOwner();
+      match /messages/{mid} {
+        function th() { return get(/databases/$(database)/documents/threads/$(tid)).data; }
+        allow read: if request.auth != null && (request.auth.uid in th().participants || isOwner());
+        allow create: if request.auth != null && request.auth.uid in th().participants
+          && th().blockedBy == null
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.at == request.time
+          && (
+            (request.resource.data.type == "text" && request.resource.data.keys().hasOnly(["type", "text", "from", "at"]) && request.resource.data.text is string && request.resource.data.text.size() > 0 && request.resource.data.text.size() <= 1000)
+            || (request.resource.data.type == "offer" && request.auth.uid == th().buyerUid && request.resource.data.keys().hasOnly(["type", "amount", "offerStatus", "from", "at"]) && request.resource.data.amount is number && request.resource.data.amount > 0 && request.resource.data.offerStatus == "pending")
+            || (request.resource.data.type == "system" && request.resource.data.keys().hasOnly(["type", "text", "from", "at"]) && request.resource.data.text is string && request.resource.data.text.size() <= 300)
+          );
+        // Only the seller answers an offer, and only once.
+        allow update: if request.auth != null && request.auth.uid == th().sellerUid
+          && resource.data.type == "offer" && resource.data.offerStatus == "pending"
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["offerStatus"])
+          && request.resource.data.offerStatus in ["accepted", "declined"];
+        allow delete: if isOwner();
+      }
+    }
+    match /reports/{rid} {
+      allow create: if request.auth != null && request.resource.data.by == request.auth.uid && request.resource.data.at == request.time
+        && request.resource.data.keys().hasOnly(["threadId", "listingId", "by", "at"]);
+      allow read, delete: if isOwner();
+    }
+}
 }

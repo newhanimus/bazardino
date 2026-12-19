@@ -280,6 +280,8 @@
 
   /* ---------- item dialog ---------- */
   const list = (arr) => `<ul>${(arr || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  const CTX = { en: { msg: "Message seller", offer: "Make offer", ask: "Is this still available?" }, fr: { msg: "Écrire au vendeur", offer: "Faire une offre", ask: "Est-ce toujours disponible ?" }, ar: { msg: "راسل البائع", offer: "قدّم عرضًا", ask: "هل ما زال متوفرًا؟" } };
+  const CT = () => CTX[S.lang] || CTX.en;
   function openItem(key) {
     const [kind, id] = key.split(/:(.+)/);
     const dlg = $("itemDlg"), body = $("itemBody");
@@ -312,10 +314,18 @@
         <p style="margin:0;white-space:pre-line">${esc(x.description)}</p>
         ${(x.highlights || []).length ? `<section class="review"><div class="good"><div class="lbl">${esc(t("pros"))}</div>${list(x.highlights)}</div></section>` : ""}
         <p class="note">${esc(t("safety"))}</p>
-        <button type="button" class="btn primary wide" id="showContact">${esc(t("contact"))}</button>
-        <div class="contact" id="contactBox" hidden></div>
+        <button type="button" class="chipask" id="askAvail">💬 ${esc(CT().ask)}</button>
+        <div class="dealbtns">
+          <button type="button" class="btn primary" id="msgSeller">${esc(CT().msg)}</button>
+          ${Number(x.price) > 0 ? `<button type="button" class="btn" id="makeOffer">${esc(CT().offer)}</button>` : ""}
+        </div>
+        ${x.contact ? `<button type="button" class="btn wide" id="showContact">${esc(t("contact"))}</button><div class="contact" id="contactBox" hidden></div>` : ""}
         <a class="note" href="https://github.com/${esc(CFG.repo)}/issues/new?labels=report&title=${encodeURIComponent("Report listing " + x.id)}" target="_blank" rel="noopener">${esc(t("reportThis"))}</a>`;
-      $("showContact").onclick = () => { const b = $("contactBox"); b.textContent = x.contact || ""; b.hidden = false; $("showContact").hidden = true; };
+      if ($("showContact")) $("showContact").onclick = () => { const b = $("contactBox"); b.textContent = x.contact || ""; b.hidden = false; $("showContact").hidden = true; };
+      const chat = (o) => { if (!window.BZChat) { toast("…"); return; } dlg.close(); window.BZChat.start(x, o); };
+      $("msgSeller").onclick = () => chat({});
+      $("askAvail").onclick = () => chat({ text: CT().ask });
+      if ($("makeOffer")) $("makeOffer").onclick = () => chat({ offer: true });
       if (x.photoCount > 0) loadPhotos(x).then((ph) => { if (ph.length && $("lPhotos")) $("lPhotos").innerHTML = ph.map((u) => `<img src="${esc(u)}" alt="">`).join(""); });
     }
     dlg.showModal();
@@ -368,7 +378,7 @@
     S.listings = await fetchListings(S.country); render();
     if (openId) { document.getElementById("local").scrollIntoView({ behavior: "smooth" }); if (S.listings.some((l) => l.id === openId)) openItem("l:" + openId); }
   }
-  window.BZAPP = { country, t, reloadListings };
+  window.BZAPP = { country, t, reloadListings, listing: (id) => S.listings.find((l) => l.id === id) };
 
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {

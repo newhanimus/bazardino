@@ -1,25 +1,19 @@
 // Bazardino "Sell with AI": the seller describes the item in one sentence, Gemini writes the listing,
 // the seller checks it and publishes. Uses Firebase Auth, Firestore, App Check and AI Logic.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-import { getFirestore, collection, doc, writeBatch, serverTimestamp, query, where, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
+import { getAuth, getRedirectResult, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { collection, doc, writeBatch, serverTimestamp, query, where, getDocs, deleteDoc } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js";
+import { CFG, app, auth, db, signIn, firstName } from "./fb.js";
 
-const CFG = window.BAZARDINO || {};
-const app = initializeApp(CFG.firebase);
-if (CFG.recaptchaSiteKey) {
-  try { initializeAppCheck(app, { provider: new ReCaptchaEnterpriseProvider(CFG.recaptchaSiteKey), isTokenAutoRefreshEnabled: true }); } catch (e) { console.warn(e); }
-}
-const auth = getAuth(app), db = getFirestore(app), ai = getAI(app, { backend: new GoogleAIBackend() });
+const ai = getAI(app, { backend: new GoogleAIBackend() });
 const MODELS = CFG.aiModels || ["gemini-3.5-flash-lite", "gemini-4-hydrogen"];
 const CATS = ["tech", "home", "fashion", "beauty", "kids", "auto", "sports", "realestate", "services", "other"];
 const CONDS = ["new", "likeNew", "used", "forParts"];
 
 const TX = {
-  en: { title: "Sell with AI", intro: "Say what you're selling in your own words. Our AI writes a great listing for you in seconds.", what: "What are you selling?", ph: "Example: iPhone 13, 128 GB, blue, used 1 year, perfect screen, with charger, 450 dollars", photos: "Photos (up to 3, optional)", city: "City", contact: "How buyers reach you (phone, WhatsApp or email)", contactNote: "Shown publicly on your listing.", go: "✨ Create my listing", signin: "Sign in with Google to continue", working: "Writing your listing…", check: "Check your listing", edit: "You can change anything before publishing.", lTitle: "Title", lPrice: "Price", lDesc: "Description", lHigh: "Highlights (one per line)", lCat: "Category", lCond: "Condition", publish: "Publish now", again: "Write it again", done: "Your listing is live!", view: "See it on Bazardino", mine: "My listings", none: "You have no listings yet.", del: "Delete", sold: "Sold, remove it", blocked: "Sorry, this item can't be sold on Bazardino:", err: "Something went wrong. Please try again.", aiErr: "The AI is busy right now. Please try again in a minute.", priceAsk: "Add a price", rules: "By publishing, you confirm the item is yours, legal to sell, and honestly described.", signout: "Sign out" },
-  fr: { title: "Vendre avec l'IA", intro: "Décrivez ce que vous vendez avec vos mots. Notre IA rédige une super annonce en quelques secondes.", what: "Que vendez-vous ?", ph: "Exemple : iPhone 13, 128 Go, bleu, utilisé 1 an, écran parfait, avec chargeur, 400 euros", photos: "Photos (jusqu'à 3, facultatif)", city: "Ville", contact: "Comment vous joindre (téléphone, WhatsApp ou e-mail)", contactNote: "Affiché publiquement sur votre annonce.", go: "✨ Créer mon annonce", signin: "Connectez-vous avec Google pour continuer", working: "Rédaction de votre annonce…", check: "Vérifiez votre annonce", edit: "Vous pouvez tout modifier avant de publier.", lTitle: "Titre", lPrice: "Prix", lDesc: "Description", lHigh: "Points forts (un par ligne)", lCat: "Catégorie", lCond: "État", publish: "Publier maintenant", again: "Réécrire", done: "Votre annonce est en ligne !", view: "La voir sur Bazardino", mine: "Mes annonces", none: "Vous n'avez pas encore d'annonce.", del: "Supprimer", sold: "Vendu, la retirer", blocked: "Désolé, cet article ne peut pas être vendu sur Bazardino :", err: "Un problème est survenu. Réessayez.", aiErr: "L'IA est occupée. Réessayez dans une minute.", priceAsk: "Ajoutez un prix", rules: "En publiant, vous confirmez que l'article vous appartient, qu'il est légal et décrit honnêtement.", signout: "Se déconnecter" },
-  ar: { title: "بِع بالذكاء الاصطناعي", intro: "صف ما تبيعه بكلماتك. يكتب الذكاء الاصطناعي إعلانًا رائعًا لك في ثوانٍ.", what: "ماذا تبيع؟", ph: "مثال: آيفون 13، 128 جيجا، أزرق، مستعمل سنة، الشاشة ممتازة، مع الشاحن، 90000 دج", photos: "الصور (حتى 3، اختياري)", city: "المدينة", contact: "كيف يتواصل معك المشترون (هاتف، واتساب أو بريد)", contactNote: "يظهر للجميع في إعلانك.", go: "✨ أنشئ إعلاني", signin: "سجّل الدخول بحساب Google للمتابعة", working: "جارٍ كتابة إعلانك…", check: "راجع إعلانك", edit: "يمكنك تعديل أي شيء قبل النشر.", lTitle: "العنوان", lPrice: "السعر", lDesc: "الوصف", lHigh: "المزايا (كل ميزة في سطر)", lCat: "الفئة", lCond: "الحالة", publish: "انشر الآن", again: "أعد الكتابة", done: "إعلانك منشور الآن!", view: "شاهده على بازاردينو", mine: "إعلاناتي", none: "ليس لديك إعلانات بعد.", del: "حذف", sold: "تم البيع، احذفه", blocked: "عذرًا، لا يمكن بيع هذا المنتج على بازاردينو:", err: "حدث خطأ. حاول مرة أخرى.", aiErr: "الذكاء الاصطناعي مشغول الآن. حاول بعد دقيقة.", priceAsk: "أضف السعر", rules: "بالنشر، تؤكد أن المنتج ملكك وقانوني وموصوف بصدق.", signout: "تسجيل الخروج" }
+  en: { title: "Sell with AI", intro: "Say what you're selling in your own words. Our AI writes a great listing for you in seconds.", what: "What are you selling?", ph: "Example: iPhone 13, 128 GB, blue, used 1 year, perfect screen, with charger, 450 dollars", photos: "Photos (up to 3, optional)", city: "City", contact: "Phone or WhatsApp (optional)", contactNote: "Buyers can message you on Bazardino. A phone number is optional and shown publicly.", go: "✨ Create my listing", signin: "Sign in with Google to continue", working: "Writing your listing…", check: "Check your listing", edit: "You can change anything before publishing.", lTitle: "Title", lPrice: "Price", lDesc: "Description", lHigh: "Highlights (one per line)", lCat: "Category", lCond: "Condition", publish: "Publish now", again: "Write it again", done: "Your listing is live!", view: "See it on Bazardino", mine: "My listings", none: "You have no listings yet.", del: "Delete", sold: "Sold, remove it", blocked: "Sorry, this item can't be sold on Bazardino:", err: "Something went wrong. Please try again.", aiErr: "The AI is busy right now. Please try again in a minute.", priceAsk: "Add a price", rules: "By publishing, you confirm the item is yours, legal to sell, and honestly described.", signout: "Sign out" },
+  fr: { title: "Vendre avec l'IA", intro: "Décrivez ce que vous vendez avec vos mots. Notre IA rédige une super annonce en quelques secondes.", what: "Que vendez-vous ?", ph: "Exemple : iPhone 13, 128 Go, bleu, utilisé 1 an, écran parfait, avec chargeur, 400 euros", photos: "Photos (jusqu'à 3, facultatif)", city: "Ville", contact: "Téléphone ou WhatsApp (facultatif)", contactNote: "Les acheteurs peuvent vous écrire sur Bazardino. Le téléphone est facultatif et affiché publiquement.", go: "✨ Créer mon annonce", signin: "Connectez-vous avec Google pour continuer", working: "Rédaction de votre annonce…", check: "Vérifiez votre annonce", edit: "Vous pouvez tout modifier avant de publier.", lTitle: "Titre", lPrice: "Prix", lDesc: "Description", lHigh: "Points forts (un par ligne)", lCat: "Catégorie", lCond: "État", publish: "Publier maintenant", again: "Réécrire", done: "Votre annonce est en ligne !", view: "La voir sur Bazardino", mine: "Mes annonces", none: "Vous n'avez pas encore d'annonce.", del: "Supprimer", sold: "Vendu, la retirer", blocked: "Désolé, cet article ne peut pas être vendu sur Bazardino :", err: "Un problème est survenu. Réessayez.", aiErr: "L'IA est occupée. Réessayez dans une minute.", priceAsk: "Ajoutez un prix", rules: "En publiant, vous confirmez que l'article vous appartient, qu'il est légal et décrit honnêtement.", signout: "Se déconnecter" },
+  ar: { title: "بِع بالذكاء الاصطناعي", intro: "صف ما تبيعه بكلماتك. يكتب الذكاء الاصطناعي إعلانًا رائعًا لك في ثوانٍ.", what: "ماذا تبيع؟", ph: "مثال: آيفون 13، 128 جيجا، أزرق، مستعمل سنة، الشاشة ممتازة، مع الشاحن، 90000 دج", photos: "الصور (حتى 3، اختياري)", city: "المدينة", contact: "الهاتف أو واتساب (اختياري)", contactNote: "يمكن للمشترين مراسلتك على بازاردينو. رقم الهاتف اختياري ويظهر للجميع.", go: "✨ أنشئ إعلاني", signin: "سجّل الدخول بحساب Google للمتابعة", working: "جارٍ كتابة إعلانك…", check: "راجع إعلانك", edit: "يمكنك تعديل أي شيء قبل النشر.", lTitle: "العنوان", lPrice: "السعر", lDesc: "الوصف", lHigh: "المزايا (كل ميزة في سطر)", lCat: "الفئة", lCond: "الحالة", publish: "انشر الآن", again: "أعد الكتابة", done: "إعلانك منشور الآن!", view: "شاهده على بازاردينو", mine: "إعلاناتي", none: "ليس لديك إعلانات بعد.", del: "حذف", sold: "تم البيع، احذفه", blocked: "عذرًا، لا يمكن بيع هذا المنتج على بازاردينو:", err: "حدث خطأ. حاول مرة أخرى.", aiErr: "الذكاء الاصطناعي مشغول الآن. حاول بعد دقيقة.", priceAsk: "أضف السعر", rules: "بالنشر، تؤكد أن المنتج ملكك وقانوني وموصوف بصدق.", signout: "تسجيل الخروج" }
 };
 const lang = () => (TX[document.documentElement.lang] ? document.documentElement.lang : "en");
 const t = (k) => TX[lang()][k] ?? TX.en[k];
@@ -55,7 +49,7 @@ function stepDescribe() {
     <div id="sThumbs" class="facts"></div>
     <div class="two">
       <label><span>${esc(t("city"))}</span><input id="sCity" maxlength="60" required></label>
-      <label><span>${esc(t("contact"))}</span><input id="sContact" maxlength="120" required></label>
+      <label><span>${esc(t("contact"))}</span><input id="sContact" maxlength="120"></label>
     </div>
     <p class="note">${esc(t("contactNote"))}</p>
     <button class="btn primary wide" type="button" id="sGo">${esc(t("go"))}</button>
@@ -73,18 +67,7 @@ function stepDescribe() {
 
 const PENDING = "bz_sell_pending";
 async function ensureSignedIn() {
-  if (auth.currentUser) return auth.currentUser;
-  try {
-    const r = await signInWithPopup(auth, new GoogleAuthProvider());
-    return r.user;
-  } catch (e) {
-    // Pop-up blocked or closed by the browser: fall back to a full-page sign-in, then resume.
-    if (["auth/popup-blocked", "auth/operation-not-supported-in-this-environment", "auth/web-storage-unsupported", "auth/internal-error"].includes(e.code)) {
-      try { sessionStorage.setItem(PENDING, JSON.stringify({ what: $("sWhat")?.value || "", city: $("sCity")?.value || "", contact: $("sContact")?.value || "", photos })); } catch {}
-      await signInWithRedirect(auth, new GoogleAuthProvider());
-    }
-    throw e;
-  }
+  return signIn(() => sessionStorage.setItem(PENDING, JSON.stringify({ what: $("sWhat")?.value || "", city: $("sCity")?.value || "", contact: $("sContact")?.value || "", photos })));
 }
 const signinMsg = (e) => e && e.code === "auth/popup-closed-by-user" ? t("signin") : `${t("signin")} (${(e && (e.code || e.message)) || ""})`;
 
@@ -102,7 +85,7 @@ async function callAI(prompt) {
 
 async function generate() {
   const what = $("sWhat").value.trim(), city = $("sCity").value.trim(), contact = $("sContact").value.trim();
-  if (!what || !city || !contact) { $("sMsg").textContent = "⚠ " + [!what && t("what"), !city && t("city"), !contact && t("contact")].filter(Boolean).join(" · "); return; }
+  if (!what || !city) { $("sMsg").textContent = "⚠ " + [!what && t("what"), !city && t("city")].filter(Boolean).join(" · "); return; }
   try { await ensureSignedIn(); } catch (e) { console.warn(e); $("sMsg").textContent = signinMsg(e); return; }
   const c = window.__bzSellCountry || { code: "US", cur: "USD" };
   $("sGo").disabled = true; $("sMsg").textContent = t("working");
@@ -166,7 +149,7 @@ async function publish() {
     const thumb = photos[0] ? await (async () => { const b = await (await fetch(photos[0])).blob(); return shrink(new File([b], "p.jpg"), 360, 0.6); })() : "";
     const batch = writeBatch(db);
     batch.set(ref, {
-      uid: user.uid, status: "live", title: $("dTitle").value.trim().slice(0, 80) || draft.title,
+      uid: user.uid, sellerName: firstName(user), status: "live", title: $("dTitle").value.trim().slice(0, 80) || draft.title,
       price: Math.round(price * 100) / 100, currency: draft.currency, category: $("dCat").value, condition: $("dCond").value,
       description: $("dDesc").value.trim().slice(0, 1500), highlights: $("dHigh").value.split("\n").map((s) => s.trim()).filter(Boolean).slice(0, 5).map((s) => s.slice(0, 120)),
       city: draft.city.slice(0, 60), contact: draft.contact.slice(0, 120), country: draft.country, thumb, photoCount: photos.length, lang: lang(), createdAt: serverTimestamp()

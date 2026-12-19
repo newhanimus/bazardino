@@ -12,7 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "sell.js", "config.js", "track.js", "assets", "data", "admin"]) {
+for (const f of ["index.html", "styles.css", "app.js", "sell.js", "chat.js", "fb.js", "config.js", "track.js", "assets", "data", "admin"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
@@ -114,8 +114,10 @@ const V = Date.now().toString(36);
 import("node:fs").then(({ readdirSync, statSync }) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
   for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
-    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|track|sell)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|track|sell|chat)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
     writeFileSync(f, html);
   }
+  // Both modules must import the same fb.js URL so they share one Firebase app.
+  for (const f of ["sell.js", "chat.js"]) writeFileSync(`${OUT}/${f}`, readFileSync(`${OUT}/${f}`, "utf8").replaceAll('"./fb.js"', `"./fb.js?v=${V}"`));
   console.log(`Built ${products.length * 3} product pages into ${OUT}/ (version ${V})`);
 });

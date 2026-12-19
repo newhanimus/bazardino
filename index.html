@@ -38,6 +38,10 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.2 5 6.7 5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.5 0 5.5 3.6 4.2 6.8C19.5 16.4 12 21 12 21z"/></svg>
         <span id="savedCount">0</span>
       </button>
+      <button class="iconbtn" id="inboxBtn" type="button" title="Messages" aria-label="Messages">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></svg>
+        <span id="inboxCount" class="badge" hidden>0</span>
+      </button>
       <button class="sellbtn" id="sellBtn" type="button" data-t="sell">Sell an item</button>
     </div>
   </div>
@@ -135,11 +139,17 @@
   <div id="sellBody" class="sellform"></div>
 </dialog>
 
+<dialog id="chatDlg" class="chatdlg" aria-labelledby="chatTitle">
+  <div class="dlghead"><h2 id="chatTitle">Messages</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div id="chatBody"></div>
+</dialog>
+
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
 <script src="track.js"></script>
 <script src="app.js"></script>
 <script type="module" src="sell.js"></script>
+<script type="module" src="chat.js"></script>
 </body>
 </html>
