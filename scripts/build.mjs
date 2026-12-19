@@ -112,4 +112,13 @@ const sm = urls.map((u) => {
 }).join("\n");
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${SITE}/sitemap.xml\n`);
-console.log(`Built ${products.length * 3} product pages into ${OUT}/`);
+// Cache-busting: every build gets fresh script and style URLs.
+const V = Date.now().toString(36);
+import("node:fs").then(({ readdirSync, statSync }) => {
+  const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
+  for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|track)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    writeFileSync(f, html);
+  }
+  console.log(`Built ${products.length * 3} product pages into ${OUT}/ (version ${V})`);
+});
