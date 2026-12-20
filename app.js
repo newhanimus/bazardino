@@ -283,6 +283,7 @@
     $("savedCount").textContent = S.saved.size;
     $("savedBtn").setAttribute("aria-pressed", S.savedOnly);
     if (window.BZDeals) window.BZDeals.render();
+    if (window.BZPicks) window.BZPicks.render();
     document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
   }
 
