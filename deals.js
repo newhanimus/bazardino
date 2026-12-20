@@ -10,9 +10,9 @@
   const FB = (window.BAZARDINO || {}).firebase || {};
   const FS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
   const TX = {
-    en: { title: "🔥 Deals", note: "Price drops of 25% or more, checked by our deal hunter. Prices change fast.", all: "All", off: "{n}%+ off", store: "All stores", get: "Get deal", see: "See today's price", found: "Found {d}", share: "Share", copied: "Link copied", none: "No deals for your country right now. New ones are added every day.", disc: "Bazardino may earn a commission when you buy through these links, at no extra cost to you. Prices and stock can change; the store's price at checkout is final.", ends: "Ends {d}", deal: "Deal" },
-    fr: { title: "🔥 Bons plans", note: "Baisses de prix de 25 % ou plus, repérées par notre chasseur de promos. Les prix changent vite.", all: "Tout", off: "-{n} % et plus", store: "Toutes les boutiques", get: "Voir l'offre", see: "Voir le prix du jour", found: "Repéré le {d}", share: "Partager", copied: "Lien copié", none: "Pas de bon plan pour votre pays pour l'instant. De nouveaux arrivent chaque jour.", disc: "Bazardino peut toucher une commission sur vos achats via ces liens, sans frais pour vous. Les prix et stocks peuvent changer ; le prix affiché par la boutique fait foi.", ends: "Jusqu'au {d}", deal: "Promo" },
-    ar: { title: "🔥 العروض", note: "تخفيضات بنسبة 25٪ أو أكثر يرصدها صائد العروض لدينا. الأسعار تتغير بسرعة.", all: "الكل", off: "خصم {n}٪+", store: "كل المتاجر", get: "احصل على العرض", see: "شاهد سعر اليوم", found: "رُصد في {d}", share: "مشاركة", copied: "تم نسخ الرابط", none: "لا توجد عروض لبلدك حاليًا. نضيف عروضًا جديدة كل يوم.", disc: "قد تحصل بازاردينو على عمولة عند الشراء عبر هذه الروابط دون أي تكلفة إضافية عليك. قد تتغير الأسعار والمخزون، والسعر النهائي هو سعر المتجر.", ends: "ينتهي {d}", deal: "عرض" }
+    en: { title: "🔥 Deals", note: "Price drops of 25% or more, checked by our deal hunter. Prices change fast.", all: "All", off: "{n}%+ off", store: "All stores", get: "Get deal", see: "See today's price", found: "Found {d}", share: "Share", copied: "Link copied", none: "No deals for your country right now. New ones are added every day.", ends: "Ends {d}", deal: "Deal" },
+    fr: { title: "🔥 Bons plans", note: "Baisses de prix de 25 % ou plus, repérées par notre chasseur de promos. Les prix changent vite.", all: "Tout", off: "-{n} % et plus", store: "Toutes les boutiques", get: "Voir l'offre", see: "Voir le prix du jour", found: "Repéré le {d}", share: "Partager", copied: "Lien copié", none: "Pas de bon plan pour votre pays pour l'instant. De nouveaux arrivent chaque jour.", ends: "Jusqu'au {d}", deal: "Promo" },
+    ar: { title: "🔥 العروض", note: "تخفيضات بنسبة 25٪ أو أكثر يرصدها صائد العروض لدينا. الأسعار تتغير بسرعة.", all: "الكل", off: "خصم {n}٪+", store: "كل المتاجر", get: "احصل على العرض", see: "شاهد سعر اليوم", found: "رُصد في {d}", share: "مشاركة", copied: "تم نسخ الرابط", none: "لا توجد عروض لبلدك حاليًا. نضيف عروضًا جديدة كل يوم.", ends: "ينتهي {d}", deal: "عرض" }
   };
   const t = (k, v) => { let s = (TX[lang()] || TX.en)[k] ?? TX.en[k]; if (v) for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(b); return s; };
   const ICON = { tech: "📱", home: "🏠", fashion: "👟", beauty: "💄", kids: "🧸", auto: "🚗", sports: "⚽", toys: "🧸", kitchen: "🍳", garden: "🌱", gaming: "🎮", health: "💊", travel: "🧳", pets: "🐾", other: "🛍️" };
@@ -60,7 +60,7 @@
     if (!ready) return;
     const sec = $("hot"), list = visible();
     if (!list.length) { sec.hidden = true; return; } // no empty shelf: the section appears when this country has deals
-    $("hotTitle").textContent = t("title"); $("hotNote").textContent = t("note"); $("hotDisc").textContent = t("disc");
+    $("hotTitle").textContent = t("title"); $("hotNote").textContent = t("note");
     sec.hidden = false;
     const stores = [...new Map(list.map((d) => [d.store, d.storeName || d.store])).entries()];
     $("hotPct").innerHTML = [0, 25, 50, 75].map((n) => `<button type="button" data-pct="${n}" aria-pressed="${pct === n}">${esc(n ? t("off", { n }) : t("all"))} <span class="cnt">${list.filter((d) => d.pct >= n).length}</span></button>`).join("");

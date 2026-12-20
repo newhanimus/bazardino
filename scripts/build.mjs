@@ -116,7 +116,7 @@ for (const p of products) {
 <body><header class="top"><div class="wrap topin"><a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="52" height="50"><span>Bazardino</span></a><div class="topacts"><a class="sellbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="/#hot">All deals</a></div></div></header>
 <main class="art" style="max-width:860px;margin:0 auto;padding:24px 16px"><h1>Today's best deals</h1><p class="lead">Price drops of 25%, 50% and 75% or more, updated every day. Prices change fast; the store's price at checkout is final.</p>
 <ul style="display:grid;gap:12px;padding:0">${items || "<li>New deals are on their way.</li>"}</ul>
-<p class="note">Bazardino may earn a commission when you buy through these links, at no extra cost to you.</p></main>
+</main><footer class="foot"><div class="wrap"><p class="note">As an Amazon Associate, Bazardino may earn from qualifying purchases.</p></div></footer>
 <script src="/config.js"></script><script src="/track.js"></script></body></html>`);
   urls.push({ loc: "/deals/" });
 }
