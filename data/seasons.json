@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "winter-sales",
+    "emoji": "🏷️",
+    "start": "2026-12-26",
+    "end": "2027-02-02",
+    "words": "",
+    "langs": {
+      "en": { "title": "Winter sales 2027: the best deals", "h1": "🏷️ Winter sales 2027", "lead": "Big January discounts on tech, home, fashion and more. In France the official winter sales run from Wednesday January 6 to Tuesday February 2, 2027; in Belgium and Luxembourg they start on January 2.", "desc": "Winter sales 2027: the best discounts of January on tech, home and fashion, with products that ship to your country.", "faq": [["When do the 2027 winter sales start?", "In mainland France, on Wednesday January 6, 2027 at 8 a.m., until Tuesday February 2. In Belgium and Luxembourg, on Saturday January 2."], ["Do these products ship to my country?", "Yes. Bazardino only shows you products that the store delivers to your country."]] },
+      "fr": { "title": "Soldes d'hiver 2027 : les meilleures offres", "h1": "🏷️ Soldes d'hiver 2027", "lead": "Les grosses remises de janvier sur la tech, la maison, la mode et plus encore. En France, les soldes d'hiver officiels ont lieu du mercredi 6 janvier au mardi 2 février 2027 ; en Belgique et au Luxembourg, ils commencent le 2 janvier.", "desc": "Soldes d'hiver 2027 : les meilleures remises de janvier sur la tech, la maison et la mode, avec des produits livrés dans votre pays.", "faq": [["Quand commencent les soldes d'hiver 2027 ?", "En France métropolitaine, le mercredi 6 janvier 2027 à 8 h, jusqu'au mardi 2 février. En Belgique et au Luxembourg, le samedi 2 janvier."], ["Ces produits sont-ils livrés dans mon pays ?", "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays."]] },
+      "ar": { "title": "تخفيضات الشتاء 2027: أفضل العروض", "h1": "🏷️ تخفيضات الشتاء 2027", "lead": "خصومات يناير الكبيرة على الإلكترونيات والمنزل والأزياء وغيرها. في فرنسا تمتد التخفيضات الرسمية من الأربعاء 6 يناير إلى الثلاثاء 2 فبراير 2027.", "desc": "تخفيضات الشتاء 2027: أفضل خصومات يناير على الإلكترونيات والمنزل والأزياء، مع منتجات تُشحن إلى بلدك.", "faq": [["متى تبدأ تخفيضات الشتاء 2027؟", "في فرنسا يوم الأربعاء 6 يناير 2027 الساعة 8 صباحًا حتى الثلاثاء 2 فبراير. وفي بلجيكا ولوكسمبورغ يوم السبت 2 يناير."], ["هل تُشحن هذه المنتجات إلى بلدي؟", "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك."]] }
+    }
+  },
+  {
+    "slug": "valentines-day",
+    "emoji": "❤️",
+    "start": "2027-01-15",
+    "end": "2027-02-14",
+    "words": "bracelet|necklace|jewelry|jewellery|ring|earring|rose|flower|bouquet|perfume|watch|gift|lip|makeup|sunglasses|glasses|projector|night light|starry|led strip|coffee|mug|wallet|bag",
+    "langs": {
+      "en": { "title": "Valentine's Day gifts 2027 under every budget", "h1": "❤️ Valentine's Day gifts", "lead": "Gift ideas for February 14, 2027: jewelry, flowers that last, cozy lights and gadgets, from a few dollars up. Order early so it arrives in time.", "desc": "Valentine's Day 2027 gift ideas: jewelry, eternal roses, lights and gadgets that ship to your country. Order early so they arrive by February 14.", "faq": [["When should I order for Valentine's Day?", "Valentine's Day is Sunday, February 14, 2027. Order by late January so delivery from overseas stores arrives in time."]] },
+      "fr": { "title": "Idées cadeaux Saint-Valentin 2027 pour tous les budgets", "h1": "❤️ Cadeaux de Saint-Valentin", "lead": "Des idées pour le 14 février 2027 : bijoux, roses éternelles, lumières douces et gadgets, à partir de quelques euros. Commandez tôt pour être livré à temps.", "desc": "Saint-Valentin 2027 : idées cadeaux, bijoux, roses éternelles, lumières et gadgets livrés dans votre pays. Commandez tôt pour le 14 février.", "faq": [["Quand commander pour la Saint-Valentin ?", "La Saint-Valentin tombe le dimanche 14 février 2027. Commandez avant fin janvier pour que la livraison depuis l'étranger arrive à temps."]] },
+      "ar": { "title": "هدايا عيد الحب 2027 لكل الميزانيات", "h1": "❤️ هدايا عيد الحب", "lead": "أفكار هدايا ليوم 14 فبراير 2027: مجوهرات وورود تدوم وإضاءات وأجهزة صغيرة، بدءًا من بضعة دولارات. اطلب مبكرًا ليصل في الوقت.", "desc": "هدايا عيد الحب 2027: مجوهرات وورود دائمة وإضاءات وأجهزة تُشحن إلى بلدك. اطلب مبكرًا لتصل قبل 14 فبراير.", "faq": [["متى أطلب هدية عيد الحب؟", "يصادف عيد الحب يوم الأحد 14 فبراير 2027. اطلب قبل نهاية يناير حتى يصل الشحن من الخارج في الوقت."]] }
+    }
+  },
+  {
+    "slug": "ramadan",
+    "emoji": "🌙",
+    "start": "2027-01-10",
+    "end": "2027-03-12",
+    "words": "kitchen|cooking|thermos|thermal|bottle|mug|coffee|tea|lamp|light|lantern|led|decor|decoration|star|moon|projector|home|towel|bath|perfume|gift|bouquet|clothes|dress|bag|watch|bracelet|necklace|kids|toy",
+    "langs": {
+      "en": { "title": "Ramadan & Eid 2027 deals: home, kitchen and gifts", "h1": "🌙 Ramadan & Eid deals", "lead": "Get ready for Ramadan, expected to begin around Monday, February 8, 2027 (subject to the moon sighting), and Eid al-Fitr around March 9–10: kitchen helpers, lights and decorations, and gifts for the family.", "desc": "Ramadan 2027 and Eid al-Fitr deals: kitchen, home decoration, lights and family gifts that ship to your country.", "faq": [["When does Ramadan 2027 start?", "Astronomers expect Ramadan 2027 to begin around Monday, February 8, 2027. The exact date depends on the official moon sighting in each country."], ["When is Eid al-Fitr 2027?", "Eid al-Fitr is expected around March 9–10, 2027, depending on the moon sighting."]] },
+      "fr": { "title": "Offres Ramadan et Aïd 2027 : maison, cuisine et cadeaux", "h1": "🌙 Offres Ramadan et Aïd", "lead": "Préparez le Ramadan, attendu vers le lundi 8 février 2027 (selon l'observation de la lune), et l'Aïd el-Fitr vers le 9-10 mars : cuisine, lumières et décorations, et cadeaux pour la famille.", "desc": "Ramadan 2027 et Aïd el-Fitr : offres cuisine, décoration, lumières et cadeaux pour la famille, livrés dans votre pays.", "faq": [["Quand commence le Ramadan 2027 ?", "Les astronomes prévoient le début du Ramadan 2027 vers le lundi 8 février 2027. La date exacte dépend de l'observation officielle du croissant de lune dans chaque pays."], ["Quand a lieu l'Aïd el-Fitr 2027 ?", "L'Aïd el-Fitr est attendu vers le 9-10 mars 2027, selon l'observation de la lune."]] },
+      "ar": { "title": "عروض رمضان والعيد 2027: المنزل والمطبخ والهدايا", "h1": "🌙 عروض رمضان والعيد", "lead": "استعد لشهر رمضان المتوقع أن يبدأ نحو يوم الاثنين 8 فبراير 2027 (حسب رؤية الهلال)، ولعيد الفطر نحو 9-10 مارس: أدوات المطبخ والإضاءات والزينة وهدايا العائلة.", "desc": "عروض رمضان 2027 وعيد الفطر: المطبخ وزينة المنزل والإضاءات وهدايا العائلة مع الشحن إلى بلدك.", "faq": [["متى يبدأ رمضان 2027؟", "يتوقع الفلكيون أن يبدأ رمضان 2027 نحو يوم الاثنين 8 فبراير 2027، ويتحدد الموعد الرسمي برؤية الهلال في كل بلد."], ["متى عيد الفطر 2027؟", "يُتوقع عيد الفطر نحو 9-10 مارس 2027 حسب رؤية الهلال."]] }
+    }
+  }
+]

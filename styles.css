@@ -329,3 +329,8 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .catarrow[hidden]{display:none}
 [dir=rtl] .catarrow.l{left:auto;right:0;background:linear-gradient(270deg,var(--bg,#0f1724) 55%,transparent);justify-content:flex-end}
 [dir=rtl] .catarrow.r{right:auto;left:0;background:linear-gradient(90deg,var(--bg,#0f1724) 55%,transparent);justify-content:flex-start}
+
+/* ---------- seasonal deals strip ---------- */
+.seasons{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 0;scrollbar-width:none}
+.seasons a{flex:0 0 auto;display:inline-flex;gap:6px;align-items:center;padding:9px 16px;border-radius:999px;text-decoration:none;color:inherit;font-weight:700;background:linear-gradient(135deg,color-mix(in srgb,var(--brand,#e8562a) 30%,transparent),color-mix(in srgb,var(--gold,#f5b83d) 25%,transparent));border:1.5px solid var(--line,#fff3)}
+.seasons a:hover{border-color:var(--gold,#f5b83d)}

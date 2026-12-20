@@ -12,7 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "deals.js", "picks.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin"]) {
+for (const f of ["index.html", "styles.css", "app.js", "deals.js", "picks.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
@@ -122,8 +122,41 @@ for (const p of products) {
   urls.push({ loc: "/deals/" });
 }
 
+
+// Seasonal landing pages (winter sales, Valentine's Day, Ramadan) in English, French and Arabic.
+let SEASONS = [];
+try { SEASONS = JSON.parse(readFileSync("data/seasons.json", "utf8")); } catch {}
+const seasonUrl = (lang, slug) => `${LANGS[lang].prefix}/deals/${slug}/`;
+for (const se of SEASONS) {
+  if (se.end && se.end < today) continue;
+  for (const lang of Object.keys(LANGS)) {
+    const L = se.langs[lang]; if (!L) continue;
+    const alts = Object.keys(LANGS).filter((l) => se.langs[l]).map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${seasonUrl(l, se.slug)}">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}${seasonUrl("en", se.slug)}">`;
+    const faq = (L.faq || []).map(([q, a]) => `<details class="card" style="padding:12px 14px"><summary><b>${esc(q)}</b></summary><p>${esc(a)}</p></details>`).join("");
+    const ld = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: (L.faq || []).map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+    const others = SEASONS.filter((x) => x.slug !== se.slug && (!x.end || x.end >= today) && x.langs[lang]).map((x) => `<a class="btn" href="${seasonUrl(lang, x.slug)}">${esc(x.langs[lang].h1)}</a>`).join(" ");
+    const dir = mkdirSync(`${OUT}${seasonUrl(lang, se.slug)}`, { recursive: true });
+    writeFileSync(`${OUT}${seasonUrl(lang, se.slug)}index.html`, `<!DOCTYPE html><html lang="${lang}" dir="${LANGS[lang].dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(L.title)} | Bazardino</title><meta name="description" content="${esc(L.desc)}">
+<link rel="canonical" href="${SITE}${seasonUrl(lang, se.slug)}">${alts}
+<meta property="og:title" content="${esc(L.title)}"><meta property="og:description" content="${esc(L.desc)}"><meta property="og:image" content="${SITE}/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script></head>
+<body><header class="top"><div class="wrap topin"><a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="52" height="50"><span>Bazardino</span></a></div></header>
+<main><section class="band picks"><div class="wrap"><div class="sechead"><h1>${esc(L.h1)}</h1><p class="mute">${esc(L.lead)}</p></div>
+<div class="grid" id="seasonGrid" data-words="${esc(se.words || "")}"></div>
+<div class="picksmore"><button type="button" class="btn" id="seasonMore" hidden></button></div>
+<div style="display:grid;gap:10px;margin-top:28px">${faq}</div>
+${others ? `<p style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">${others}</p>` : ""}
+</div></section></main>
+<footer class="foot"><div class="wrap"><p class="note">${lang === "fr" ? "Bazardino peut percevoir une commission sur les achats effectués via ces liens." : lang === "ar" ? "قد يحصل بازاردينو على عمولة من المشتريات عبر هذه الروابط." : "Bazardino may earn a commission from purchases made through these links."}</p></div></footer>
+<script src="/config.js"></script><script src="/track.js"></script><script src="/season.js"></script></body></html>`);
+    urls.push({ loc: seasonUrl(lang, se.slug) });
+  }
+}
+
 // Crawlable links to every review from the home page.
-const links = [`<a href="/deals/">Today's deals</a>`].concat(products.map((p) => `<a href="/p/${p.id}/">${esc(p.name.en)}</a>`)).join(" · ");
+const links = [`<a href="/deals/">Today's deals</a>`].concat(SEASONS.filter((x) => !x.end || x.end >= today).map((x) => `<a href="/deals/${x.slug}/">${esc(x.langs.en.h1.replace(/^\S+\s/, ""))}</a>`)).concat(products.map((p) => `<a href="/p/${p.id}/">${esc(p.name.en)}</a>`)).join(" · ");
 const home = readFileSync(`${OUT}/index.html`, "utf8").replace("<!--SEO_LINKS-->", `<p class="mute seo">${links}</p>`);
 writeFileSync(`${OUT}/index.html`, home);
 
@@ -138,7 +171,7 @@ const V = Date.now().toString(36);
 import("node:fs").then(({ readdirSync, statSync }) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
   for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
-    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|deals|picks|theme|shops|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|deals|picks|season|theme|shops|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
     writeFileSync(f, html);
   }
   // Both modules must import the same fb.js URL so they share one Firebase app.

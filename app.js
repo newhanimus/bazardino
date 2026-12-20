@@ -491,3 +491,17 @@
   bar.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   setTimeout(update, 300); update();
 })();
+
+/* Seasonal strip: link to the visitor's language version and translate the labels. */
+(() => {
+  const SL = { fr: { "winter-sales": "Soldes d'hiver", "valentines-day": "Saint-Valentin", ramadan: "Ramadan et Aïd" }, ar: { "winter-sales": "تخفيضات الشتاء", "valentines-day": "عيد الحب", ramadan: "رمضان والعيد" } };
+  const paint = () => {
+    const l = document.documentElement.lang, pre = l === "fr" ? "/fr" : l === "ar" ? "/ar" : "";
+    document.querySelectorAll("#seasons a[data-season]").forEach((a) => {
+      const k = a.dataset.season; a.href = `${pre}/deals/${k}/`;
+      if (!a.dataset.en) a.dataset.en = a.querySelector("span").textContent;
+      a.querySelector("span").textContent = (SL[l] && SL[l][k]) || a.dataset.en;
+    });
+  };
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
