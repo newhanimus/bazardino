@@ -335,3 +335,5 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .seasons{display:flex;gap:10px;overflow-x:auto;padding:14px 16px 0;scrollbar-width:none}
 .seasons a{flex:0 0 auto;display:inline-flex;gap:6px;align-items:center;padding:9px 16px;border-radius:999px;text-decoration:none;color:inherit;font-weight:700;background:linear-gradient(135deg,color-mix(in srgb,var(--brand,#e8562a) 30%,transparent),color-mix(in srgb,var(--gold,#f5b83d) 25%,transparent));border:1.5px solid var(--line,#fff3)}
 .seasons a:hover{border-color:var(--gold,#f5b83d)}
+
+.dinowrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center}.dinovid{position:relative}.dinovid video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:20px;box-shadow:0 14px 34px #0004;background:#2a1a10}.dinoinfo h2{margin:0 0 6px}.dinoinfo h3{margin:0 0 10px;font-size:1.15rem}.dinoprice b{font-size:1.6rem}.dinoprice s{opacity:.6}.dinoprice .off{color:#c0392b;font-weight:700}@media(max-width:760px){.dinowrap{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.dinovid{width:220px}}
