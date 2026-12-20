@@ -57,6 +57,7 @@
   function render() {
     if (!ready) return;
     const sec = $("hot"), list = visible();
+    if (!list.length) { sec.hidden = true; return; } // no empty shelf: the section appears when this country has deals
     $("hotTitle").textContent = t("title"); $("hotNote").textContent = t("note"); $("hotDisc").textContent = t("disc");
     sec.hidden = false;
     const stores = [...new Map(list.map((d) => [d.store, d.storeName || d.store])).entries()];

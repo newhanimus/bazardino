@@ -176,6 +176,7 @@
     cond: "any", min: "", max: "", sort: "new", savedOnly: false,
     saved: new Set(store.get("saved", [])), products: [], listings: []
   };
+  store.set("country", S.country); // one source of truth for deals, affiliate links and colors
   const t = (k, vars) => { let s = (T[S.lang] && T[S.lang][k]) ?? T.en[k] ?? k; if (vars) for (const [a, b] of Object.entries(vars)) s = s.split("{" + a + "}").join(b); return s; };
   const L = (o) => (o && typeof o === "object" ? o[S.lang] ?? o.en ?? "" : o ?? "");
   const country = () => COUNTRIES.find((c) => c.code === S.country) || COUNTRIES[0];
