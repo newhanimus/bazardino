@@ -51,7 +51,8 @@
   document.addEventListener("click", (e) => { if (e.target.closest("#seasonMore")) { limit += 24; render(); } });
   Promise.all([fsJSON("settings/picks"), getJSON("/data/picks.json")]).then(([live, base]) => {
     const fromLive = live && live.v === 1 && Array.isArray(live.items) ? live.items.map((r) => decode(r, live.C)).filter(Boolean) : [];
-    list = fromLive.length ? fromLive : ((base && base.items) || []);
+    const fromFile = base && base.v === 1 && Array.isArray(base.items) ? base.items.map((r) => decode(r, base.C)).filter(Boolean) : ((base && base.items) || []);
+    list = fromLive.length ? fromLive : fromFile;
     render();
   });
 })();

@@ -38,7 +38,8 @@
     hidden = new Set(cfg.hidden || []);
     // The big catalog saved from /admin (compact rows) wins; the built-in list is the fallback.
     const fromLive = live && live.v === 1 && Array.isArray(live.items) ? live.items.map((r) => decode(r, live.C)).filter(Boolean) : [];
-    items = (fromLive.length ? fromLive : (json.items || [])).filter((p) => p && p.id && p.url && p.title && Array.isArray(p.ships));
+    const fromFile = json && json.v === 1 && Array.isArray(json.items) ? json.items.map((r) => decode(r, json.C)).filter(Boolean) : (json.items || []);
+    items = (fromLive.length ? fromLive : fromFile).filter((p) => p && p.id && p.url && p.title && Array.isArray(p.ships));
     ready = true; render();
   }
   // Row: [itemId, title, price, was, imageKey, rating, sold30d, commission%, shipsHexMask, higherCommission(0/1)]
