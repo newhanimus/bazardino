@@ -54,7 +54,7 @@
   }
   const pct = (p) => (p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0);
   // Rank by what a click is likely to earn: popularity, commission per sale, rating, higher-commission offers.
-  const score = (p) => Math.log10((p.sold || 0) + 10) * 10 + Math.min((p.price || 0) * (p.cr || 7) / 100, 6) * 4 + pct(p) / 20 + (p.rating || 0) + (p.hc ? 3 : 0);
+  const score = (p) => Math.log10((p.sold || 0) + 10) * 14 + Math.min((p.price || 0) * (p.cr || 7) / 100, 3) * 3 + pct(p) / 20 + (p.rating || 0) + (p.hc ? 3 : 0);
 
   function visible() {
     const c = country(), seen = new Set();
