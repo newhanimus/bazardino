@@ -1,38 +1,936 @@
 [
-  {
-    "slug": "winter-sales",
-    "emoji": "🏷️",
-    "start": "2026-12-26",
-    "end": "2027-02-02",
-    "words": "",
-    "langs": {
-      "en": { "title": "Winter sales 2027: the best deals", "h1": "🏷️ Winter sales 2027", "lead": "Big January discounts on tech, home, fashion and more. In France the official winter sales run from Wednesday January 6 to Tuesday February 2, 2027; in Belgium and Luxembourg they start on January 2.", "desc": "Winter sales 2027: the best discounts of January on tech, home and fashion, with products that ship to your country.", "faq": [["When do the 2027 winter sales start?", "In mainland France, on Wednesday January 6, 2027 at 8 a.m., until Tuesday February 2. In Belgium and Luxembourg, on Saturday January 2."], ["Do these products ship to my country?", "Yes. Bazardino only shows you products that the store delivers to your country."]] },
-      "fr": { "title": "Soldes d'hiver 2027 : les meilleures offres", "h1": "🏷️ Soldes d'hiver 2027", "lead": "Les grosses remises de janvier sur la tech, la maison, la mode et plus encore. En France, les soldes d'hiver officiels ont lieu du mercredi 6 janvier au mardi 2 février 2027 ; en Belgique et au Luxembourg, ils commencent le 2 janvier.", "desc": "Soldes d'hiver 2027 : les meilleures remises de janvier sur la tech, la maison et la mode, avec des produits livrés dans votre pays.", "faq": [["Quand commencent les soldes d'hiver 2027 ?", "En France métropolitaine, le mercredi 6 janvier 2027 à 8 h, jusqu'au mardi 2 février. En Belgique et au Luxembourg, le samedi 2 janvier."], ["Ces produits sont-ils livrés dans mon pays ?", "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays."]] },
-      "ar": { "title": "تخفيضات الشتاء 2027: أفضل العروض", "h1": "🏷️ تخفيضات الشتاء 2027", "lead": "خصومات يناير الكبيرة على الإلكترونيات والمنزل والأزياء وغيرها. في فرنسا تمتد التخفيضات الرسمية من الأربعاء 6 يناير إلى الثلاثاء 2 فبراير 2027.", "desc": "تخفيضات الشتاء 2027: أفضل خصومات يناير على الإلكترونيات والمنزل والأزياء، مع منتجات تُشحن إلى بلدك.", "faq": [["متى تبدأ تخفيضات الشتاء 2027؟", "في فرنسا يوم الأربعاء 6 يناير 2027 الساعة 8 صباحًا حتى الثلاثاء 2 فبراير. وفي بلجيكا ولوكسمبورغ يوم السبت 2 يناير."], ["هل تُشحن هذه المنتجات إلى بلدي؟", "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك."]] }
-    }
+ {
+  "slug": "christmas",
+  "emoji": "🎄",
+  "start": "2026-11-20",
+  "end": "2026-12-25",
+  "label": {
+   "en": "Christmas gifts",
+   "fr": "Cadeaux de Noël",
+   "ar": "هدايا الكريسماس"
   },
-  {
-    "slug": "valentines-day",
-    "emoji": "❤️",
-    "start": "2027-01-15",
-    "end": "2027-02-14",
-    "words": "bracelet|necklace|jewelry|jewellery|ring|earring|rose|flower|bouquet|perfume|watch|gift|lip|makeup|sunglasses|glasses|projector|night light|starry|led strip|coffee|mug|wallet|bag",
-    "langs": {
-      "en": { "title": "Valentine's Day gifts 2027 under every budget", "h1": "❤️ Valentine's Day gifts", "lead": "Gift ideas for February 14, 2027: jewelry, flowers that last, cozy lights and gadgets, from a few dollars up. Order early so it arrives in time.", "desc": "Valentine's Day 2027 gift ideas: jewelry, eternal roses, lights and gadgets that ship to your country. Order early so they arrive by February 14.", "faq": [["When should I order for Valentine's Day?", "Valentine's Day is Sunday, February 14, 2027. Order by late January so delivery from overseas stores arrives in time."]] },
-      "fr": { "title": "Idées cadeaux Saint-Valentin 2027 pour tous les budgets", "h1": "❤️ Cadeaux de Saint-Valentin", "lead": "Des idées pour le 14 février 2027 : bijoux, roses éternelles, lumières douces et gadgets, à partir de quelques euros. Commandez tôt pour être livré à temps.", "desc": "Saint-Valentin 2027 : idées cadeaux, bijoux, roses éternelles, lumières et gadgets livrés dans votre pays. Commandez tôt pour le 14 février.", "faq": [["Quand commander pour la Saint-Valentin ?", "La Saint-Valentin tombe le dimanche 14 février 2027. Commandez avant fin janvier pour que la livraison depuis l'étranger arrive à temps."]] },
-      "ar": { "title": "هدايا عيد الحب 2027 لكل الميزانيات", "h1": "❤️ هدايا عيد الحب", "lead": "أفكار هدايا ليوم 14 فبراير 2027: مجوهرات وورود تدوم وإضاءات وأجهزة صغيرة، بدءًا من بضعة دولارات. اطلب مبكرًا ليصل في الوقت.", "desc": "هدايا عيد الحب 2027: مجوهرات وورود دائمة وإضاءات وأجهزة تُشحن إلى بلدك. اطلب مبكرًا لتصل قبل 14 فبراير.", "faq": [["متى أطلب هدية عيد الحب؟", "يصادف عيد الحب يوم الأحد 14 فبراير 2027. اطلب قبل نهاية يناير حتى يصل الشحن من الخارج في الوقت."]] }
-    }
-  },
-  {
-    "slug": "ramadan",
-    "emoji": "🌙",
-    "start": "2027-01-10",
-    "end": "2027-03-12",
-    "words": "kitchen|cooking|thermos|thermal|bottle|mug|coffee|tea|lamp|light|lantern|led|decor|decoration|star|moon|projector|home|towel|bath|perfume|gift|bouquet|clothes|dress|bag|watch|bracelet|necklace|kids|toy",
-    "langs": {
-      "en": { "title": "Ramadan & Eid 2027 deals: home, kitchen and gifts", "h1": "🌙 Ramadan & Eid deals", "lead": "Get ready for Ramadan, expected to begin around Monday, February 8, 2027 (subject to the moon sighting), and Eid al-Fitr around March 9–10: kitchen helpers, lights and decorations, and gifts for the family.", "desc": "Ramadan 2027 and Eid al-Fitr deals: kitchen, home decoration, lights and family gifts that ship to your country.", "faq": [["When does Ramadan 2027 start?", "Astronomers expect Ramadan 2027 to begin around Monday, February 8, 2027. The exact date depends on the official moon sighting in each country."], ["When is Eid al-Fitr 2027?", "Eid al-Fitr is expected around March 9–10, 2027, depending on the moon sighting."]] },
-      "fr": { "title": "Offres Ramadan et Aïd 2027 : maison, cuisine et cadeaux", "h1": "🌙 Offres Ramadan et Aïd", "lead": "Préparez le Ramadan, attendu vers le lundi 8 février 2027 (selon l'observation de la lune), et l'Aïd el-Fitr vers le 9-10 mars : cuisine, lumières et décorations, et cadeaux pour la famille.", "desc": "Ramadan 2027 et Aïd el-Fitr : offres cuisine, décoration, lumières et cadeaux pour la famille, livrés dans votre pays.", "faq": [["Quand commence le Ramadan 2027 ?", "Les astronomes prévoient le début du Ramadan 2027 vers le lundi 8 février 2027. La date exacte dépend de l'observation officielle du croissant de lune dans chaque pays."], ["Quand a lieu l'Aïd el-Fitr 2027 ?", "L'Aïd el-Fitr est attendu vers le 9-10 mars 2027, selon l'observation de la lune."]] },
-      "ar": { "title": "عروض رمضان والعيد 2027: المنزل والمطبخ والهدايا", "h1": "🌙 عروض رمضان والعيد", "lead": "استعد لشهر رمضان المتوقع أن يبدأ نحو يوم الاثنين 8 فبراير 2027 (حسب رؤية الهلال)، ولعيد الفطر نحو 9-10 مارس: أدوات المطبخ والإضاءات والزينة وهدايا العائلة.", "desc": "عروض رمضان 2027 وعيد الفطر: المطبخ وزينة المنزل والإضاءات وهدايا العائلة مع الشحن إلى بلدك.", "faq": [["متى يبدأ رمضان 2027؟", "يتوقع الفلكيون أن يبدأ رمضان 2027 نحو يوم الاثنين 8 فبراير 2027، ويتحدد الموعد الرسمي برؤية الهلال في كل بلد."], ["متى عيد الفطر 2027؟", "يُتوقع عيد الفطر نحو 9-10 مارس 2027 حسب رؤية الهلال."]] }
-    }
+  "words": "gift|toy|toys|plush|doll|puzzle|lego|game|gaming|kids|watch|earbuds|headphones|speaker|lamp|light|led|perfume|makeup|jewelry|necklace|bracelet|mug|blanket|slippers|gloves|scarf|drone|camera|projector|tracker",
+  "langs": {
+   "en": {
+    "title": "Christmas gifts 2026: best-selling ideas",
+    "h1": "🎄 Christmas gift ideas",
+    "lead": "The most-bought gifts this season for kids, him, her and the whole family. Christmas Day is Friday, December 25, 2026, so order early and check the delivery date before you buy.",
+    "desc": "Christmas gift ideas 2026: the best-selling gifts for kids, him and her, from stores that ship to your country.",
+    "faq": [
+     [
+      "When should I order to get my gifts before Christmas?",
+      "As early as you can. Each store shows its estimated delivery date on the product page: check it before you buy. Your local Amazon is usually the fastest for last-minute gifts."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Cadeaux de Noël 2026 : les idées les plus vendues",
+    "h1": "🎄 Idées cadeaux de Noël",
+    "lead": "Les cadeaux les plus achetés cette saison pour les enfants, lui, elle et toute la famille. Noël tombe le vendredi 25 décembre 2026 : commandez tôt et vérifiez la date de livraison avant d'acheter.",
+    "desc": "Idées cadeaux de Noël 2026 : les cadeaux les plus vendus pour enfants, homme et femme, livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand commander pour recevoir mes cadeaux avant Noël ?",
+      "Le plus tôt possible. Chaque boutique indique sa date de livraison estimée sur la page du produit : vérifiez-la avant d'acheter. Votre Amazon local est souvent le plus rapide pour les cadeaux de dernière minute."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "هدايا الكريسماس 2026: أكثر الأفكار مبيعًا",
+    "h1": "🎄 أفكار هدايا الكريسماس",
+    "lead": "الهدايا الأكثر شراءً هذا الموسم للأطفال وله ولها ولكل العائلة. يصادف يوم الكريسماس الجمعة 25 ديسمبر 2026، فاطلب مبكرًا وتحقّق من موعد التوصيل قبل الشراء.",
+    "desc": "أفكار هدايا الكريسماس 2026: الهدايا الأكثر مبيعًا للأطفال وله ولها، من متاجر تشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى أطلب لأستلم الهدايا قبل الكريسماس؟",
+      "في أقرب وقت ممكن. يعرض كل متجر موعد التوصيل المتوقع في صفحة المنتج، فتحقّق منه قبل الشراء."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
   }
+ },
+ {
+  "slug": "new-year",
+  "emoji": "🎆",
+  "start": "2026-12-20",
+  "end": "2027-01-03",
+  "label": {
+   "en": "New Year party",
+   "fr": "Nouvel An",
+   "ar": "رأس السنة"
+  },
+  "words": "party|light|lights|led|neon|decor|decoration|balloon|glass|glasses|speaker|microphone|karaoke|projector|disco|lamp|camera|fireworks|costume|dress|watch",
+  "langs": {
+   "en": {
+    "title": "New Year 2027 party: lights, speakers and decor",
+    "h1": "🎆 New Year 2027 party",
+    "lead": "Everything for the countdown to 2027: LED lights, party speakers, karaoke microphones, decorations and outfits.",
+    "desc": "New Year 2027 party deals: LED lights, speakers, karaoke and decorations that ship to your country.",
+    "faq": [
+     [
+      "When is New Year 2027?",
+      "New Year's Eve is Thursday, December 31, 2026, and New Year's Day is Friday, January 1, 2027."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Nouvel An 2027 : lumières, enceintes et déco de fête",
+    "h1": "🎆 Fête du Nouvel An 2027",
+    "lead": "Tout pour le compte à rebours vers 2027 : guirlandes LED, enceintes, micros karaoké, déco et tenues de fête.",
+    "desc": "Bons plans Nouvel An 2027 : lumières LED, enceintes, karaoké et décorations livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est le Nouvel An 2027 ?",
+      "Le réveillon de la Saint-Sylvestre a lieu le jeudi 31 décembre 2026 et le jour de l'An le vendredi 1er janvier 2027."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "حفلة رأس السنة 2027: إضاءة ومكبرات صوت وزينة",
+    "h1": "🎆 حفلة رأس السنة 2027",
+    "lead": "كل ما تحتاجه للعد التنازلي إلى 2027: إضاءة LED ومكبرات صوت وميكروفونات كاريوكي وزينة.",
+    "desc": "عروض رأس السنة 2027: إضاءة LED ومكبرات صوت وكاريوكي وزينة تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى رأس السنة 2027؟",
+      "ليلة رأس السنة الخميس 31 ديسمبر 2026، ويوم رأس السنة الجمعة 1 يناير 2027."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "winter-sales",
+  "emoji": "🏷️",
+  "start": "2026-12-26",
+  "end": "2027-02-02",
+  "words": "",
+  "langs": {
+   "en": {
+    "title": "Winter sales 2027: the best deals",
+    "h1": "🏷️ Winter sales 2027",
+    "lead": "Big January discounts on tech, home, fashion and more. In France the official winter sales run from Wednesday January 6 to Tuesday February 2, 2027; in Belgium and Luxembourg they start on January 2.",
+    "desc": "Winter sales 2027: the best discounts of January on tech, home and fashion, with products that ship to your country.",
+    "faq": [
+     [
+      "When do the 2027 winter sales start?",
+      "In mainland France, on Wednesday January 6, 2027 at 8 a.m., until Tuesday February 2. In Belgium and Luxembourg, on Saturday January 2."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Soldes d'hiver 2027 : les meilleures offres",
+    "h1": "🏷️ Soldes d'hiver 2027",
+    "lead": "Les grosses remises de janvier sur la tech, la maison, la mode et plus encore. En France, les soldes d'hiver officiels ont lieu du mercredi 6 janvier au mardi 2 février 2027 ; en Belgique et au Luxembourg, ils commencent le 2 janvier.",
+    "desc": "Soldes d'hiver 2027 : les meilleures remises de janvier sur la tech, la maison et la mode, avec des produits livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand commencent les soldes d'hiver 2027 ?",
+      "En France métropolitaine, le mercredi 6 janvier 2027 à 8 h, jusqu'au mardi 2 février. En Belgique et au Luxembourg, le samedi 2 janvier."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "تخفيضات الشتاء 2027: أفضل العروض",
+    "h1": "🏷️ تخفيضات الشتاء 2027",
+    "lead": "خصومات يناير الكبيرة على الإلكترونيات والمنزل والأزياء وغيرها. في فرنسا تمتد التخفيضات الرسمية من الأربعاء 6 يناير إلى الثلاثاء 2 فبراير 2027.",
+    "desc": "تخفيضات الشتاء 2027: أفضل خصومات يناير على الإلكترونيات والمنزل والأزياء، مع منتجات تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى تبدأ تخفيضات الشتاء 2027؟",
+      "في فرنسا يوم الأربعاء 6 يناير 2027 الساعة 8 صباحًا حتى الثلاثاء 2 فبراير. وفي بلجيكا ولوكسمبورغ يوم السبت 2 يناير."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك."
+     ]
+    ]
+   }
+  },
+  "label": {
+   "en": "Winter sales",
+   "fr": "Soldes d'hiver",
+   "ar": "تخفيضات الشتاء"
+  }
+ },
+ {
+  "slug": "ramadan",
+  "emoji": "🌙",
+  "start": "2027-01-10",
+  "end": "2027-03-12",
+  "words": "kitchen|cooking|thermos|thermal|bottle|mug|coffee|tea|lamp|light|lantern|led|decor|decoration|star|moon|projector|home|towel|bath|perfume|gift|bouquet|clothes|dress|bag|watch|bracelet|necklace|kids|toy",
+  "langs": {
+   "en": {
+    "title": "Ramadan & Eid 2027 deals: home, kitchen and gifts",
+    "h1": "🌙 Ramadan & Eid deals",
+    "lead": "Get ready for Ramadan, expected to begin around Monday, February 8, 2027 (subject to the moon sighting), and Eid al-Fitr around March 9–10: kitchen helpers, lights and decorations, and gifts for the family.",
+    "desc": "Ramadan 2027 and Eid al-Fitr deals: kitchen, home decoration, lights and family gifts that ship to your country.",
+    "faq": [
+     [
+      "When does Ramadan 2027 start?",
+      "Astronomers expect Ramadan 2027 to begin around Monday, February 8, 2027. The exact date depends on the official moon sighting in each country."
+     ],
+     [
+      "When is Eid al-Fitr 2027?",
+      "Eid al-Fitr is expected around March 9–10, 2027, depending on the moon sighting."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Offres Ramadan et Aïd 2027 : maison, cuisine et cadeaux",
+    "h1": "🌙 Offres Ramadan et Aïd",
+    "lead": "Préparez le Ramadan, attendu vers le lundi 8 février 2027 (selon l'observation de la lune), et l'Aïd el-Fitr vers le 9-10 mars : cuisine, lumières et décorations, et cadeaux pour la famille.",
+    "desc": "Ramadan 2027 et Aïd el-Fitr : offres cuisine, décoration, lumières et cadeaux pour la famille, livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand commence le Ramadan 2027 ?",
+      "Les astronomes prévoient le début du Ramadan 2027 vers le lundi 8 février 2027. La date exacte dépend de l'observation officielle du croissant de lune dans chaque pays."
+     ],
+     [
+      "Quand a lieu l'Aïd el-Fitr 2027 ?",
+      "L'Aïd el-Fitr est attendu vers le 9-10 mars 2027, selon l'observation de la lune."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "عروض رمضان والعيد 2027: المنزل والمطبخ والهدايا",
+    "h1": "🌙 عروض رمضان والعيد",
+    "lead": "استعد لشهر رمضان المتوقع أن يبدأ نحو يوم الاثنين 8 فبراير 2027 (حسب رؤية الهلال)، ولعيد الفطر نحو 9-10 مارس: أدوات المطبخ والإضاءات والزينة وهدايا العائلة.",
+    "desc": "عروض رمضان 2027 وعيد الفطر: المطبخ وزينة المنزل والإضاءات وهدايا العائلة مع الشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى يبدأ رمضان 2027؟",
+      "يتوقع الفلكيون أن يبدأ رمضان 2027 نحو يوم الاثنين 8 فبراير 2027، ويتحدد الموعد الرسمي برؤية الهلال في كل بلد."
+     ],
+     [
+      "متى عيد الفطر 2027؟",
+      "يُتوقع عيد الفطر نحو 9-10 مارس 2027 حسب رؤية الهلال."
+     ]
+    ]
+   }
+  },
+  "label": {
+   "en": "Ramadan & Eid",
+   "fr": "Ramadan et Aïd",
+   "ar": "رمضان والعيد"
+  }
+ },
+ {
+  "slug": "lunar-new-year",
+  "emoji": "🧧",
+  "start": "2027-01-10",
+  "end": "2027-02-07",
+  "label": {
+   "en": "Lunar New Year",
+   "fr": "Nouvel An chinois",
+   "ar": "رأس السنة القمرية"
+  },
+  "words": "red|lantern|gold|decor|decoration|tea|teapot|kitchen|rice|chopsticks|gift|light|lights|plush|jewelry|bracelet",
+  "langs": {
+   "en": {
+    "title": "Lunar New Year 2027 deals: decor and gifts",
+    "h1": "🧧 Lunar New Year 2027",
+    "lead": "Red lanterns, gold decorations, tea sets and gifts to welcome the Year of the Goat on Saturday, February 6, 2027.",
+    "desc": "Lunar New Year 2027 deals: red lanterns, decorations, tea sets and gifts that ship to your country.",
+    "faq": [
+     [
+      "When is Lunar New Year 2027?",
+      "Lunar (Chinese) New Year falls on Saturday, February 6, 2027, the start of the Year of the Goat."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Nouvel An chinois 2027 : déco et cadeaux",
+    "h1": "🧧 Nouvel An chinois 2027",
+    "lead": "Lanternes rouges, décorations dorées, services à thé et cadeaux pour l'année de la Chèvre, le samedi 6 février 2027.",
+    "desc": "Bons plans Nouvel An chinois 2027 : lanternes, décorations, services à thé et cadeaux livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est le Nouvel An chinois 2027 ?",
+      "Le Nouvel An lunaire tombe le samedi 6 février 2027 : c'est le début de l'année de la Chèvre."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "رأس السنة القمرية 2027: زينة وهدايا",
+    "h1": "🧧 رأس السنة القمرية 2027",
+    "lead": "فوانيس حمراء وزينة ذهبية وأطقم شاي وهدايا للاحتفال بسنة الماعز يوم السبت 6 فبراير 2027.",
+    "desc": "عروض رأس السنة القمرية 2027: فوانيس وزينة وأطقم شاي وهدايا تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى رأس السنة القمرية 2027؟",
+      "تصادف رأس السنة القمرية (الصينية) يوم السبت 6 فبراير 2027، بداية سنة الماعز."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "valentines-day",
+  "emoji": "❤️",
+  "start": "2027-01-15",
+  "end": "2027-02-14",
+  "words": "bracelet|necklace|jewelry|jewellery|ring|earring|rose|flower|bouquet|perfume|watch|gift|lip|makeup|sunglasses|glasses|projector|night light|starry|led strip|coffee|mug|wallet|bag",
+  "langs": {
+   "en": {
+    "title": "Valentine's Day gifts 2027 under every budget",
+    "h1": "❤️ Valentine's Day gifts",
+    "lead": "Gift ideas for February 14, 2027: jewelry, flowers that last, cozy lights and gadgets, from a few dollars up. Order early so it arrives in time.",
+    "desc": "Valentine's Day 2027 gift ideas: jewelry, eternal roses, lights and gadgets that ship to your country. Order early so they arrive by February 14.",
+    "faq": [
+     [
+      "When should I order for Valentine's Day?",
+      "Valentine's Day is Sunday, February 14, 2027. Order by late January so delivery from overseas stores arrives in time."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Idées cadeaux Saint-Valentin 2027 pour tous les budgets",
+    "h1": "❤️ Cadeaux de Saint-Valentin",
+    "lead": "Des idées pour le 14 février 2027 : bijoux, roses éternelles, lumières douces et gadgets, à partir de quelques euros. Commandez tôt pour être livré à temps.",
+    "desc": "Saint-Valentin 2027 : idées cadeaux, bijoux, roses éternelles, lumières et gadgets livrés dans votre pays. Commandez tôt pour le 14 février.",
+    "faq": [
+     [
+      "Quand commander pour la Saint-Valentin ?",
+      "La Saint-Valentin tombe le dimanche 14 février 2027. Commandez avant fin janvier pour que la livraison depuis l'étranger arrive à temps."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "هدايا عيد الحب 2027 لكل الميزانيات",
+    "h1": "❤️ هدايا عيد الحب",
+    "lead": "أفكار هدايا ليوم 14 فبراير 2027: مجوهرات وورود تدوم وإضاءات وأجهزة صغيرة، بدءًا من بضعة دولارات. اطلب مبكرًا ليصل في الوقت.",
+    "desc": "هدايا عيد الحب 2027: مجوهرات وورود دائمة وإضاءات وأجهزة تُشحن إلى بلدك. اطلب مبكرًا لتصل قبل 14 فبراير.",
+    "faq": [
+     [
+      "متى أطلب هدية عيد الحب؟",
+      "يصادف عيد الحب يوم الأحد 14 فبراير 2027. اطلب قبل نهاية يناير حتى يصل الشحن من الخارج في الوقت."
+     ]
+    ]
+   }
+  },
+  "label": {
+   "en": "Valentine's Day",
+   "fr": "Saint-Valentin",
+   "ar": "عيد الحب"
+  }
+ },
+ {
+  "slug": "mothers-day",
+  "emoji": "💐",
+  "start": "2027-02-15",
+  "end": "2027-05-31",
+  "label": {
+   "en": "Mother's Day",
+   "fr": "Fête des mères",
+   "ar": "عيد الأم"
+  },
+  "words": "flower|flowers|bouquet|rose|perfume|jewelry|jewellery|necklace|bracelet|earring|ring|bag|handbag|scarf|makeup|lip|skincare|massage|massager|mug|kitchen|blanket|slippers|watch",
+  "langs": {
+   "en": {
+    "title": "Mother's Day 2027 gifts: best sellers",
+    "h1": "💐 Mother's Day gifts",
+    "lead": "Jewelry, beauty, cozy home gifts and more for Mom. The date depends on your country: March 7, 2027 in the UK and Ireland, March 21 in most Arab countries, May 9 in the US, Canada and Australia, and May 30 in France.",
+    "desc": "Mother's Day 2027 gift ideas: jewelry, beauty and cozy gifts for Mom, from stores that ship to your country.",
+    "faq": [
+     [
+      "When is Mother's Day 2027?",
+      "It depends on the country: Sunday, March 7 in the UK and Ireland; March 21 in Egypt and most Arab countries; Sunday, May 2 in Spain and Portugal; Sunday, May 9 in the US, Canada, Australia and Italy; May 10 in Mexico; May 26 in Poland; and Sunday, May 30 in France."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Fête des mères 2027 : idées cadeaux les plus vendues",
+    "h1": "💐 Cadeaux fête des mères",
+    "lead": "Bijoux, beauté, cadeaux cocooning et plus encore pour maman. La date dépend du pays : le dimanche 30 mai 2027 en France, le 9 mai en Belgique (hors Anvers), aux États-Unis et au Canada, le 21 mars au Maghreb et dans la plupart des pays arabes.",
+    "desc": "Idées cadeaux fête des mères 2027 : bijoux, beauté et cadeaux douillets pour maman, livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est la fête des mères 2027 ?",
+      "En France, le dimanche 30 mai 2027. En Belgique, en Suisse, au Canada et aux États-Unis, le dimanche 9 mai. Au Royaume-Uni, le 7 mars. En Égypte et dans la plupart des pays arabes, le 21 mars."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "عيد الأم 2027: أفضل الهدايا مبيعًا",
+    "h1": "💐 هدايا عيد الأم",
+    "lead": "مجوهرات ومستحضرات تجميل وهدايا منزلية دافئة وأكثر للأم. يصادف عيد الأم 21 مارس 2027 في مصر ومعظم الدول العربية، و30 مايو في فرنسا، و9 مايو في الولايات المتحدة وكندا.",
+    "desc": "أفكار هدايا عيد الأم 2027: مجوهرات وتجميل وهدايا دافئة للأم، من متاجر تشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى عيد الأم 2027؟",
+      "في مصر ومعظم الدول العربية يوم 21 مارس 2027. في فرنسا الأحد 30 مايو، وفي الولايات المتحدة وكندا الأحد 9 مايو، وفي المملكة المتحدة 7 مارس."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "easter",
+  "emoji": "🐣",
+  "start": "2027-03-01",
+  "end": "2027-03-29",
+  "countries": [
+   "US",
+   "CA",
+   "MX",
+   "BR",
+   "AR",
+   "CO",
+   "CL",
+   "GB",
+   "IE",
+   "FR",
+   "BE",
+   "NL",
+   "LU",
+   "CH",
+   "DE",
+   "AT",
+   "ES",
+   "PT",
+   "IT",
+   "PL",
+   "SE",
+   "AU",
+   "NZ",
+   "ZA",
+   "PH",
+   "LB"
+  ],
+  "label": {
+   "en": "Easter",
+   "fr": "Pâques",
+   "ar": "عيد الفصح"
+  },
+  "words": "easter|egg|eggs|bunny|rabbit|chocolate|basket|spring|garden|flower|flowers|kids|toy|toys|plush|decor|decoration|baking|kitchen",
+  "langs": {
+   "en": {
+    "title": "Easter 2027 deals: baskets, toys and spring decor",
+    "h1": "🐣 Easter 2027",
+    "lead": "Egg-hunt kits, plush bunnies, baking tools and spring decorations for Easter Sunday, March 28, 2027.",
+    "desc": "Easter 2027 deals: egg-hunt kits, plush bunnies, baking tools and spring decor that ship to your country.",
+    "faq": [
+     [
+      "When is Easter 2027?",
+      "Easter Sunday is March 28, 2027, and Easter Monday is March 29, 2027."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Pâques 2027 : paniers, jouets et déco de printemps",
+    "h1": "🐣 Pâques 2027",
+    "lead": "Kits de chasse aux œufs, lapins en peluche, ustensiles de pâtisserie et déco de printemps pour le dimanche de Pâques, le 28 mars 2027.",
+    "desc": "Bons plans Pâques 2027 : chasse aux œufs, peluches, pâtisserie et déco de printemps livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est Pâques 2027 ?",
+      "Le dimanche de Pâques est le 28 mars 2027 et le lundi de Pâques le 29 mars 2027."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "عيد الفصح 2027: سلال وألعاب وزينة الربيع",
+    "h1": "🐣 عيد الفصح 2027",
+    "lead": "أطقم البحث عن البيض وأرانب محشوة وأدوات خَبز وزينة الربيع لأحد الفصح، 28 مارس 2027.",
+    "desc": "عروض عيد الفصح 2027: أطقم البيض والألعاب المحشوة وأدوات الخبز وزينة الربيع تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى عيد الفصح 2027؟",
+      "أحد الفصح (حسب التقويم الغربي) يوم 28 مارس 2027."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "eid-al-adha",
+  "emoji": "🐑",
+  "start": "2027-04-20",
+  "end": "2027-05-20",
+  "countries": [
+   "DZ",
+   "MA",
+   "TN",
+   "EG",
+   "SA",
+   "AE",
+   "QA",
+   "KW",
+   "JO",
+   "LB",
+   "SN",
+   "CI",
+   "CM",
+   "NG",
+   "TR",
+   "PK",
+   "BD",
+   "ID",
+   "MY",
+   "FR",
+   "BE",
+   "GB",
+   "DE",
+   "NL",
+   "US",
+   "CA"
+  ],
+  "label": {
+   "en": "Eid al-Adha",
+   "fr": "Aïd el-Kébir",
+   "ar": "عيد الأضحى"
+  },
+  "words": "kitchen|knife|grill|bbq|barbecue|cooking|pot|pan|plate|serving|tea|coffee|thermos|decor|decoration|lantern|light|lights|gift|kids|toy|toys|dress|abaya|perfume|prayer",
+  "langs": {
+   "en": {
+    "title": "Eid al-Adha 2027 deals: kitchen, home and gifts",
+    "h1": "🐑 Eid al-Adha 2027",
+    "lead": "Grills, cooking and serving sets, home decor, outfits and gifts for the family. Eid al-Adha 2027 is expected around Sunday, May 16, 2027; the exact day depends on the moon sighting.",
+    "desc": "Eid al-Adha 2027 deals: grills, cooking sets, decor, outfits and gifts that ship to your country.",
+    "faq": [
+     [
+      "When is Eid al-Adha 2027?",
+      "It is expected around Sunday, May 16, 2027. The exact date is confirmed by the moon sighting and can differ by a day between countries."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Aïd el-Kébir 2027 : cuisine, maison et cadeaux",
+    "h1": "🐑 Aïd el-Kébir 2027",
+    "lead": "Barbecues, ustensiles de cuisine et de service, déco, tenues et cadeaux pour la famille. L'Aïd el-Adha 2027 est attendu vers le dimanche 16 mai 2027 ; le jour exact dépend de l'observation de la lune.",
+    "desc": "Bons plans Aïd el-Kébir 2027 : barbecues, cuisine, déco, tenues et cadeaux livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est l'Aïd el-Kébir 2027 ?",
+      "Il est attendu vers le dimanche 16 mai 2027. La date exacte est confirmée par l'observation de la lune et peut varier d'un jour selon les pays."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "عيد الأضحى 2027: مطبخ ومنزل وهدايا",
+    "h1": "🐑 عيد الأضحى 2027",
+    "lead": "شوايات وأطقم طبخ وتقديم وزينة وملابس وهدايا للعائلة. يُتوقع أن يكون عيد الأضحى 2027 في حدود الأحد 16 مايو 2027، ويتحدد اليوم بدقة برؤية الهلال.",
+    "desc": "عروض عيد الأضحى 2027: شوايات وأطقم طبخ وزينة وملابس وهدايا تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى عيد الأضحى 2027؟",
+      "يُتوقع في حدود الأحد 16 مايو 2027. يتأكد التاريخ برؤية الهلال وقد يختلف بيوم بين الدول."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "fathers-day",
+  "emoji": "👔",
+  "start": "2027-05-20",
+  "end": "2027-06-21",
+  "label": {
+   "en": "Father's Day",
+   "fr": "Fête des pères",
+   "ar": "عيد الأب"
+  },
+  "words": "tool|tools|toolkit|screwdriver|drill|wrench|car|dash ?cam|watch|wallet|belt|grill|bbq|knife|headphones|earbuds|speaker|gaming|tracker|flashlight|shaver|trimmer|massage|massager|golf|fishing",
+  "langs": {
+   "en": {
+    "title": "Father's Day 2027 gifts: tools, tech and more",
+    "h1": "👔 Father's Day gifts",
+    "lead": "Tools, car gadgets, tech, grilling gear and more for Dad. Father's Day is Sunday, June 20, 2027 in the US, UK, Canada and France.",
+    "desc": "Father's Day 2027 gift ideas: tools, car gadgets, tech and grilling gear, from stores that ship to your country.",
+    "faq": [
+     [
+      "When is Father's Day 2027?",
+      "Sunday, June 20, 2027 in the US, UK, Ireland, Canada and France. In Italy, Spain and Portugal it is March 19; in Germany, May 6 (Ascension Day); in Australia and New Zealand, September 5."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Fête des pères 2027 : outils, high-tech et plus",
+    "h1": "👔 Cadeaux fête des pères",
+    "lead": "Outils, gadgets auto, high-tech, barbecue et plus pour papa. La fête des pères tombe le dimanche 20 juin 2027 en France.",
+    "desc": "Idées cadeaux fête des pères 2027 : outils, gadgets auto, high-tech et barbecue, livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est la fête des pères 2027 ?",
+      "En France, en Belgique, au Canada et aux États-Unis, le dimanche 20 juin 2027. En Suisse, le 6 juin. En Italie et en Espagne, le 19 mars."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "عيد الأب 2027: أدوات وإلكترونيات وأكثر",
+    "h1": "👔 هدايا عيد الأب",
+    "lead": "أدوات وإكسسوارات سيارات وإلكترونيات وأدوات شواء وأكثر للأب. يصادف عيد الأب في معظم الدول العربية 21 يونيو 2027.",
+    "desc": "أفكار هدايا عيد الأب 2027: أدوات وإكسسوارات سيارات وإلكترونيات، من متاجر تشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى عيد الأب 2027؟",
+      "في معظم الدول العربية يوم 21 يونيو 2027، وفي الولايات المتحدة والمملكة المتحدة وفرنسا الأحد 20 يونيو 2027."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "back-to-school",
+  "emoji": "🎒",
+  "start": "2027-07-15",
+  "end": "2027-09-15",
+  "label": {
+   "en": "Back to school",
+   "fr": "Rentrée scolaire",
+   "ar": "العودة إلى المدارس"
+  },
+  "words": "backpack|bag|pen|pencil|notebook|stationery|calculator|laptop|tablet|keyboard|mouse|headphones|earbuds|lamp|desk|bottle|lunch|watch|usb|charger|cable|power ?bank",
+  "langs": {
+   "en": {
+    "title": "Back to school 2027: bags, tech and supplies",
+    "h1": "🎒 Back to school 2027",
+    "lead": "Backpacks, stationery, laptops accessories, headphones and desk lamps for the new school year.",
+    "desc": "Back to school 2027 deals: backpacks, stationery, tech accessories and desk lamps that ship to your country.",
+    "faq": [
+     [
+      "When is back to school 2027?",
+      "Most schools in the US start in August and in Europe in early September 2027 (in France, around September 1)."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Rentrée scolaire 2027 : cartables, high-tech et fournitures",
+    "h1": "🎒 Rentrée 2027",
+    "lead": "Sacs à dos, fournitures, accessoires PC, écouteurs et lampes de bureau pour la nouvelle année scolaire.",
+    "desc": "Bons plans rentrée 2027 : sacs à dos, fournitures, accessoires high-tech et lampes de bureau livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est la rentrée scolaire 2027 ?",
+      "En France, autour du 1er septembre 2027. En Belgique francophone, fin août. Vérifiez le calendrier officiel de votre académie."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "العودة إلى المدارس 2027: حقائب وإلكترونيات ولوازم",
+    "h1": "🎒 العودة إلى المدارس 2027",
+    "lead": "حقائب ظهر وأدوات مدرسية وملحقات حاسوب وسماعات ومصابيح مكتب للعام الدراسي الجديد.",
+    "desc": "عروض العودة إلى المدارس 2027: حقائب وأدوات مدرسية وملحقات إلكترونية تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى العودة إلى المدارس 2027؟",
+      "تبدأ الدراسة في معظم الدول بين أواخر أغسطس ومنتصف سبتمبر 2027. راجع التقويم الرسمي في بلدك."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "halloween",
+  "emoji": "🎃",
+  "start": "2027-10-01",
+  "end": "2027-10-31",
+  "countries": [
+   "US",
+   "CA",
+   "MX",
+   "GB",
+   "IE",
+   "FR",
+   "BE",
+   "NL",
+   "DE",
+   "AT",
+   "CH",
+   "ES",
+   "IT",
+   "PL",
+   "SE",
+   "AU",
+   "NZ",
+   "JP",
+   "KR",
+   "PH"
+  ],
+  "label": {
+   "en": "Halloween",
+   "fr": "Halloween",
+   "ar": "الهالوين"
+  },
+  "words": "halloween|pumpkin|costume|mask|wig|skeleton|spider|witch|ghost|candy|light|lights|led|decor|decoration|makeup|party",
+  "langs": {
+   "en": {
+    "title": "Halloween 2027: costumes, masks and decor",
+    "h1": "🎃 Halloween 2027",
+    "lead": "Costumes, masks, LED decorations and party supplies for Sunday, October 31, 2027.",
+    "desc": "Halloween 2027 deals: costumes, masks, LED decor and party supplies that ship to your country.",
+    "faq": [
+     [
+      "When is Halloween 2027?",
+      "Halloween is Sunday, October 31, 2027."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Halloween 2027 : costumes, masques et déco",
+    "h1": "🎃 Halloween 2027",
+    "lead": "Costumes, masques, décorations LED et accessoires de fête pour le dimanche 31 octobre 2027.",
+    "desc": "Bons plans Halloween 2027 : costumes, masques, déco LED et fête, livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand est Halloween 2027 ?",
+      "Halloween tombe le dimanche 31 octobre 2027."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "الهالوين 2027: أزياء وأقنعة وزينة",
+    "h1": "🎃 الهالوين 2027",
+    "lead": "أزياء وأقنعة وزينة LED ومستلزمات حفلات ليوم الأحد 31 أكتوبر 2027.",
+    "desc": "عروض الهالوين 2027: أزياء وأقنعة وزينة LED تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى الهالوين 2027؟",
+      "يصادف الهالوين الأحد 31 أكتوبر 2027."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "singles-day",
+  "emoji": "🛍️",
+  "start": "2027-10-28",
+  "end": "2027-11-11",
+  "label": {
+   "en": "11.11 Singles' Day",
+   "fr": "Soldes 11.11",
+   "ar": "تخفيضات 11.11"
+  },
+  "words": "",
+  "langs": {
+   "en": {
+    "title": "11.11 Singles' Day 2027: the biggest AliExpress sale",
+    "h1": "🛍️ 11.11 Singles' Day 2027",
+    "lead": "The world's biggest online shopping day, Thursday, November 11, 2027, with AliExpress's deepest discounts of the year.",
+    "desc": "11.11 Singles' Day 2027: the biggest AliExpress discounts of the year on products that ship to your country.",
+    "faq": [
+     [
+      "When is 11.11 2027?",
+      "Singles' Day is Thursday, November 11, 2027. AliExpress usually starts its 11.11 deals a few days before."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Soldes 11.11 2027 : la plus grande vente AliExpress",
+    "h1": "🛍️ 11.11 2027",
+    "lead": "La plus grande journée de shopping en ligne au monde, le jeudi 11 novembre 2027, avec les plus fortes remises AliExpress de l'année.",
+    "desc": "Soldes 11.11 2027 : les plus grosses remises AliExpress de l'année sur des produits livrés dans votre pays.",
+    "faq": [
+     [
+      "Quand a lieu le 11.11 en 2027 ?",
+      "Le jeudi 11 novembre 2027. AliExpress lance généralement ses offres 11.11 quelques jours avant."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "تخفيضات 11.11 لعام 2027: أكبر تخفيضات علي إكسبريس",
+    "h1": "🛍️ 11.11 لعام 2027",
+    "lead": "أكبر يوم للتسوق عبر الإنترنت في العالم، الخميس 11 نوفمبر 2027، مع أكبر خصومات علي إكسبريس في السنة.",
+    "desc": "تخفيضات 11.11 لعام 2027: أكبر خصومات علي إكسبريس على منتجات تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى 11.11 لعام 2027؟",
+      "يوم الخميس 11 نوفمبر 2027، وعادةً تبدأ عروض علي إكسبريس قبله بأيام."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ },
+ {
+  "slug": "black-friday",
+  "emoji": "🖤",
+  "start": "2027-11-12",
+  "end": "2027-11-30",
+  "label": {
+   "en": "Black Friday",
+   "fr": "Black Friday",
+   "ar": "الجمعة السوداء"
+  },
+  "words": "",
+  "langs": {
+   "en": {
+    "title": "Black Friday & Cyber Monday 2027 deals",
+    "h1": "🖤 Black Friday 2027",
+    "lead": "The biggest discounts of the year on tech, home and fashion. Black Friday is November 26, 2027 and Cyber Monday is November 29, 2027.",
+    "desc": "Black Friday and Cyber Monday 2027: the biggest discounts on tech, home and fashion that ship to your country.",
+    "faq": [
+     [
+      "When is Black Friday 2027?",
+      "Black Friday is Friday, November 26, 2027, the day after US Thanksgiving. Cyber Monday is Monday, November 29, 2027."
+     ],
+     [
+      "Do these products ship to my country?",
+      "Yes. Bazardino only shows you products that the store delivers to your country. Check the delivery date on the store page before you buy."
+     ]
+    ]
+   },
+   "fr": {
+    "title": "Black Friday et Cyber Monday 2027 : les bons plans",
+    "h1": "🖤 Black Friday 2027",
+    "lead": "Les plus grosses remises de l'année sur la tech, la maison et la mode. Black Friday le 26 novembre 2027, Cyber Monday le 29 novembre 2027.",
+    "desc": "Black Friday et Cyber Monday 2027 : les plus grosses remises sur la tech, la maison et la mode, livrées dans votre pays.",
+    "faq": [
+     [
+      "Quand est le Black Friday 2027 ?",
+      "Le vendredi 26 novembre 2027. Le Cyber Monday suit le lundi 29 novembre 2027."
+     ],
+     [
+      "Ces produits sont-ils livrés dans mon pays ?",
+      "Oui. Bazardino n'affiche que des produits que la boutique livre dans votre pays. Vérifiez la date de livraison sur la page de la boutique avant d'acheter."
+     ]
+    ]
+   },
+   "ar": {
+    "title": "الجمعة السوداء والاثنين الإلكتروني 2027",
+    "h1": "🖤 الجمعة السوداء 2027",
+    "lead": "أكبر خصومات السنة على الإلكترونيات والمنزل والأزياء. الجمعة السوداء 26 نوفمبر 2027 والاثنين الإلكتروني 29 نوفمبر 2027.",
+    "desc": "الجمعة السوداء 2027: أكبر الخصومات على الإلكترونيات والمنزل والأزياء تُشحن إلى بلدك.",
+    "faq": [
+     [
+      "متى الجمعة السوداء 2027؟",
+      "الجمعة 26 نوفمبر 2027، ويليها الاثنين الإلكتروني في 29 نوفمبر 2027."
+     ],
+     [
+      "هل تُشحن هذه المنتجات إلى بلدي؟",
+      "نعم. لا يعرض بازاردينو إلا المنتجات التي يوصلها المتجر إلى بلدك. تحقّق من موعد التوصيل في صفحة المتجر قبل الشراء."
+     ]
+    ]
+   }
+  }
+ }
 ]

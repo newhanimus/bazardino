@@ -157,7 +157,11 @@ ${others ? `<p style="margin-top:20px;display:flex;gap:8px;flex-wrap:wrap">${oth
 
 // Crawlable links to every review from the home page.
 const links = [`<a href="/deals/">Today's deals</a>`].concat(SEASONS.filter((x) => !x.end || x.end >= today).map((x) => `<a href="/deals/${x.slug}/">${esc(x.langs.en.h1.replace(/^\S+\s/, ""))}</a>`)).concat(products.map((p) => `<a href="/p/${p.id}/">${esc(p.name.en)}</a>`)).join(" · ");
-const home = readFileSync(`${OUT}/index.html`, "utf8").replace("<!--SEO_LINKS-->", `<p class="mute seo">${links}</p>`);
+// Seasonal strip on the home page: holidays running now or starting within 75 days, by date.
+const soon = new Date(Date.now() + 75 * 864e5).toISOString().slice(0, 10);
+const chips = SEASONS.filter((x) => x.label && (!x.end || x.end >= today) && x.start <= soon).sort((a, b) => a.start.localeCompare(b.start))
+  .map((x) => `<a data-season="${esc(x.slug)}" data-start="${esc(x.start)}" data-end="${esc(x.end || "")}" data-countries="${esc((x.countries || []).join(","))}" data-fr="${esc(x.label.fr || x.label.en)}" data-ar="${esc(x.label.ar || x.label.en)}" href="/deals/${esc(x.slug)}/">${x.emoji} <span>${esc(x.label.en)}</span></a>`).join("\n    ");
+const home = readFileSync(`${OUT}/index.html`, "utf8").replace("<!--SEO_LINKS-->", `<p class="mute seo">${links}</p>`).replace("<!--SEASON_CHIPS-->", chips);
 writeFileSync(`${OUT}/index.html`, home);
 
 const sm = urls.map((u) => {

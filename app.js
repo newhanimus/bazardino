@@ -293,7 +293,7 @@
     $("savedCount").textContent = S.saved.size;
     $("savedBtn").setAttribute("aria-pressed", S.savedOnly);
     if (window.BZDeals) window.BZDeals.render();
-    if (window.BZPicks) window.BZPicks.render(); if (window.BZDinoPick) window.BZDinoPick.render(); if (window.BZBest) window.BZBest.render();
+    if (window.BZPicks) window.BZPicks.render(); if (window.BZDinoPick) window.BZDinoPick.render(); if (window.BZBest) window.BZBest.render(); if (window.BZSeasons) window.BZSeasons.paint();
     document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
   }
 
@@ -492,16 +492,23 @@
   setTimeout(update, 300); update();
 })();
 
-/* Seasonal strip: link to the visitor's language version and translate the labels. */
+/* Seasonal strip: link to the visitor's language version, translate the labels, and hide
+   holidays that are over or not celebrated in the visitor's country. */
 (() => {
-  const SL = { fr: { "winter-sales": "Soldes d'hiver", "valentines-day": "Saint-Valentin", ramadan: "Ramadan et Aïd" }, ar: { "winter-sales": "تخفيضات الشتاء", "valentines-day": "عيد الحب", ramadan: "رمضان والعيد" } };
   const paint = () => {
     const l = document.documentElement.lang, pre = l === "fr" ? "/fr" : l === "ar" ? "/ar" : "";
+    const c = window.BZ ? window.BZ.country() : "", today = new Date().toISOString().slice(0, 10);
+    let shown = 0;
     document.querySelectorAll("#seasons a[data-season]").forEach((a) => {
       const k = a.dataset.season; a.href = `${pre}/deals/${k}/`;
       if (!a.dataset.en) a.dataset.en = a.querySelector("span").textContent;
-      a.querySelector("span").textContent = (SL[l] && SL[l][k]) || a.dataset.en;
+      a.querySelector("span").textContent = (l === "fr" && a.dataset.fr) || (l === "ar" && a.dataset.ar) || a.dataset.en;
+      const cs = (a.dataset.countries || "").split(",").filter(Boolean);
+      const ok = (!a.dataset.end || a.dataset.end >= today) && (!cs.length || !c || cs.includes(c)) && shown < 7;
+      a.hidden = !ok; if (ok) shown++;
     });
+    const nav = document.getElementById("seasons"); if (nav) nav.hidden = !shown;
   };
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  addEventListener("bz:country", paint); window.BZSeasons = { paint };
 })();
