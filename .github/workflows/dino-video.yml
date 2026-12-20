@@ -31,7 +31,7 @@ jobs:
       - name: Make the video
         env:
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
-          DASHSCOPE_WORKSPACE_ID: ${{ vars.DASHSCOPE_WORKSPACE_ID }}
+          DASHSCOPE_WORKSPACE_ID: ${{ vars.DASHSCOPE_WORKSPACE_ID || 'ws-in2bzcvjqpofb5yx' }}
         run: node scripts/dino-video.mjs
       - name: Commit and deploy
         env:
