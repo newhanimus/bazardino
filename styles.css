@@ -274,3 +274,10 @@ dialog::backdrop{background:#0d1020a6}
 /* ---------- country themes (theme.js sets the colors from the flag) ---------- */
 .top::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--flag,linear-gradient(90deg,var(--brand),var(--gold)));pointer-events:none}
 body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+/* real flag images (Windows can't draw flag emojis) */
+.flagimg{width:24px;height:18px;border-radius:3px;object-fit:cover;box-shadow:0 0 0 1px #0002;flex:0 0 auto;display:inline-block;vertical-align:middle}
+#countryFlag{display:inline-flex}
+#countryBtn{display:inline-flex;align-items:center;gap:6px;max-width:190px}
+#countryName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:900px){#countryName{display:none}}
+.countrylist button{display:flex;align-items:center;gap:10px}

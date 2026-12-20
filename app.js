@@ -180,6 +180,7 @@
   const t = (k, vars) => { let s = (T[S.lang] && T[S.lang][k]) ?? T.en[k] ?? k; if (vars) for (const [a, b] of Object.entries(vars)) s = s.split("{" + a + "}").join(b); return s; };
   const L = (o) => (o && typeof o === "object" ? o[S.lang] ?? o.en ?? "" : o ?? "");
   const country = () => COUNTRIES.find((c) => c.code === S.country) || COUNTRIES[0];
+  const flagImg = (code) => `<img class="flagimg" src="/assets/flags/${String(code).toLowerCase()}.svg" alt="" width="24" height="18" loading="lazy">`;
   const flag = (code) => code.replace(/./g, (ch) => String.fromCodePoint(127397 + ch.charCodeAt(0)));
   const cName = (code) => { try { return new Intl.DisplayNames([S.lang], { type: "region" }).of(code); } catch { return code; } };
   const locale = () => (S.lang === "ar" ? "ar-" : S.lang + "-") + S.country;
@@ -197,9 +198,9 @@
     document.querySelectorAll("[data-tp]").forEach((el) => { el.placeholder = t(el.dataset.tp); });
     $("lang").value = S.lang;
     const c = country(), name = cName(c.code);
-    $("countryFlag").textContent = flag(c.code);
+    $("countryFlag").innerHTML = flagImg(c.code);
     $("countryName").textContent = name;
-    $("heroKicker").textContent = t("kicker", { flag: flag(c.code), country: name });
+    $("heroKicker").textContent = t("kicker", { flag: "", country: name }).replace(/\s+/g, " ").trim();
     $("heroTitle").textContent = t("heroTitle", { country: name });
     $("dealsTitle").textContent = t("trending", { country: name });
     $("dealsNote").textContent = t("trendingNote", { store: storeName(c.amz) });
@@ -339,7 +340,7 @@
     const rows = COUNTRIES.map((c) => ({ ...c, name: cName(c.code) }))
       .filter((c) => !q || c.name.toLowerCase().includes(q) || c.code.toLowerCase() === q)
       .sort((a, b) => a.name.localeCompare(b.name, S.lang));
-    $("countryList").innerHTML = rows.map((c) => `<button type="button" data-country="${c.code}" aria-current="${c.code === S.country}"><span>${flag(c.code)}</span><span>${esc(c.name)}</span></button>`).join("");
+    $("countryList").innerHTML = rows.map((c) => `<button type="button" data-country="${c.code}" aria-current="${c.code === S.country}">${flagImg(c.code)}<span>${esc(c.name)}</span></button>`).join("");
   }
   function setCountry(code) {
     S.country = code; store.set("country", code);
@@ -388,7 +389,7 @@
 
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-open],[data-save],[data-cat],[data-country],[data-close]");
+    const el = e.target.closest("[data-open],[data-save],[data-cat],button[data-country],[data-close]");
     if (!el) return;
     const d = el.dataset;
     if (d.save) {

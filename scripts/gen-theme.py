@@ -68,7 +68,7 @@ js="""/* Bazardino country themes: colors taken from each country's flag (contra
     const t = T[code], s = document.documentElement.style;
     if (!t) { KEYS.forEach((k) => s.removeProperty("--" + k)); return; }
     KEYS.forEach((k) => s.setProperty("--" + k, t[k]));
-    document.documentElement.dataset.country = code;
+    document.documentElement.dataset.theme = code;
     let m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t.meta;
   }
   apply(pick());
