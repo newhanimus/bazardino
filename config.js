@@ -20,21 +20,21 @@ window.BAZARDINO = {
   aiModels: ["gemini-3.5-flash-lite", "gemini-4-hydrogen"],
 
   // Your Amazon Associates tracking IDs, one per Amazon store.
-  // Leave "" until Amazon approves you. Example: "amazon.com": "bazardino-20"
+  // Global earning: one US tracking ID earns in 10 Amazon stores (US, CA, UK, FR, DE, IT, ES, NL, PL, SE). Leave "" for others. Example: "amazon.com": "bazardino-20"
   amazonTags: {
     "amazon.com": "bazardino-20",
-    "amazon.ca": "",
+    "amazon.ca": "bazardino-20",
     "amazon.com.mx": "",
     "amazon.com.br": "",
-    "amazon.co.uk": "",
-    "amazon.fr": "",
-    "amazon.de": "",
-    "amazon.es": "",
-    "amazon.it": "",
-    "amazon.nl": "",
+    "amazon.co.uk": "bazardino-20",
+    "amazon.fr": "bazardino-20",
+    "amazon.de": "bazardino-20",
+    "amazon.es": "bazardino-20",
+    "amazon.it": "bazardino-20",
+    "amazon.nl": "bazardino-20",
     "amazon.com.be": "",
-    "amazon.pl": "",
-    "amazon.se": "",
+    "amazon.pl": "bazardino-20",
+    "amazon.se": "bazardino-20",
     "amazon.com.tr": "",
     "amazon.eg": "",
     "amazon.sa": "",
