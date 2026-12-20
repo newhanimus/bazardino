@@ -16,6 +16,7 @@ for (const f of ["index.html", "styles.css", "app.js", "deals.js", "theme.js", "
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
+const photoUrl = (p, w, h) => (/^photo-[0-9a-f-]+$/.test(String(p.photo || "")) ? `https://images.unsplash.com/${p.photo}?w=${w}&h=${h}&fit=crop&auto=format&q=70` : "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LANGS = {
   en: { dir: "ltr", prefix: "", store: "amazon.com", t: { title: "{name}: why everyone wants it", see: "See price on Amazon", pros: "Highlights", best: "Perfect for", tag: "Trending now", why: "Why it's trending", home: "All trending products", ai: "Product descriptions are written with AI. Check the details and price on the store before you buy.", disc: "As an Amazon Associate, Bazardino may earn from qualifying purchases.", more: "More trending products" } },
@@ -45,7 +46,7 @@ function page(p, lang) {
 ${alts}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(summary)}">
-<meta property="og:image" content="${SITE}/assets/og.jpg">
+<meta property="og:image" content="${photoUrl(p, 1200, 630) || SITE + "/assets/og.jpg"}">
 <meta name="theme-color" content="#e8562a">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -69,7 +70,7 @@ ${alts}
 <main class="art">
 <p class="crumb"><a href="/">Bazardino</a> › ${esc(name)}</p>
 <span class="verdict v-worth">${esc(t.tag)}</span>
-<h1>${esc(title)}</h1>
+${photoUrl(p, 900, 506) ? `<img src="${photoUrl(p, 900, 506)}" alt="" width="900" height="506" style="width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:0 0 16px">` : ""}<h1>${esc(title)}</h1>
 <p class="lead">${esc(summary)}</p>
 <p class="mute"><b>${esc(t.why)}:</b> ${esc(pick(p.signal, lang))}</p>
 <section class="review">

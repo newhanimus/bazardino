@@ -286,3 +286,10 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .dimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px}
 .dimg.hasimg .demoji{display:none}
 .dimg .dbadge,.dimg .dstore{z-index:1}
+/* heart on deals sits top-right; the discount badge is top-left */
+.dimg .heart{top:8px;inset-inline-end:8px;z-index:2}
+.dimg .dstore{bottom:8px}
+/* trending product photos (icon stays underneath as a fallback) */
+.thumb,.ibig{position:relative;overflow:hidden}
+.pphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.thumb .badge{z-index:1;position:absolute}

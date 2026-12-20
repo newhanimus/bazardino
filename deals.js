@@ -10,9 +10,9 @@
   const FB = (window.BAZARDINO || {}).firebase || {};
   const FS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
   const TX = {
-    en: { title: "🔥 Deals", note: "Price drops of 25% or more, checked by our deal hunter. Prices change fast.", all: "All", off: "{n}%+ off", store: "All stores", get: "Get deal", see: "See today's price", found: "Found {d}", share: "Share", copied: "Link copied", none: "No deals for your country right now. New ones are added every day.", ends: "Ends {d}", deal: "Deal" },
-    fr: { title: "🔥 Bons plans", note: "Baisses de prix de 25 % ou plus, repérées par notre chasseur de promos. Les prix changent vite.", all: "Tout", off: "-{n} % et plus", store: "Toutes les boutiques", get: "Voir l'offre", see: "Voir le prix du jour", found: "Repéré le {d}", share: "Partager", copied: "Lien copié", none: "Pas de bon plan pour votre pays pour l'instant. De nouveaux arrivent chaque jour.", ends: "Jusqu'au {d}", deal: "Promo" },
-    ar: { title: "🔥 العروض", note: "تخفيضات بنسبة 25٪ أو أكثر يرصدها صائد العروض لدينا. الأسعار تتغير بسرعة.", all: "الكل", off: "خصم {n}٪+", store: "كل المتاجر", get: "احصل على العرض", see: "شاهد سعر اليوم", found: "رُصد في {d}", share: "مشاركة", copied: "تم نسخ الرابط", none: "لا توجد عروض لبلدك حاليًا. نضيف عروضًا جديدة كل يوم.", ends: "ينتهي {d}", deal: "عرض" }
+    en: { title: "🔥 Deals", note: "Price drops of 25% or more, checked by our deal hunter. Prices change fast.", all: "All", off: "{n}%+ off", store: "All stores", get: "Get deal", see: "See today's price", found: "Found {d}", share: "Share", copied: "Link copied", none: "No deals for your country right now. New ones are added every day.", ends: "Ends {d}", deal: "Deal", save: "Save" },
+    fr: { title: "🔥 Bons plans", note: "Baisses de prix de 25 % ou plus, repérées par notre chasseur de promos. Les prix changent vite.", all: "Tout", off: "-{n} % et plus", store: "Toutes les boutiques", get: "Voir l'offre", see: "Voir le prix du jour", found: "Repéré le {d}", share: "Partager", copied: "Lien copié", none: "Pas de bon plan pour votre pays pour l'instant. De nouveaux arrivent chaque jour.", ends: "Jusqu'au {d}", deal: "Promo", save: "Ajouter aux favoris" },
+    ar: { title: "🔥 العروض", note: "تخفيضات بنسبة 25٪ أو أكثر يرصدها صائد العروض لدينا. الأسعار تتغير بسرعة.", all: "الكل", off: "خصم {n}٪+", store: "كل المتاجر", get: "احصل على العرض", see: "شاهد سعر اليوم", found: "رُصد في {d}", share: "مشاركة", copied: "تم نسخ الرابط", none: "لا توجد عروض لبلدك حاليًا. نضيف عروضًا جديدة كل يوم.", ends: "ينتهي {d}", deal: "عرض", save: "حفظ" }
   };
   const t = (k, v) => { let s = (TX[lang()] || TX.en)[k] ?? TX.en[k]; if (v) for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(b); return s; };
   const ICON = { tech: "📱", home: "🏠", fashion: "👟", beauty: "💄", kids: "🧸", auto: "🚗", sports: "⚽", toys: "🧸", kitchen: "🍳", garden: "🌱", gaming: "🎮", health: "💊", travel: "🧳", pets: "🐾", other: "🛍️" };
@@ -22,6 +22,9 @@
   const money = (n, cur) => { try { return new Intl.NumberFormat(lang(), { style: "currency", currency: cur || "USD", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + (cur || ""); } };
   // Store photos only from the store's own https image link; never for Amazon (its rules require their API for images).
   const imgOf = (d) => (!isAmazon(d) && /^https:\/\/[^\s"'<>]+$/.test(String(d.image || "")) ? String(d.image) : "");
+  const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.2 5 6.7 5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.5 0 5.5 3.6 4.2 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+  const saved = (d) => !!(window.BZAPP && window.BZAPP.isSaved && window.BZAPP.isSaved("d:" + d.id));
+  const savedOnly = () => !!(window.BZAPP && window.BZAPP.savedOnly && window.BZAPP.savedOnly());
   const isAmazon = (d) => d.store === "amazon" || /(^|\.)amazon\./.test((window.BZ && window.BZ.hostOf(d.url)) || "");
 
   let all = [], hidden = new Set(), pct = 0, store = "", ready = false;
@@ -54,7 +57,7 @@
   function visible() {
     const c = country(), today = day();
     return all.filter((d) => !hidden.has(d.id) && d.status !== "hidden" && (!d.expires || d.expires >= today)
-      && (d.countries.includes("*") || d.countries.includes(c)) && (isAmazon(d) || d.pct >= 25));
+      && (d.countries.includes("*") || d.countries.includes(c)) && (isAmazon(d) || d.pct >= 25) && (!savedOnly() || saved(d)));
   }
   function render() {
     if (!ready) return;
@@ -73,7 +76,7 @@
     const title = typeof d.title === "object" ? (d.title[lang()] || d.title.en) : d.title;
     const badge = amz ? t("deal") : `-${d.pct}%`, hot = d.pct >= 75 ? " mega" : d.pct >= 50 ? " big" : "";
     return `<article class="card dealc" id="deal-${esc(d.id)}">
-      <div class="dimg${imgOf(d) ? " hasimg" : ""}" style="--sc:${col}">${imgOf(d) ? `<img src="${esc(imgOf(d))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('hasimg');this.remove()">` : ""}<span class="demoji" aria-hidden="true">${ICON[d.cat] || ICON.other}</span><span class="dbadge${hot}">${esc(badge)}</span><span class="dstore">${esc(d.storeName || d.store)}</span></div>
+      <div class="dimg${imgOf(d) ? " hasimg" : ""}" style="--sc:${col}">${imgOf(d) ? `<img src="${esc(imgOf(d))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('hasimg');this.remove()">` : ""}<span class="demoji" aria-hidden="true">${ICON[d.cat] || ICON.other}</span><span class="dbadge${hot}">${esc(badge)}</span><span class="dstore">${esc(d.storeName || d.store)}</span><button type="button" class="heart" data-save="d:${esc(d.id)}" aria-pressed="${saved(d)}" aria-label="${esc(t("save"))}">${HEART}</button></div>
       <div class="cbody">
         <h3 class="dtitle">${esc(title)}</h3>
         ${amz || !d.price ? "" : `<div class="dprice"><b>${esc(money(d.price, d.currency))}</b>${d.was ? ` <s>${esc(money(d.was, d.currency))}</s>` : ""}</div>`}
@@ -98,5 +101,5 @@
   });
   document.addEventListener("bz:change", render);
   load();
-  window.BZDeals = { reload: load };
+  window.BZDeals = { reload: load, render };
 })();

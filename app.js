@@ -155,6 +155,9 @@
     "compression-socks": '<path d="M9 2h6v11l3.5 3a3 3 0 0 1-2 5H11a4 4 0 0 1-4-4V2z"/><path d="M9 5h6M9 8h6"/>'
   };
   const PCOL = ["#e8562a", "#3b6fd8", "#2f9e5e", "#c2418c", "#e09a10", "#7451c9", "#14857a", "#b0562a"];
+  // Free-to-use Unsplash photo of this kind of product (not the exact Amazon item: Amazon only allows its photos through its API).
+  const pPhoto = (p, w) => (/^photo-[0-9a-f-]+$/.test(String(p.photo || "")) ? `https://images.unsplash.com/${p.photo}?w=${w || 600}&h=${Math.round((w || 600) * 0.75)}&fit=crop&auto=format&q=70` : "");
+  const pPic = (p, w) => pPhoto(p, w) ? `<img class="pphoto" src="${esc(pPhoto(p, w))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">${pIcon(p)}` : pIcon(p);
   const pIcon = (p) => (PICON[p.id] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${PICON[p.id]}</svg>` : svg(p.category));
   const pColor = (p) => PCOL[Math.max(0, S.products.indexOf(p)) % PCOL.length];
   const HEART ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.2 5 6.7 5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.5 0 5.5 3.6 4.2 6.8C19.5 16.4 12 21 12 21z"/></svg>';
@@ -242,7 +245,7 @@
   function dealCard(p) {
     const key = "p:" + p.id, c = country();
     return `<article class="card">
-      <button type="button" class="thumb" style="background:${pColor(p)}" data-open="${esc(key)}" aria-label="${esc(t("read"))}: ${esc(L(p.name))}">${pIcon(p)}
+      <button type="button" class="thumb" style="background:${pColor(p)}" data-open="${esc(key)}" aria-label="${esc(t("read"))}: ${esc(L(p.name))}">${pPic(p, 600)}
         <span class="badge v-worth">${esc(t("dealTag"))}</span></button>
       <button type="button" class="heart" data-save="${esc(key)}" aria-pressed="${S.saved.has(key)}" aria-label="${esc(t("saved"))}">${HEART}</button>
       <div class="cbody">
@@ -277,6 +280,7 @@
     $("emptySell").hidden = S.savedOnly || anyHere;
     $("savedCount").textContent = S.saved.size;
     $("savedBtn").setAttribute("aria-pressed", S.savedOnly);
+    if (window.BZDeals) window.BZDeals.render();
     document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
   }
 
@@ -292,7 +296,7 @@
       const r = p.sell || {}, c = country();
       $("itemTitle").textContent = L(p.name);
       body.innerHTML = `
-        <div class="ibig" style="background:${pColor(p)}">${pIcon(p)}</div>
+        <div class="ibig" style="background:${pColor(p)}">${pPic(p, 900)}</div>
         <div class="facts"><span>${esc(t("dealTag"))}</span><span>${esc(t("cat_" + p.category))}</span><span>${esc(L(p.signal))}</span></div>
         <p style="margin:0;font-size:18px">${esc(L(r.pitch))}</p>
         <section class="review">
@@ -384,6 +388,8 @@
   }
   window.BZAPP = { country, t, reloadListings, listing: (id) => S.listings.find((l) => l.id === id),
     getSaved: () => [...S.saved],
+    isSaved: (k) => S.saved.has(k),
+    savedOnly: () => S.savedOnly,
     setSaved: (arr) => { S.saved = new Set(arr); store.set("saved", arr); render(); },
     showSaved: () => { S.savedOnly = true; render(); toast(t("savedOnly")); document.getElementById("deals").scrollIntoView({ behavior: "smooth" }); } };
 

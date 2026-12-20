@@ -1,618 +1,632 @@
 [
-  {
-    "id": "candle-warmer",
-    "category": "home",
-    "query": "candle warmer lamp",
-    "name": {
-      "en": "Candle warmer lamp",
-      "fr": "Lampe chauffe-bougie",
-      "ar": "مصباح تدفئة الشموع"
-    },
-    "signal": {
-      "en": "Best-selling gift by units on Amazon US this month",
-      "fr": "Cadeau le plus vendu en unités sur Amazon US ce mois-ci",
-      "ar": "الهدية الأكثر مبيعًا على أمازون أمريكا هذا الشهر"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Turn any candle into a flame-free glow that fills your home with scent for hours. A cozy, stylish upgrade that makes every candle you own last longer.",
-        "fr": "Transformez n'importe quelle bougie en une lumière douce et sans flamme qui parfume votre intérieur pendant des heures. Une touche cosy et élégante qui fait durer vos bougies plus longtemps.",
-        "ar": "حوّل أي شمعة إلى ضوء دافئ بلا لهب يملأ بيتك بالعطر لساعات. لمسة أنيقة ومريحة تجعل شموعك تدوم أطول."
-      },
-      "highlights": {
-        "en": [
-          "No open flame or soot",
-          "Candles last noticeably longer",
-          "Works as a soft lamp too"
-        ],
-        "fr": [
-          "Pas de flamme ni de suie",
-          "Les bougies durent plus longtemps",
-          "Sert aussi de lampe douce"
-        ],
-        "ar": [
-          "بدون لهب أو سخام",
-          "تدوم الشموع لفترة أطول",
-          "يعمل أيضًا كمصباح خافت"
-        ]
-      },
-      "perfectFor": {
-        "en": "Apartments, offices and anyone nervous about flames.",
-        "fr": "Appartements, bureaux et ceux qui craignent les flammes.",
-        "ar": "الشقق والمكاتب ومن يقلق من اللهب."
-      }
-    }
+ {
+  "id": "candle-warmer",
+  "category": "home",
+  "query": "candle warmer lamp",
+  "name": {
+   "en": "Candle warmer lamp",
+   "fr": "Lampe chauffe-bougie",
+   "ar": "مصباح تدفئة الشموع"
   },
-  {
-    "id": "marshmallow-comforter",
-    "category": "home",
-    "query": "marshmallow comforter",
-    "name": {
-      "en": "Marshmallow comforter",
-      "fr": "Couette marshmallow",
-      "ar": "لحاف مارشميلو"
-    },
-    "signal": {
-      "en": "165K monthly searches in the US",
-      "fr": "165 000 recherches mensuelles aux États-Unis",
-      "ar": "165 ألف عملية بحث شهريًا في أمريكا"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Sink into a cloud. This ultra-soft, puffy comforter makes your bed look like a hotel suite and feel even better.",
-        "fr": "Plongez dans un nuage. Cette couette ultra-douce et gonflante donne à votre lit un air de suite d'hôtel, avec un confort encore meilleur.",
-        "ar": "استمتع بنوم كأنك على السحاب. هذا اللحاف الناعم والمنفوش يجعل سريرك يبدو كجناح فندقي ويمنحك راحة أكبر."
-      },
-      "highlights": {
-        "en": [
-          "Cloud-like, cozy feel",
-          "Looks good on camera and in rooms",
-          "Usually machine-washable"
-        ],
-        "fr": [
-          "Sensation douce comme un nuage",
-          "Très esthétique",
-          "Souvent lavable en machine"
-        ],
-        "ar": [
-          "ملمس دافئ كالسحاب",
-          "مظهر جميل في الغرف",
-          "غالبًا قابل للغسل في الغسالة"
-        ]
-      },
-      "perfectFor": {
-        "en": "Cold bedrooms and anyone who loves a heavy, fluffy bed.",
-        "fr": "Chambres froides et amateurs de lits moelleux.",
-        "ar": "غرف النوم الباردة ومحبي الأسرّة المنفوشة."
-      }
-    }
+  "signal": {
+   "en": "Best-selling gift by units on Amazon US this month",
+   "fr": "Cadeau le plus vendu en unités sur Amazon US ce mois-ci",
+   "ar": "الهدية الأكثر مبيعًا على أمازون أمريكا هذا الشهر"
   },
-  {
-    "id": "tv-backlight",
-    "category": "tech",
-    "query": "RGB TV backlight",
-    "name": {
-      "en": "RGB TV backlight",
-      "fr": "Rétroéclairage TV RGB",
-      "ar": "إضاءة خلفية ملونة للتلفاز"
-    },
-    "signal": {
-      "en": "Searches up 1,380% year on year",
-      "fr": "Recherches en hausse de 1 380 % sur un an",
-      "ar": "ارتفاع البحث بنسبة 1380% خلال عام"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Give your TV a cinema glow in minutes. Colors spill around the screen and turn every movie and game night into an event.",
-        "fr": "Offrez à votre TV une ambiance cinéma en quelques minutes. Les couleurs débordent de l'écran et transforment chaque soirée film ou jeu en événement.",
-        "ar": "امنح تلفازك أجواء السينما في دقائق. ألوان تحيط بالشاشة وتحوّل كل سهرة أفلام أو ألعاب إلى حدث مميز."
-      },
-      "highlights": {
-        "en": [
-          "Easy, big visual upgrade",
-          "Less eye strain in dark rooms",
-          "App control and scenes"
-        ],
-        "fr": [
-          "Effet visuel immédiat",
-          "Moins de fatigue visuelle dans le noir",
-          "Contrôle par application"
-        ],
-        "ar": [
-          "ترقية بصرية كبيرة وسهلة",
-          "إجهاد أقل للعين في الظلام",
-          "تحكم عبر التطبيق"
-        ]
-      },
-      "perfectFor": {
-        "en": "Gamers and movie fans with a wall-mounted or large TV.",
-        "fr": "Joueurs et cinéphiles avec un grand téléviseur.",
-        "ar": "اللاعبون ومحبو الأفلام أصحاب الشاشات الكبيرة."
-      }
-    }
+  "sell": {
+   "pitch": {
+    "en": "Turn any candle into a flame-free glow that fills your home with scent for hours. A cozy, stylish upgrade that makes every candle you own last longer.",
+    "fr": "Transformez n'importe quelle bougie en une lumière douce et sans flamme qui parfume votre intérieur pendant des heures. Une touche cosy et élégante qui fait durer vos bougies plus longtemps.",
+    "ar": "حوّل أي شمعة إلى ضوء دافئ بلا لهب يملأ بيتك بالعطر لساعات. لمسة أنيقة ومريحة تجعل شموعك تدوم أطول."
+   },
+   "highlights": {
+    "en": [
+     "No open flame or soot",
+     "Candles last noticeably longer",
+     "Works as a soft lamp too"
+    ],
+    "fr": [
+     "Pas de flamme ni de suie",
+     "Les bougies durent plus longtemps",
+     "Sert aussi de lampe douce"
+    ],
+    "ar": [
+     "بدون لهب أو سخام",
+     "تدوم الشموع لفترة أطول",
+     "يعمل أيضًا كمصباح خافت"
+    ]
+   },
+   "perfectFor": {
+    "en": "Apartments, offices and anyone nervous about flames.",
+    "fr": "Appartements, bureaux et ceux qui craignent les flammes.",
+    "ar": "الشقق والمكاتب ومن يقلق من اللهب."
+   }
   },
-  {
-    "id": "slipper-socks",
-    "category": "fashion",
-    "query": "fleece lined slipper socks",
-    "name": {
-      "en": "Fleece-lined slipper socks",
-      "fr": "Chaussettes-chaussons doublées polaire",
-      "ar": "جوارب منزلية مبطنة بالصوف"
-    },
-    "signal": {
-      "en": "Top seasonal product this week",
-      "fr": "Produit saisonnier n°1 cette semaine",
-      "ar": "المنتج الموسمي الأول هذا الأسبوع"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Warm, plush and grippy: the cozy socks everyone reaches for when the floors get cold. The easy gift that always gets used.",
-        "fr": "Chaudes, moelleuses et antidérapantes : les chaussettes douillettes qu'on enfile dès que le sol est froid. Le cadeau facile toujours utilisé.",
-        "ar": "دافئة وناعمة ومانعة للانزلاق: الجوارب التي يبحث عنها الجميع عندما تبرد الأرضيات. الهدية السهلة التي تُستخدم دائمًا."
-      },
-      "highlights": {
-        "en": [
-          "Very warm for the price",
-          "Grip soles on tile floors",
-          "Easy gift for anyone"
-        ],
-        "fr": [
-          "Très chaudes pour le prix",
-          "Semelles antidérapantes",
-          "Cadeau facile"
-        ],
-        "ar": [
-          "دافئة جدًا مقابل السعر",
-          "نعل مانع للانزلاق",
-          "هدية سهلة للجميع"
-        ]
-      },
-      "perfectFor": {
-        "en": "Homes with cold floors, kids and older relatives.",
-        "fr": "Maisons aux sols froids, enfants et personnes âgées.",
-        "ar": "البيوت ذات الأرضيات الباردة والأطفال وكبار السن."
-      }
-    }
+  "photo": "photo-1779599859971-670a45aedf96"
+ },
+ {
+  "id": "marshmallow-comforter",
+  "category": "home",
+  "query": "marshmallow comforter",
+  "name": {
+   "en": "Marshmallow comforter",
+   "fr": "Couette marshmallow",
+   "ar": "لحاف مارشميلو"
   },
-  {
-    "id": "frost-cover",
-    "category": "auto",
-    "query": "windshield frost cover",
-    "name": {
-      "en": "Windshield frost cover",
-      "fr": "Bâche pare-brise anti-givre",
-      "ar": "غطاء الزجاج الأمامي ضد الصقيع"
-    },
-    "signal": {
-      "en": "Top winning product in car accessories, Dec 2026",
-      "fr": "Produit gagnant n°1 en accessoires auto, déc. 2026",
-      "ar": "المنتج الأول في إكسسوارات السيارات، ديسمبر 2026"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Walk out to a clear windshield every winter morning. Snap it on at night and skip the scraping for good.",
-        "fr": "Retrouvez un pare-brise dégagé chaque matin d'hiver. Posez-la le soir et dites adieu au grattage.",
-        "ar": "اخرج كل صباح شتوي إلى زجاج أمامي نظيف. ضعه في المساء وودّع كشط الجليد."
-      },
-      "highlights": {
-        "en": [
-          "No more scraping ice",
-          "Also blocks summer sun",
-          "Folds small"
-        ],
-        "fr": [
-          "Fini le grattage",
-          "Protège aussi du soleil",
-          "Se plie facilement"
-        ],
-        "ar": [
-          "لا حاجة لكشط الجليد",
-          "يحمي أيضًا من شمس الصيف",
-          "ينطوي بحجم صغير"
-        ]
-      },
-      "perfectFor": {
-        "en": "Drivers who park outside in winter.",
-        "fr": "Conducteurs qui se garent dehors l'hiver.",
-        "ar": "السائقون الذين يركنون في الخارج شتاءً."
-      }
-    }
+  "signal": {
+   "en": "165K monthly searches in the US",
+   "fr": "165 000 recherches mensuelles aux États-Unis",
+   "ar": "165 ألف عملية بحث شهريًا في أمريكا"
   },
-  {
-    "id": "razor-blades",
-    "category": "beauty",
-    "query": "replacement razor blades refill",
-    "name": {
-      "en": "Replacement razor blades",
-      "fr": "Lames de rasoir de rechange",
-      "ar": "شفرات حلاقة بديلة"
-    },
-    "signal": {
-      "en": "Searches up 1,582% year on year",
-      "fr": "Recherches en hausse de 1 582 % sur un an",
-      "ar": "ارتفاع البحث بنسبة 1582% خلال عام"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Fresh blades, smoother shaves, smarter price. Stock up once and enjoy that first-shave feeling every time.",
-        "fr": "Des lames neuves, un rasage plus doux, un meilleur prix. Faites le plein une fois et retrouvez la sensation du premier rasage à chaque fois.",
-        "ar": "شفرات جديدة، حلاقة أنعم، وسعر أذكى. خزّن مرة واحدة واستمتع بإحساس الحلاقة الأولى في كل مرة."
-      },
-      "highlights": {
-        "en": [
-          "Bulk packs save money",
-          "Fresh blades shave smoother",
-          "Easy to buy online"
-        ],
-        "fr": [
-          "Les lots font économiser",
-          "Rasage plus doux",
-          "Facile à acheter en ligne"
-        ],
-        "ar": [
-          "العبوات الكبيرة توفر المال",
-          "حلاقة أنعم",
-          "سهلة الشراء عبر الإنترنت"
-        ]
-      },
-      "perfectFor": {
-        "en": "Anyone who already owns the matching razor.",
-        "fr": "Ceux qui ont déjà le rasoir compatible.",
-        "ar": "من يملك ماكينة الحلاقة المتوافقة."
-      }
-    }
+  "sell": {
+   "pitch": {
+    "en": "Sink into a cloud. This ultra-soft, puffy comforter makes your bed look like a hotel suite and feel even better.",
+    "fr": "Plongez dans un nuage. Cette couette ultra-douce et gonflante donne à votre lit un air de suite d'hôtel, avec un confort encore meilleur.",
+    "ar": "استمتع بنوم كأنك على السحاب. هذا اللحاف الناعم والمنفوش يجعل سريرك يبدو كجناح فندقي ويمنحك راحة أكبر."
+   },
+   "highlights": {
+    "en": [
+     "Cloud-like, cozy feel",
+     "Looks good on camera and in rooms",
+     "Usually machine-washable"
+    ],
+    "fr": [
+     "Sensation douce comme un nuage",
+     "Très esthétique",
+     "Souvent lavable en machine"
+    ],
+    "ar": [
+     "ملمس دافئ كالسحاب",
+     "مظهر جميل في الغرف",
+     "غالبًا قابل للغسل في الغسالة"
+    ]
+   },
+   "perfectFor": {
+    "en": "Cold bedrooms and anyone who loves a heavy, fluffy bed.",
+    "fr": "Chambres froides et amateurs de lits moelleux.",
+    "ar": "غرف النوم الباردة ومحبي الأسرّة المنفوشة."
+   }
   },
-  {
-    "id": "face-brush",
-    "category": "beauty",
-    "query": "facial massage sculpting brush",
-    "name": {
-      "en": "Facial massage brush",
-      "fr": "Brosse de massage visage",
-      "ar": "فرشاة تدليك الوجه"
-    },
-    "signal": {
-      "en": "Biggest riser on Google's Holiday 100: +400%",
-      "fr": "Plus forte hausse du Holiday 100 de Google : +400 %",
-      "ar": "أكبر ارتفاع في قائمة جوجل للعطلات: +400%"
-    },
-    "sell": {
-      "pitch": {
-        "en": "A relaxing, spa-like moment for your morning routine. Gentle, refreshing and the easiest self-care upgrade of the season.",
-        "fr": "Un moment relaxant façon spa pour votre routine du matin. Doux, rafraîchissant : la touche bien-être la plus simple de la saison.",
-        "ar": "لحظة استرخاء كأنك في السبا ضمن روتينك الصباحي. لطيفة ومنعشة، وأسهل ترقية للعناية بنفسك هذا الموسم."
-      },
-      "highlights": {
-        "en": [
-          "Relaxing self-care habit",
-          "Cheap and simple",
-          "Easy to clean"
-        ],
-        "fr": [
-          "Moment de détente",
-          "Pas cher et simple",
-          "Facile à nettoyer"
-        ],
-        "ar": [
-          "عادة عناية مريحة",
-          "رخيصة وبسيطة",
-          "سهلة التنظيف"
-        ]
-      },
-      "perfectFor": {
-        "en": "People who enjoy a morning skincare ritual.",
-        "fr": "Amateurs de rituels beauté du matin.",
-        "ar": "محبو روتين العناية الصباحي."
-      }
-    }
+  "photo": "photo-1635594202056-9ea3b497e5c0"
+ },
+ {
+  "id": "tv-backlight",
+  "category": "tech",
+  "query": "RGB TV backlight",
+  "name": {
+   "en": "RGB TV backlight",
+   "fr": "Rétroéclairage TV RGB",
+   "ar": "إضاءة خلفية ملونة للتلفاز"
   },
-  {
-    "id": "pillow-speaker",
-    "category": "tech",
-    "query": "under pillow bluetooth speaker",
-    "name": {
-      "en": "Under-pillow speaker",
-      "fr": "Haut-parleur sous l'oreiller",
-      "ar": "سماعة تحت الوسادة"
-    },
-    "signal": {
-      "en": "Searches up 510% in three months",
-      "fr": "Recherches en hausse de 510 % en trois mois",
-      "ar": "ارتفاع البحث بنسبة 510% في ثلاثة أشهر"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Drift off to your favorite podcast or music without earbuds. Slip it under your pillow and enjoy sound that's just for you.",
-        "fr": "Endormez-vous avec votre podcast ou musique préférés, sans écouteurs. Glissez-le sous l'oreiller pour un son rien que pour vous.",
-        "ar": "نم على أنغام البودكاست أو الموسيقى المفضلة دون سماعات أذن. ضعها تحت الوسادة واستمتع بصوت لك وحدك."
-      },
-      "highlights": {
-        "en": [
-          "No earbuds in bed",
-          "Partner hears much less",
-          "Sleep timers in many models"
-        ],
-        "fr": [
-          "Pas d'écouteurs au lit",
-          "Le conjoint entend peu",
-          "Minuteur de sommeil"
-        ],
-        "ar": [
-          "بدون سماعات في السرير",
-          "الشريك يسمع أقل",
-          "مؤقت نوم في كثير من الطرازات"
-        ]
-      },
-      "perfectFor": {
-        "en": "Light sleepers sharing a bed.",
-        "fr": "Dormeurs légers qui partagent un lit.",
-        "ar": "أصحاب النوم الخفيف الذين يتشاركون السرير."
-      }
-    }
+  "signal": {
+   "en": "Searches up 1,380% year on year",
+   "fr": "Recherches en hausse de 1 380 % sur un an",
+   "ar": "ارتفاع البحث بنسبة 1380% خلال عام"
   },
-  {
-    "id": "crank-radio",
-    "category": "tech",
-    "query": "hand crank emergency radio",
-    "name": {
-      "en": "Hand-crank emergency radio",
-      "fr": "Radio d'urgence à manivelle",
-      "ar": "راديو طوارئ يدوي"
-    },
-    "signal": {
-      "en": "Trending in both gift and tech lists",
-      "fr": "Tendance dans les cadeaux et la tech",
-      "ar": "رائج في قوائم الهدايا والتقنية"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Be ready for anything. News, light and power when the lights go out, all in one tough little radio for home and car.",
-        "fr": "Soyez prêt à tout. Infos, lumière et énergie en cas de coupure, dans une petite radio robuste pour la maison et la voiture.",
-        "ar": "كن مستعدًا لكل شيء. أخبار وإضاءة وطاقة عند انقطاع الكهرباء، في راديو صغير ومتين للبيت والسيارة."
-      },
-      "highlights": {
-        "en": [
-          "Works with no power or signal",
-          "Flashlight built in",
-          "Long shelf life"
-        ],
-        "fr": [
-          "Fonctionne sans courant",
-          "Lampe intégrée",
-          "Se conserve longtemps"
-        ],
-        "ar": [
-          "يعمل بدون كهرباء",
-          "مصباح مدمج",
-          "يدوم طويلًا"
-        ]
-      },
-      "perfectFor": {
-        "en": "Every home emergency kit and car.",
-        "fr": "Kits d'urgence à la maison et en voiture.",
-        "ar": "كل حقيبة طوارئ في البيت والسيارة."
-      }
-    }
+  "sell": {
+   "pitch": {
+    "en": "Give your TV a cinema glow in minutes. Colors spill around the screen and turn every movie and game night into an event.",
+    "fr": "Offrez à votre TV une ambiance cinéma en quelques minutes. Les couleurs débordent de l'écran et transforment chaque soirée film ou jeu en événement.",
+    "ar": "امنح تلفازك أجواء السينما في دقائق. ألوان تحيط بالشاشة وتحوّل كل سهرة أفلام أو ألعاب إلى حدث مميز."
+   },
+   "highlights": {
+    "en": [
+     "Easy, big visual upgrade",
+     "Less eye strain in dark rooms",
+     "App control and scenes"
+    ],
+    "fr": [
+     "Effet visuel immédiat",
+     "Moins de fatigue visuelle dans le noir",
+     "Contrôle par application"
+    ],
+    "ar": [
+     "ترقية بصرية كبيرة وسهلة",
+     "إجهاد أقل للعين في الظلام",
+     "تحكم عبر التطبيق"
+    ]
+   },
+   "perfectFor": {
+    "en": "Gamers and movie fans with a wall-mounted or large TV.",
+    "fr": "Joueurs et cinéphiles avec un grand téléviseur.",
+    "ar": "اللاعبون ومحبو الأفلام أصحاب الشاشات الكبيرة."
+   }
   },
-  {
-    "id": "wooden-train",
-    "category": "kids",
-    "query": "wooden train set kids",
-    "name": {
-      "en": "Wooden train set",
-      "fr": "Circuit de train en bois",
-      "ar": "قطار خشبي للأطفال"
-    },
-    "signal": {
-      "en": "Searches up 240%",
-      "fr": "Recherches en hausse de 240 %",
-      "ar": "ارتفاع البحث بنسبة 240%"
-    },
-    "sell": {
-      "pitch": {
-        "en": "The classic toy kids play with for hours. Build, roll and imagine: screen-free fun that grows with them.",
-        "fr": "Le jouet classique avec lequel les enfants jouent des heures. Construire, rouler, imaginer : du jeu sans écran qui grandit avec eux.",
-        "ar": "اللعبة الكلاسيكية التي يلعب بها الأطفال لساعات. بناء وتحريك وخيال: متعة بلا شاشات تكبر معهم."
-      },
-      "highlights": {
-        "en": [
-          "Hours of creative play",
-          "Durable and lasts years",
-          "Expandable with more track"
-        ],
-        "fr": [
-          "Des heures de jeu créatif",
-          "Solide et durable",
-          "Extensible"
-        ],
-        "ar": [
-          "ساعات من اللعب الإبداعي",
-          "متين ويدوم سنوات",
-          "قابل للتوسيع"
-        ]
-      },
-      "perfectFor": {
-        "en": "Kids aged 3 to 7.",
-        "fr": "Enfants de 3 à 7 ans.",
-        "ar": "الأطفال من 3 إلى 7 سنوات."
-      }
-    }
+  "photo": "photo-1577979749830-f1d742b96791"
+ },
+ {
+  "id": "slipper-socks",
+  "category": "fashion",
+  "query": "fleece lined slipper socks",
+  "name": {
+   "en": "Fleece-lined slipper socks",
+   "fr": "Chaussettes-chaussons doublées polaire",
+   "ar": "جوارب منزلية مبطنة بالصوف"
   },
-  {
-    "id": "suction-hooks",
-    "category": "home",
-    "query": "no drill suction hooks",
-    "name": {
-      "en": "No-drill suction hooks",
-      "fr": "Crochets à ventouse sans perçage",
-      "ar": "خطافات شفط بدون ثقب"
-    },
-    "signal": {
-      "en": "Long-running ads: a proven seller",
-      "fr": "Publicités longue durée : un succès confirmé",
-      "ar": "إعلانات طويلة الأمد: منتج مجرّب"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Organize in seconds with zero holes. Perfect for renters who want a tidy bathroom and kitchen today.",
-        "fr": "Rangez en quelques secondes, sans percer. Parfait pour les locataires qui veulent une salle de bain et une cuisine bien rangées dès aujourd'hui.",
-        "ar": "رتّب في ثوانٍ بدون أي ثقوب. مثالية للمستأجرين الذين يريدون حمامًا ومطبخًا مرتبين اليوم."
-      },
-      "highlights": {
-        "en": [
-          "No holes, no tools",
-          "Reusable and movable",
-          "Cheap"
-        ],
-        "fr": [
-          "Sans trous ni outils",
-          "Réutilisables",
-          "Pas chers"
-        ],
-        "ar": [
-          "بدون ثقوب أو أدوات",
-          "قابلة لإعادة الاستخدام",
-          "رخيصة"
-        ]
-      },
-      "perfectFor": {
-        "en": "Bathrooms and kitchens with smooth tiles.",
-        "fr": "Salles de bain et cuisines carrelées.",
-        "ar": "الحمامات والمطابخ ذات البلاط الأملس."
-      }
-    }
+  "signal": {
+   "en": "Top seasonal product this week",
+   "fr": "Produit saisonnier n°1 cette semaine",
+   "ar": "المنتج الموسمي الأول هذا الأسبوع"
   },
-  {
-    "id": "balcony-solar",
-    "category": "home",
-    "query": "plug in balcony solar kit",
-    "name": {
-      "en": "Plug-in balcony solar kit",
-      "fr": "Kit solaire de balcon prêt à brancher",
-      "ar": "طقم طاقة شمسية للشرفة"
-    },
-    "signal": {
-      "en": "Trending on Amazon this season",
-      "fr": "Tendance sur Amazon cette saison",
-      "ar": "رائج على أمازون هذا الموسم"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Make your own electricity right from your balcony. Plug it in, catch the sun and start cutting your power bill.",
-        "fr": "Produisez votre propre électricité depuis votre balcon. Branchez, captez le soleil et commencez à alléger votre facture.",
-        "ar": "أنتج كهرباءك بنفسك من شرفتك. وصّله، والتقط الشمس، وابدأ بتخفيض فاتورة الكهرباء."
-      },
-      "highlights": {
-        "en": [
-          "Lower bills over time",
-          "No electrician in many places",
-          "Takes the panel with you when you move"
-        ],
-        "fr": [
-          "Factures réduites à terme",
-          "Souvent sans électricien",
-          "Se déménage facilement"
-        ],
-        "ar": [
-          "فواتير أقل مع الوقت",
-          "لا يحتاج كهربائيًا في أماكن كثيرة",
-          "تأخذه معك عند الانتقال"
-        ]
-      },
-      "perfectFor": {
-        "en": "South-facing balconies where it's legal.",
-        "fr": "Balcons exposés au sud, là où c'est autorisé.",
-        "ar": "الشرفات المواجهة للجنوب حيث يُسمح بذلك."
-      }
-    }
+  "sell": {
+   "pitch": {
+    "en": "Warm, plush and grippy: the cozy socks everyone reaches for when the floors get cold. The easy gift that always gets used.",
+    "fr": "Chaudes, moelleuses et antidérapantes : les chaussettes douillettes qu'on enfile dès que le sol est froid. Le cadeau facile toujours utilisé.",
+    "ar": "دافئة وناعمة ومانعة للانزلاق: الجوارب التي يبحث عنها الجميع عندما تبرد الأرضيات. الهدية السهلة التي تُستخدم دائمًا."
+   },
+   "highlights": {
+    "en": [
+     "Very warm for the price",
+     "Grip soles on tile floors",
+     "Easy gift for anyone"
+    ],
+    "fr": [
+     "Très chaudes pour le prix",
+     "Semelles antidérapantes",
+     "Cadeau facile"
+    ],
+    "ar": [
+     "دافئة جدًا مقابل السعر",
+     "نعل مانع للانزلاق",
+     "هدية سهلة للجميع"
+    ]
+   },
+   "perfectFor": {
+    "en": "Homes with cold floors, kids and older relatives.",
+    "fr": "Maisons aux sols froids, enfants et personnes âgées.",
+    "ar": "البيوت ذات الأرضيات الباردة والأطفال وكبار السن."
+   }
   },
-  {
-    "id": "pizza-steel",
-    "category": "home",
-    "query": "pizza steel baking",
-    "name": {
-      "en": "Pizza steel",
-      "fr": "Plaque à pizza en acier",
-      "ar": "صفيحة بيتزا فولاذية"
-    },
-    "signal": {
-      "en": "Rising fast in gift searches",
-      "fr": "En forte hausse dans les idées cadeaux",
-      "ar": "في ارتفاع سريع ضمن عمليات البحث عن الهدايا"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Pizzeria-crisp crusts from your home oven. Heat it up and bake pizza and bread your family will rave about.",
-        "fr": "Une pâte croustillante comme à la pizzeria, dans votre four. Faites-la chauffer et préparez des pizzas et du pain qui feront fureur.",
-        "ar": "قشرة مقرمشة كالمطاعم من فرن بيتك. سخّنها واخبز بيتزا وخبزًا سيعشقه أهلك."
-      },
-      "highlights": {
-        "en": [
-          "Crispier crusts than a tray",
-          "Won't crack like stone",
-          "Great for bread too"
-        ],
-        "fr": [
-          "Pâte plus croustillante",
-          "Ne se fend pas comme la pierre",
-          "Parfaite aussi pour le pain"
-        ],
-        "ar": [
-          "قشرة أكثر قرمشة",
-          "لا تتشقق كالحجر",
-          "ممتازة للخبز أيضًا"
-        ]
-      },
-      "perfectFor": {
-        "en": "Home cooks who make pizza or bread often.",
-        "fr": "Ceux qui font souvent pizza ou pain.",
-        "ar": "من يحضّرون البيتزا أو الخبز كثيرًا."
-      }
-    }
+  "photo": "photo-1730449322472-2b63d1107357"
+ },
+ {
+  "id": "frost-cover",
+  "category": "auto",
+  "query": "windshield frost cover",
+  "name": {
+   "en": "Windshield frost cover",
+   "fr": "Bâche pare-brise anti-givre",
+   "ar": "غطاء الزجاج الأمامي ضد الصقيع"
   },
-  {
-    "id": "compression-socks",
-    "category": "sports",
-    "query": "bamboo compression socks",
-    "name": {
-      "en": "Bamboo compression socks",
-      "fr": "Chaussettes de compression en bambou",
-      "ar": "جوارب ضاغطة من الخيزران"
-    },
-    "signal": {
-      "en": "#1 rising product on Amazon US this month",
-      "fr": "Produit n°1 en hausse sur Amazon US ce mois-ci",
-      "ar": "المنتج الأسرع صعودًا على أمازون أمريكا هذا الشهر"
-    },
-    "sell": {
-      "pitch": {
-        "en": "Comfort that keeps up with long days. Soft, breathable support for shifts, travel and everything in between.",
-        "fr": "Un confort qui tient toute la journée. Un maintien doux et respirant pour le travail, les voyages et tout le reste.",
-        "ar": "راحة تواكب الأيام الطويلة. دعم ناعم ويسمح بالتهوية للعمل والسفر وكل ما بينهما."
-      },
-      "highlights": {
-        "en": [
-          "Legs feel less tired",
-          "Soft, breathable fabric",
-          "Good multi-pack value"
-        ],
-        "fr": [
-          "Jambes moins fatiguées",
-          "Tissu doux et respirant",
-          "Lots avantageux"
-        ],
-        "ar": [
-          "تعب أقل في الساقين",
-          "قماش ناعم ويسمح بالتهوية",
-          "قيمة جيدة في العبوات"
-        ]
-      },
-      "perfectFor": {
-        "en": "Nurses, drivers, travelers and anyone on their feet all day.",
-        "fr": "Soignants, chauffeurs, voyageurs.",
-        "ar": "الممرضون والسائقون والمسافرون."
-      }
-    }
-  }
+  "signal": {
+   "en": "Top winning product in car accessories, Dec 2026",
+   "fr": "Produit gagnant n°1 en accessoires auto, déc. 2026",
+   "ar": "المنتج الأول في إكسسوارات السيارات، ديسمبر 2026"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Walk out to a clear windshield every winter morning. Snap it on at night and skip the scraping for good.",
+    "fr": "Retrouvez un pare-brise dégagé chaque matin d'hiver. Posez-la le soir et dites adieu au grattage.",
+    "ar": "اخرج كل صباح شتوي إلى زجاج أمامي نظيف. ضعه في المساء وودّع كشط الجليد."
+   },
+   "highlights": {
+    "en": [
+     "No more scraping ice",
+     "Also blocks summer sun",
+     "Folds small"
+    ],
+    "fr": [
+     "Fini le grattage",
+     "Protège aussi du soleil",
+     "Se plie facilement"
+    ],
+    "ar": [
+     "لا حاجة لكشط الجليد",
+     "يحمي أيضًا من شمس الصيف",
+     "ينطوي بحجم صغير"
+    ]
+   },
+   "perfectFor": {
+    "en": "Drivers who park outside in winter.",
+    "fr": "Conducteurs qui se garent dehors l'hiver.",
+    "ar": "السائقون الذين يركنون في الخارج شتاءً."
+   }
+  },
+  "photo": "photo-1641524085517-424aa4fc82f1"
+ },
+ {
+  "id": "razor-blades",
+  "category": "beauty",
+  "query": "replacement razor blades refill",
+  "name": {
+   "en": "Replacement razor blades",
+   "fr": "Lames de rasoir de rechange",
+   "ar": "شفرات حلاقة بديلة"
+  },
+  "signal": {
+   "en": "Searches up 1,582% year on year",
+   "fr": "Recherches en hausse de 1 582 % sur un an",
+   "ar": "ارتفاع البحث بنسبة 1582% خلال عام"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Fresh blades, smoother shaves, smarter price. Stock up once and enjoy that first-shave feeling every time.",
+    "fr": "Des lames neuves, un rasage plus doux, un meilleur prix. Faites le plein une fois et retrouvez la sensation du premier rasage à chaque fois.",
+    "ar": "شفرات جديدة، حلاقة أنعم، وسعر أذكى. خزّن مرة واحدة واستمتع بإحساس الحلاقة الأولى في كل مرة."
+   },
+   "highlights": {
+    "en": [
+     "Bulk packs save money",
+     "Fresh blades shave smoother",
+     "Easy to buy online"
+    ],
+    "fr": [
+     "Les lots font économiser",
+     "Rasage plus doux",
+     "Facile à acheter en ligne"
+    ],
+    "ar": [
+     "العبوات الكبيرة توفر المال",
+     "حلاقة أنعم",
+     "سهلة الشراء عبر الإنترنت"
+    ]
+   },
+   "perfectFor": {
+    "en": "Anyone who already owns the matching razor.",
+    "fr": "Ceux qui ont déjà le rasoir compatible.",
+    "ar": "من يملك ماكينة الحلاقة المتوافقة."
+   }
+  },
+  "photo": "photo-1765501789295-cc0f92e734bc"
+ },
+ {
+  "id": "face-brush",
+  "category": "beauty",
+  "query": "facial massage sculpting brush",
+  "name": {
+   "en": "Facial massage brush",
+   "fr": "Brosse de massage visage",
+   "ar": "فرشاة تدليك الوجه"
+  },
+  "signal": {
+   "en": "Biggest riser on Google's Holiday 100: +400%",
+   "fr": "Plus forte hausse du Holiday 100 de Google : +400 %",
+   "ar": "أكبر ارتفاع في قائمة جوجل للعطلات: +400%"
+  },
+  "sell": {
+   "pitch": {
+    "en": "A relaxing, spa-like moment for your morning routine. Gentle, refreshing and the easiest self-care upgrade of the season.",
+    "fr": "Un moment relaxant façon spa pour votre routine du matin. Doux, rafraîchissant : la touche bien-être la plus simple de la saison.",
+    "ar": "لحظة استرخاء كأنك في السبا ضمن روتينك الصباحي. لطيفة ومنعشة، وأسهل ترقية للعناية بنفسك هذا الموسم."
+   },
+   "highlights": {
+    "en": [
+     "Relaxing self-care habit",
+     "Cheap and simple",
+     "Easy to clean"
+    ],
+    "fr": [
+     "Moment de détente",
+     "Pas cher et simple",
+     "Facile à nettoyer"
+    ],
+    "ar": [
+     "عادة عناية مريحة",
+     "رخيصة وبسيطة",
+     "سهلة التنظيف"
+    ]
+   },
+   "perfectFor": {
+    "en": "People who enjoy a morning skincare ritual.",
+    "fr": "Amateurs de rituels beauté du matin.",
+    "ar": "محبو روتين العناية الصباحي."
+   }
+  },
+  "photo": "photo-1751606802206-1b370a3fd6f4"
+ },
+ {
+  "id": "pillow-speaker",
+  "category": "tech",
+  "query": "under pillow bluetooth speaker",
+  "name": {
+   "en": "Under-pillow speaker",
+   "fr": "Haut-parleur sous l'oreiller",
+   "ar": "سماعة تحت الوسادة"
+  },
+  "signal": {
+   "en": "Searches up 510% in three months",
+   "fr": "Recherches en hausse de 510 % en trois mois",
+   "ar": "ارتفاع البحث بنسبة 510% في ثلاثة أشهر"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Drift off to your favorite podcast or music without earbuds. Slip it under your pillow and enjoy sound that's just for you.",
+    "fr": "Endormez-vous avec votre podcast ou musique préférés, sans écouteurs. Glissez-le sous l'oreiller pour un son rien que pour vous.",
+    "ar": "نم على أنغام البودكاست أو الموسيقى المفضلة دون سماعات أذن. ضعها تحت الوسادة واستمتع بصوت لك وحدك."
+   },
+   "highlights": {
+    "en": [
+     "No earbuds in bed",
+     "Partner hears much less",
+     "Sleep timers in many models"
+    ],
+    "fr": [
+     "Pas d'écouteurs au lit",
+     "Le conjoint entend peu",
+     "Minuteur de sommeil"
+    ],
+    "ar": [
+     "بدون سماعات في السرير",
+     "الشريك يسمع أقل",
+     "مؤقت نوم في كثير من الطرازات"
+    ]
+   },
+   "perfectFor": {
+    "en": "Light sleepers sharing a bed.",
+    "fr": "Dormeurs légers qui partagent un lit.",
+    "ar": "أصحاب النوم الخفيف الذين يتشاركون السرير."
+   }
+  },
+  "photo": "photo-1584100936595-c0654b55a2e2"
+ },
+ {
+  "id": "crank-radio",
+  "category": "tech",
+  "query": "hand crank emergency radio",
+  "name": {
+   "en": "Hand-crank emergency radio",
+   "fr": "Radio d'urgence à manivelle",
+   "ar": "راديو طوارئ يدوي"
+  },
+  "signal": {
+   "en": "Trending in both gift and tech lists",
+   "fr": "Tendance dans les cadeaux et la tech",
+   "ar": "رائج في قوائم الهدايا والتقنية"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Be ready for anything. News, light and power when the lights go out, all in one tough little radio for home and car.",
+    "fr": "Soyez prêt à tout. Infos, lumière et énergie en cas de coupure, dans une petite radio robuste pour la maison et la voiture.",
+    "ar": "كن مستعدًا لكل شيء. أخبار وإضاءة وطاقة عند انقطاع الكهرباء، في راديو صغير ومتين للبيت والسيارة."
+   },
+   "highlights": {
+    "en": [
+     "Works with no power or signal",
+     "Flashlight built in",
+     "Long shelf life"
+    ],
+    "fr": [
+     "Fonctionne sans courant",
+     "Lampe intégrée",
+     "Se conserve longtemps"
+    ],
+    "ar": [
+     "يعمل بدون كهرباء",
+     "مصباح مدمج",
+     "يدوم طويلًا"
+    ]
+   },
+   "perfectFor": {
+    "en": "Every home emergency kit and car.",
+    "fr": "Kits d'urgence à la maison et en voiture.",
+    "ar": "كل حقيبة طوارئ في البيت والسيارة."
+   }
+  },
+  "photo": "photo-1779423825629-6efea77c1c6b"
+ },
+ {
+  "id": "wooden-train",
+  "category": "kids",
+  "query": "wooden train set kids",
+  "name": {
+   "en": "Wooden train set",
+   "fr": "Circuit de train en bois",
+   "ar": "قطار خشبي للأطفال"
+  },
+  "signal": {
+   "en": "Searches up 240%",
+   "fr": "Recherches en hausse de 240 %",
+   "ar": "ارتفاع البحث بنسبة 240%"
+  },
+  "sell": {
+   "pitch": {
+    "en": "The classic toy kids play with for hours. Build, roll and imagine: screen-free fun that grows with them.",
+    "fr": "Le jouet classique avec lequel les enfants jouent des heures. Construire, rouler, imaginer : du jeu sans écran qui grandit avec eux.",
+    "ar": "اللعبة الكلاسيكية التي يلعب بها الأطفال لساعات. بناء وتحريك وخيال: متعة بلا شاشات تكبر معهم."
+   },
+   "highlights": {
+    "en": [
+     "Hours of creative play",
+     "Durable and lasts years",
+     "Expandable with more track"
+    ],
+    "fr": [
+     "Des heures de jeu créatif",
+     "Solide et durable",
+     "Extensible"
+    ],
+    "ar": [
+     "ساعات من اللعب الإبداعي",
+     "متين ويدوم سنوات",
+     "قابل للتوسيع"
+    ]
+   },
+   "perfectFor": {
+    "en": "Kids aged 3 to 7.",
+    "fr": "Enfants de 3 à 7 ans.",
+    "ar": "الأطفال من 3 إلى 7 سنوات."
+   }
+  },
+  "photo": "photo-1505003098838-83ce5356c228"
+ },
+ {
+  "id": "suction-hooks",
+  "category": "home",
+  "query": "no drill suction hooks",
+  "name": {
+   "en": "No-drill suction hooks",
+   "fr": "Crochets à ventouse sans perçage",
+   "ar": "خطافات شفط بدون ثقب"
+  },
+  "signal": {
+   "en": "Long-running ads: a proven seller",
+   "fr": "Publicités longue durée : un succès confirmé",
+   "ar": "إعلانات طويلة الأمد: منتج مجرّب"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Organize in seconds with zero holes. Perfect for renters who want a tidy bathroom and kitchen today.",
+    "fr": "Rangez en quelques secondes, sans percer. Parfait pour les locataires qui veulent une salle de bain et une cuisine bien rangées dès aujourd'hui.",
+    "ar": "رتّب في ثوانٍ بدون أي ثقوب. مثالية للمستأجرين الذين يريدون حمامًا ومطبخًا مرتبين اليوم."
+   },
+   "highlights": {
+    "en": [
+     "No holes, no tools",
+     "Reusable and movable",
+     "Cheap"
+    ],
+    "fr": [
+     "Sans trous ni outils",
+     "Réutilisables",
+     "Pas chers"
+    ],
+    "ar": [
+     "بدون ثقوب أو أدوات",
+     "قابلة لإعادة الاستخدام",
+     "رخيصة"
+    ]
+   },
+   "perfectFor": {
+    "en": "Bathrooms and kitchens with smooth tiles.",
+    "fr": "Salles de bain et cuisines carrelées.",
+    "ar": "الحمامات والمطابخ ذات البلاط الأملس."
+   }
+  },
+  "photo": "photo-1791714725570-417abd89cf3f"
+ },
+ {
+  "id": "balcony-solar",
+  "category": "home",
+  "query": "plug in balcony solar kit",
+  "name": {
+   "en": "Plug-in balcony solar kit",
+   "fr": "Kit solaire de balcon prêt à brancher",
+   "ar": "طقم طاقة شمسية للشرفة"
+  },
+  "signal": {
+   "en": "Trending on Amazon this season",
+   "fr": "Tendance sur Amazon cette saison",
+   "ar": "رائج على أمازون هذا الموسم"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Make your own electricity right from your balcony. Plug it in, catch the sun and start cutting your power bill.",
+    "fr": "Produisez votre propre électricité depuis votre balcon. Branchez, captez le soleil et commencez à alléger votre facture.",
+    "ar": "أنتج كهرباءك بنفسك من شرفتك. وصّله، والتقط الشمس، وابدأ بتخفيض فاتورة الكهرباء."
+   },
+   "highlights": {
+    "en": [
+     "Lower bills over time",
+     "No electrician in many places",
+     "Takes the panel with you when you move"
+    ],
+    "fr": [
+     "Factures réduites à terme",
+     "Souvent sans électricien",
+     "Se déménage facilement"
+    ],
+    "ar": [
+     "فواتير أقل مع الوقت",
+     "لا يحتاج كهربائيًا في أماكن كثيرة",
+     "تأخذه معك عند الانتقال"
+    ]
+   },
+   "perfectFor": {
+    "en": "South-facing balconies where it's legal.",
+    "fr": "Balcons exposés au sud, là où c'est autorisé.",
+    "ar": "الشرفات المواجهة للجنوب حيث يُسمح بذلك."
+   }
+  },
+  "photo": "photo-1762958266615-949dc88dcb37"
+ },
+ {
+  "id": "pizza-steel",
+  "category": "home",
+  "query": "pizza steel baking",
+  "name": {
+   "en": "Pizza steel",
+   "fr": "Plaque à pizza en acier",
+   "ar": "صفيحة بيتزا فولاذية"
+  },
+  "signal": {
+   "en": "Rising fast in gift searches",
+   "fr": "En forte hausse dans les idées cadeaux",
+   "ar": "في ارتفاع سريع ضمن عمليات البحث عن الهدايا"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Pizzeria-crisp crusts from your home oven. Heat it up and bake pizza and bread your family will rave about.",
+    "fr": "Une pâte croustillante comme à la pizzeria, dans votre four. Faites-la chauffer et préparez des pizzas et du pain qui feront fureur.",
+    "ar": "قشرة مقرمشة كالمطاعم من فرن بيتك. سخّنها واخبز بيتزا وخبزًا سيعشقه أهلك."
+   },
+   "highlights": {
+    "en": [
+     "Crispier crusts than a tray",
+     "Won't crack like stone",
+     "Great for bread too"
+    ],
+    "fr": [
+     "Pâte plus croustillante",
+     "Ne se fend pas comme la pierre",
+     "Parfaite aussi pour le pain"
+    ],
+    "ar": [
+     "قشرة أكثر قرمشة",
+     "لا تتشقق كالحجر",
+     "ممتازة للخبز أيضًا"
+    ]
+   },
+   "perfectFor": {
+    "en": "Home cooks who make pizza or bread often.",
+    "fr": "Ceux qui font souvent pizza ou pain.",
+    "ar": "من يحضّرون البيتزا أو الخبز كثيرًا."
+   }
+  },
+  "photo": "photo-1513104890138-7c749659a591"
+ },
+ {
+  "id": "compression-socks",
+  "category": "sports",
+  "query": "bamboo compression socks",
+  "name": {
+   "en": "Bamboo compression socks",
+   "fr": "Chaussettes de compression en bambou",
+   "ar": "جوارب ضاغطة من الخيزران"
+  },
+  "signal": {
+   "en": "#1 rising product on Amazon US this month",
+   "fr": "Produit n°1 en hausse sur Amazon US ce mois-ci",
+   "ar": "المنتج الأسرع صعودًا على أمازون أمريكا هذا الشهر"
+  },
+  "sell": {
+   "pitch": {
+    "en": "Comfort that keeps up with long days. Soft, breathable support for shifts, travel and everything in between.",
+    "fr": "Un confort qui tient toute la journée. Un maintien doux et respirant pour le travail, les voyages et tout le reste.",
+    "ar": "راحة تواكب الأيام الطويلة. دعم ناعم ويسمح بالتهوية للعمل والسفر وكل ما بينهما."
+   },
+   "highlights": {
+    "en": [
+     "Legs feel less tired",
+     "Soft, breathable fabric",
+     "Good multi-pack value"
+    ],
+    "fr": [
+     "Jambes moins fatiguées",
+     "Tissu doux et respirant",
+     "Lots avantageux"
+    ],
+    "ar": [
+     "تعب أقل في الساقين",
+     "قماش ناعم ويسمح بالتهوية",
+     "قيمة جيدة في العبوات"
+    ]
+   },
+   "perfectFor": {
+    "en": "Nurses, drivers, travelers and anyone on their feet all day.",
+    "fr": "Soignants, chauffeurs, voyageurs.",
+    "ar": "الممرضون والسائقون والمسافرون."
+   }
+  },
+  "photo": "photo-1773385411245-a3def774aeaa"
+ }
 ]
