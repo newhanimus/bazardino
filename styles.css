@@ -316,3 +316,15 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .picksmore { text-align: center; margin-top: 1rem; }
 .temuc .temuimg { background: linear-gradient(135deg, #fb7701, #ff4d00); display: flex; align-items: center; justify-content: center; }
 .temuc .temulogo { color: #fff; font-weight: 900; font-size: 2.2rem; letter-spacing: .08em; }
+
+/* ---------- category bar: arrows when it doesn't fit ---------- */
+.catwrap{position:relative}
+.catwrap .cats{scroll-behavior:smooth}
+.catwrap .cats.drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.catarrow{position:absolute;top:0;bottom:10px;width:44px;border:0;padding:0;cursor:pointer;color:inherit;display:flex;align-items:center;z-index:2;font-size:22px;font-weight:700}
+.catarrow span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg2,#1b2433);border:1.5px solid var(--line,#fff3);box-shadow:0 2px 8px #0005;line-height:1}
+.catarrow.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--bg,#0f1724) 55%,transparent)}
+.catarrow.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--bg,#0f1724) 55%,transparent)}
+.catarrow[hidden]{display:none}
+[dir=rtl] .catarrow.l{left:auto;right:0;background:linear-gradient(270deg,var(--bg,#0f1724) 55%,transparent);justify-content:flex-end}
+[dir=rtl] .catarrow.r{right:auto;left:0;background:linear-gradient(90deg,var(--bg,#0f1724) 55%,transparent);justify-content:flex-start}

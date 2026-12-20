@@ -447,3 +447,27 @@
     render();
   });
 })();
+
+/* Category bar: left/right arrows when the categories don't fit, mouse-wheel and drag scrolling. */
+(() => {
+  const bar = document.getElementById("cats"); if (!bar) return;
+  const wrap = document.createElement("div"); wrap.className = "wrap catwrap";
+  bar.parentNode.insertBefore(wrap, bar); wrap.appendChild(bar); bar.classList.remove("wrap");
+  const mk = (cls, ch, label) => { const b = document.createElement("button"); b.type = "button"; b.className = "catarrow " + cls; b.setAttribute("aria-label", label); b.innerHTML = `<span>${ch}</span>`; b.hidden = true; wrap.appendChild(b); return b; };
+  const rtl = () => getComputedStyle(bar).direction === "rtl";
+  const L = mk("l", "‹", "Previous categories"), R = mk("r", "›", "More categories");
+  const pos = () => Math.abs(bar.scrollLeft), max = () => bar.scrollWidth - bar.clientWidth;
+  const update = () => { L.hidden = pos() < 4; R.hidden = pos() > max() - 4; };
+  const go = (dir) => bar.scrollBy({ left: dir * (rtl() ? -1 : 1) * bar.clientWidth * 0.7 });
+  L.addEventListener("click", () => go(-1)); R.addEventListener("click", () => go(1));
+  bar.addEventListener("scroll", update, { passive: true });
+  addEventListener("resize", update);
+  new MutationObserver(update).observe(bar, { childList: true, subtree: true });
+  bar.addEventListener("wheel", (e) => { if (max() > 0 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bar.scrollLeft += e.deltaY; } }, { passive: false });
+  let sx = 0, sl = 0, down = false, moved = false;
+  bar.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = bar.scrollLeft; });
+  addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; bar.classList.add("drag"); } if (moved) bar.scrollLeft = sl - dx; });
+  addEventListener("pointerup", () => { down = false; bar.classList.remove("drag"); });
+  bar.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  setTimeout(update, 300); update();
+})();
