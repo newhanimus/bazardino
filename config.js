@@ -22,7 +22,7 @@ window.BAZARDINO = {
   // Your Amazon Associates tracking IDs, one per Amazon store.
   // Leave "" until Amazon approves you. Example: "amazon.com": "bazardino-20"
   amazonTags: {
-    "amazon.com": "",
+    "amazon.com": "bazardino-20",
     "amazon.ca": "",
     "amazon.com.mx": "",
     "amazon.com.br": "",
