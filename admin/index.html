@@ -135,6 +135,13 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
    <p class="note" id="testOut" style="overflow-wrap:anywhere"></p>
   </section>
 
+  <section class="card wide" id="catCard">
+   <h2>📦 Best-seller catalog <span class="note" id="catCount"></span></h2>
+   <p class="note">The products in "Best sellers" on the home page. To refresh: paste the catalog data here and press Save. Each product shows only in the countries it ships to.</p>
+   <textarea id="catData" rows="4" style="width:100%;font:12px monospace" placeholder='{"v":1,"items":[...]}'></textarea>
+   <button type="button" id="catSave">Save catalog</button> <span class="note" id="catMsg"></span>
+  </section>
+
   <section class="card">
    <h2>🔥 Deal hunter</h2>
    <div class="sw"><div><b>Find deals every day</b><p class="mute">Searches the stores below for real price drops, checks each one on the store's page, and posts them on the site.</p></div><button class="toggle" role="switch" id="sDeals" aria-checked="true" aria-label="Daily deals"></button></div>
@@ -262,7 +269,7 @@ function show(on) { $("gate").hidden = on; $("app").hidden = !on; $("heroBox").h
 async function load() {
   const s = await getDoc(doc(db, "settings", "automation")).catch(() => null);
   settings = { ...DEFAULTS, ...(s && s.exists() ? s.data() : {}) };
-  paintSettings(); paintDealSettings(); loadConn(); loadDeals();
+  paintSettings(); paintDealSettings(); loadConn(); loadDeals(); loadCat();
   const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - 29);
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
@@ -485,6 +492,21 @@ $("storeList").addEventListener("click", (e) => {
   if (last) { last.scrollIntoView({ behavior: "smooth", block: "center" }); last.focus(); }
   toast(`Added ${b.dataset.name}. Paste its link format, then Save connections.`);
 });
+
+// ---------- Best-seller catalog (settings/picks) ----------
+async function loadCat() {
+  try { const d = await getDoc(doc(db, "settings", "picks")); const j = d.exists() ? JSON.parse(d.data().json || "{}") : {}; $("catCount").textContent = j.items ? `${j.items.length} products · updated ${j.updated || "?"}` : "using the built-in list"; } catch { $("catCount").textContent = ""; }
+}
+$("catSave").onclick = async () => {
+  const raw = $("catData").value.trim(); let j;
+  try { j = JSON.parse(raw); } catch { $("catMsg").textContent = "That isn't valid catalog data."; return; }
+  if (!j || j.v !== 1 || !Array.isArray(j.items) || !Array.isArray(j.C) || !j.items.length) { $("catMsg").textContent = "That isn't valid catalog data."; return; }
+  const ok = j.items.every((r) => Array.isArray(r) && /^\d{8,20}$/.test(String(r[0])) && typeof r[1] === "string" && typeof r[2] === "number");
+  if (!ok) { $("catMsg").textContent = "Some products look wrong; nothing was saved."; return; }
+  const json = JSON.stringify(j); if (json.length > 900000) { $("catMsg").textContent = "Too big (max about 900 KB)."; return; }
+  try { await setDoc(doc(db, "settings", "picks"), { json, updatedAt: serverTimestamp() }); $("catMsg").textContent = `Saved ${j.items.length} products. They're live.`; $("catData").value = ""; loadCat(); toast("Catalog saved"); }
+  catch (e) { $("catMsg").textContent = "Couldn't save: " + e.message; }
+};
 </script>
 </body>
 </html>

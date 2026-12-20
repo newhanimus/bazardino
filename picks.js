@@ -30,16 +30,30 @@
   let items = [], hidden = new Set(), ready = false, limit = 8;
 
   async function load() {
-    const [json, cfg] = await Promise.all([
+    const [json, cfg, live] = await Promise.all([
       fetch("/data/picks.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
-      FB.apiKey ? fetch(`${FS}/settings/deals?key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : {}; }).catch(() => ({})) : {}
+      FB.apiKey ? fetch(`${FS}/settings/deals?key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : {}; }).catch(() => ({})) : {},
+      FB.apiKey ? fetch(`${FS}/settings/picks?key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : null; }).catch(() => null) : null
     ]);
     hidden = new Set(cfg.hidden || []);
-    items = (json.items || []).filter((p) => p && p.id && p.url && p.title && Array.isArray(p.ships));
+    // The big catalog saved from /admin (compact rows) wins; the built-in list is the fallback.
+    const fromLive = live && live.v === 1 && Array.isArray(live.items) ? live.items.map((r) => decode(r, live.C)).filter(Boolean) : [];
+    items = (fromLive.length ? fromLive : (json.items || [])).filter((p) => p && p.id && p.url && p.title && Array.isArray(p.ships));
     ready = true; render();
   }
+  // Row: [itemId, title, price, was, imageKey, rating, sold30d, commission%, shipsHexMask, higherCommission(0/1)]
+  function decode(r, C) {
+    try {
+      const [id, title, price, was, img, rating, sold, cr, mask, hc] = r;
+      if (!/^\d{8,20}$/.test(String(id)) || typeof title !== "string" || !(price > 0)) return null;
+      const bits = BigInt("0x" + (mask || "0")), ships = (C || []).filter((c, i) => (bits >> BigInt(i)) & 1n);
+      const image = /^[A-Za-z0-9_.-]+$/.test(String(img || "")) ? "https://ae-pic-a1.aliexpress-media.com/kf/" + img : "";
+      return { id: "ae" + id, src: "aliexpress", title, price, was: was > price ? was : 0, currency: "USD", image, rating: Number(rating) || 0, sold: Number(sold) || 0, cr: Number(cr) || 0, hc: !!hc, ships, url: `https://www.aliexpress.com/item/${id}.html` };
+    } catch { return null; }
+  }
   const pct = (p) => (p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0);
-  const score = (p) => Math.log10((p.sold || 0) + 10) * 10 + pct(p) / 10 + (p.rating || 0);
+  // Rank by what a click is likely to earn: popularity, commission per sale, rating, higher-commission offers.
+  const score = (p) => Math.log10((p.sold || 0) + 10) * 10 + Math.min((p.price || 0) * (p.cr || 7) / 100, 6) * 4 + pct(p) / 20 + (p.rating || 0) + (p.hc ? 3 : 0);
 
   function visible() {
     const c = country(), seen = new Set();
