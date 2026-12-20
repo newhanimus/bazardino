@@ -73,7 +73,10 @@
           <li data-t="p3">Free to post, in 40+ countries</li>
         </ul>
       </div>
-      <img class="heroimg" src="assets/logo.webp" alt="Bazardino: a dinosaur merchant at his bazaar stall" width="640" height="617">
+      <div class="herovid">
+        <video id="brandVid" src="assets/bazardino-brand.mp4" poster="assets/bazardino-brand.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="Bazardino brand video: our dinosaur merchant and his deals"></video>
+        <button type="button" class="vidsound" id="vidSound" aria-label="Turn sound on">🔇 <span>Tap for sound</span></button>
+      </div>
     </div>
   </section>
 
@@ -200,5 +203,6 @@
 <script type="module" src="sell.js"></script>
 <script type="module" src="chat.js"></script>
 <script type="module" src="account.js"></script>
+<script>(function(){var v=document.getElementById('brandVid'),b=document.getElementById('vidSound');if(!v||!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause();}b.onclick=function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play();}b.innerHTML=v.muted?'🔇 <span>Tap for sound</span>':'🔊 <span>Sound on</span>';b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');try{window.BZ&&BZ.track&&BZ.track('video_sound')}catch(e){}};})();</script>
 </body>
 </html>
