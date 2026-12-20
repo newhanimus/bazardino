@@ -12,7 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "deals.js", "picks.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin"]) {
+for (const f of ["index.html", "styles.css", "app.js", "deals.js", "picks.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin", "google22c2889d370ad004.html"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
