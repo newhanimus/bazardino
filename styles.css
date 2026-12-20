@@ -304,3 +304,5 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .shoprow .shop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
 .shoprow .shop img{width:20px;height:20px;border-radius:4px}
 .shoprow .shop:hover{border-color:var(--brand)}
+.compare{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px}
+.compare a{font-weight:800;color:var(--brand2)}

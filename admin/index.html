@@ -126,6 +126,10 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
    <p class="note">Works with any network or store that gives you a link format. Put <code>{url}</code> where the product link goes (it's encoded automatically), or <code>{rawurl}</code> for an unencoded one. Example for a Shopify store on Sovrn: <code>https://redirect.viglink.com?key=YOURKEY&amp;u={url}</code></p>
    <div id="custom"></div>
    <button type="button" id="addCustom">+ Add a platform</button>
+   <details style="margin-top:12px"><summary><b>🌍 Stores in every country</b> <span class="note">(tap a store to add it, then paste the link format its affiliate program gives you)</span></summary>
+    <select id="storeCountry" aria-label="Country" style="margin:10px 0"></select>
+    <div class="links" id="storeList"></div>
+   </details>
    <div class="form" style="margin-top:14px"><button class="primary" type="button" id="saveConn">Save connections</button>
     <input id="testUrl" placeholder="Paste any product link to test" aria-label="Test link"><button type="button" id="testBtn">Test</button></div>
    <p class="note" id="testOut" style="overflow-wrap:anywhere"></p>
@@ -457,6 +461,30 @@ $("dealForm").onsubmit = async (e) => {
   try { await setDoc(doc(db, "deals", "m" + Date.now().toString(36)), deal); toast("Deal added. It's live."); $("dealForm").reset(); $("dCur").value = "USD"; $("dCountries").value = "US"; loadDeals(); }
   catch (er) { toast("Couldn't add: " + er.code); }
 };
+
+/* ---------------- stores by country: one tap adds a store as a platform ---------------- */
+let STORES = {};
+fetch("/data/stores.json").then((r) => r.ok ? r.json() : {}).then((j) => {
+  STORES = j || {};
+  const dn = (c) => { try { return new Intl.DisplayNames(["en"], { type: "region" }).of(c); } catch { return c; } };
+  $("storeCountry").innerHTML = Object.keys(STORES).sort((a, b) => dn(a).localeCompare(dn(b))).map((c) => `<option value="${c}">${esc(dn(c))} (${STORES[c].length})</option>`).join("");
+  $("storeCountry").value = "US"; paintStores();
+}).catch(() => {});
+function paintStores() {
+  const list = STORES[$("storeCountry").value] || [], A = readConn();
+  const has = (d) => (A.custom || []).some((c) => String(c.domains || "").includes(d)) || (window.BZ && BZ.affiliate("https://www." + d + "/x") !== "https://www." + d + "/x");
+  $("storeList").innerHTML = list.map((x) => `<button type="button" data-addstore="${esc(x.domain)}" data-name="${esc(x.name)}" style="min-height:40px">${has(x.domain) ? "✅" : "➕"} ${esc(x.name)} <span class="note">${esc(x.domain)}</span></button>`).join("");
+}
+$("storeCountry").addEventListener("change", paintStores);
+$("storeList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-addstore]"); if (!b) return;
+  AFF = readConn();
+  if (!(AFF.custom || []).some((c) => String(c.domains || "").includes(b.dataset.addstore))) AFF.custom.push({ name: b.dataset.name, domains: b.dataset.addstore, template: "" });
+  paintConn(); paintStores();
+  const inputs = document.querySelectorAll('#custom [data-k="template"]'); const last = inputs[inputs.length - 1];
+  if (last) { last.scrollIntoView({ behavior: "smooth", block: "center" }); last.focus(); }
+  toast(`Added ${b.dataset.name}. Paste its link format, then Save connections.`);
+});
 </script>
 </body>
 </html>

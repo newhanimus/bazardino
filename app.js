@@ -19,7 +19,7 @@
       kicker: "Bazardino {flag} {country}", heroTitle: "The friendly bazaar for {country}",
       heroSub: "Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.",
       p1: "AI writes your listing for you", p2: "The trending products everyone wants", p3: "Free to post, in 40+ countries",
-      trending: "Trending in {country}", trendingNote: "The most wanted products right now. Prices open on {store}.",
+      trending: "Trending in {country}", trendingNote: "The most wanted products right now. Compare prices on {store}.", compareAt: "Also compare at:",
       local: "Local listings in {country}", noLocal: "No listings in {country} yet. Be the first to sell here, it's free.",
       noResults: "Nothing matches your search. Try another word or category.",
       honest: "Why people love it", worth: "Trending", depends: "Trending", skipv: "Trending",
@@ -50,7 +50,7 @@
       kicker: "Bazardino {flag} {country}", heroTitle: "Le bazar sympa de {country}",
       heroSub: "Découvrez les produits les plus en vogue et vendez n'importe quoi en 30 secondes : dites ce que c'est, notre IA rédige l'annonce.",
       p1: "L'IA rédige votre annonce", p2: "Les produits tendance que tout le monde veut", p3: "Publication gratuite, dans plus de 40 pays",
-      trending: "Tendances en {country}", trendingNote: "Les produits les plus recherchés en ce moment. Les prix s'ouvrent sur {store}.",
+      trending: "Tendances en {country}", trendingNote: "Les produits les plus recherchés en ce moment. Comparez les prix sur {store}.", compareAt: "Comparez aussi sur :",
       local: "Annonces en {country}", noLocal: "Aucune annonce en {country} pour l'instant. Soyez le premier à vendre ici, c'est gratuit.",
       noResults: "Aucun résultat. Essayez un autre mot ou une autre catégorie.",
       honest: "Pourquoi on l'adore", worth: "Tendance", depends: "Tendance", skipv: "Tendance",
@@ -81,7 +81,7 @@
       kicker: "بازاردينو {flag} {country}", heroTitle: "البازار الودود في {country}",
       heroSub: "اكتشف أكثر المنتجات رواجًا الآن، وبِع أي شيء في 30 ثانية: قل ما هو ويكتب الذكاء الاصطناعي الإعلان.",
       p1: "الذكاء الاصطناعي يكتب إعلانك", p2: "المنتجات الرائجة التي يريدها الجميع", p3: "النشر مجاني في أكثر من 40 دولة",
-      trending: "الرائج في {country}", trendingNote: "أكثر المنتجات طلبًا الآن. تظهر الأسعار على {store}.",
+      trending: "الرائج في {country}", trendingNote: "أكثر المنتجات طلبًا الآن. قارن الأسعار على {store}.", compareAt: "قارن أيضًا على:",
       local: "إعلانات في {country}", noLocal: "لا توجد إعلانات في {country} بعد. كن أول من يبيع هنا، النشر مجاني.",
       noResults: "لا توجد نتائج. جرّب كلمة أو فئة أخرى.",
       honest: "لماذا يحبه الجميع", worth: "رائج", depends: "رائج", skipv: "رائج",
@@ -189,6 +189,7 @@
   const locale = () => (S.lang === "ar" ? "ar-" : S.lang + "-") + S.country;
   const money = (n, cur) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + cur; } };
   const storeName = (amz) => "Amazon." + amz.replace(/^amazon\./, "");
+  const shopsFor = (p, max) => (window.BZShops ? window.BZShops.forProduct(p.query, S.country, max) : []);
   const amazonUrl = (p) => { const c = country(); const tag = (CFG.amazonTags || {})[c.amz]; return `https://www.${c.amz}/s?k=${encodeURIComponent(p.query)}${tag ? "&tag=" + encodeURIComponent(tag) : ""}`; };
   const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); };
   const verdictLabel = (v) => t(v === "skip" ? "skipv" : v === "depends" ? "depends" : "worth");
@@ -206,7 +207,7 @@
     $("heroKicker").textContent = t("kicker", { flag: "", country: name }).replace(/\s+/g, " ").trim();
     $("heroTitle").textContent = t("heroTitle", { country: name });
     $("dealsTitle").textContent = t("trending", { country: name });
-    $("dealsNote").textContent = t("trendingNote", { store: storeName(c.amz) });
+    $("dealsNote").textContent = t("trendingNote", { store: (shopsFor({ query: "x" }, 3).map((x) => x.name).join(", ")) || storeName(c.amz) });
     $("localTitle").textContent = t("local", { country: name });
     $("savedBtn").title = t("saved");
     const catOpts = `<option value="all">${esc(t("all"))}</option>` + CATS.map((k) => `<option value="${k}">${esc(t("cat_" + k))}</option>`).join("");
@@ -253,7 +254,7 @@
         <div class="sig">${esc(L(p.signal))}</div>
         <div class="cacts">
           <button type="button" class="read" data-open="${esc(key)}">${esc(t("read"))}</button>
-          <a class="shop" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(storeName(c.amz))}</a>
+          ${(() => { const sh = shopsFor(p, 1)[0]; return sh ? `<a class="shop" href="${esc(sh.url)}" data-aff="${esc(sh.url)}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(sh.domain)}">${esc(sh.name)}</a>` : `<a class="shop" href="${esc(amazonUrl(p))}" data-aff="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(storeName(c.amz))}</a>`; })()}
         </div>
       </div></article>`;
   }
@@ -305,7 +306,9 @@
           <div><div class="lbl">${esc(t("bestFor"))}</div><p style="margin:2px 0 0">${esc(L(r.perfectFor))}</p></div>
           <p class="note">${esc(t("aiNote"))}</p>
         </section>
-        <a class="btn primary wide" href="${esc(amazonUrl(p))}" data-aff="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>
+        ${(() => { const sh = shopsFor(p, 4); if (!sh.length) return `<a class="btn primary wide" href="${esc(amazonUrl(p))}" data-aff="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>`;
+          return `<a class="btn primary wide" href="${esc(sh[0].url)}" data-aff="${esc(sh[0].url)}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(sh[0].domain)}">${esc(t("seeOn", { store: sh[0].name }))}</a>
+          ${sh.length > 1 ? `<div class="compare"><span class="note">${esc(t("compareAt"))}</span>${sh.slice(1).map((x) => `<a href="${esc(x.url)}" data-aff="${esc(x.url)}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(x.domain)}">${esc(x.name)}</a>`).join("")}</div>` : ""}`; })()}
         <a class="note" href="${S.lang === "en" ? "" : "/" + S.lang}/p/${esc(p.id)}/">${esc(t("fullPage"))}</a>
         <p class="note">${esc(t("disclosure"))}</p>`;
     } else {
@@ -426,7 +429,7 @@
   applyText(); render();
   const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   if (window.BZTheme) window.BZTheme.apply(S.country);
-  Promise.all([getJSON("data/products.json"), fetchListings(S.country)]).then(([p, l]) => {
+  Promise.all([getJSON("data/products.json"), fetchListings(S.country), window.BZShops ? window.BZShops.ready : null]).then(([p, l]) => {
     S.products = Array.isArray(p) ? p : [];
     S.listings = Array.isArray(l) ? l : [];
     render();
