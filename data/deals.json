@@ -1,5 +1,125 @@
 [
   {
+    "id": "bestbuy-tcl-50-m8lf-20261219",
+    "title": "TCL 50\" M8LF Series 4K Mini-LED Smart TV with Fire TV (2026)",
+    "store": "bestbuy",
+    "storeName": "Best Buy",
+    "url": "https://www.bestbuy.com/product/tcl-50-class-m8lf-series-4k-uhd-hdr-mini-led-smart-tv-with-fire-tv-2026/J36QYTHZT7",
+    "price": 269.99,
+    "was": 659.99,
+    "pct": 59,
+    "currency": "USD",
+    "countries": [
+      "US"
+    ],
+    "cat": "tech",
+    "found": "2026-12-19",
+    "expires": "2026-12-24"
+  },
+  {
+    "id": "bestbuy-beats-studio-pro-20261219",
+    "title": "Beats Studio Pro Wireless Noise-Cancelling Headphones (Duotone Gray)",
+    "store": "bestbuy",
+    "storeName": "Best Buy",
+    "url": "https://www.bestbuy.com/product/beats-studio-pro-wireless-noise-cancelling-over-the-ear-headphones-duotone-gray/JJGCQP9KV8",
+    "price": 139.99,
+    "was": 299.99,
+    "pct": 53,
+    "currency": "USD",
+    "countries": [
+      "US"
+    ],
+    "cat": "tech",
+    "found": "2026-12-19",
+    "expires": "2026-12-24"
+  },
+  {
+    "id": "bestbuy-odyssey-g5-27-20261219",
+    "title": "Samsung 27\" Odyssey G5 QHD 180Hz Gaming Monitor",
+    "store": "bestbuy",
+    "storeName": "Best Buy",
+    "url": "https://www.bestbuy.com/product/samsung-27-odyssey-g5-g50f-qhd-fast-ips-180hz-1ms-g-sync-freesync-compatible-gaming-monitor-displayport-hdmi-black/JJGRF363TT",
+    "price": 159.99,
+    "was": 279.99,
+    "pct": 43,
+    "currency": "USD",
+    "countries": [
+      "US"
+    ],
+    "cat": "gaming",
+    "found": "2026-12-19",
+    "expires": "2026-12-24"
+  },
+  {
+    "id": "cdiscount-lego-77264-jaguar-defender-20261219",
+    "title": "LEGO Speed Champions 77264 Jaguar Project 7 and Land Rover Defender",
+    "store": "cdiscount",
+    "storeName": "Cdiscount",
+    "url": "https://www.cdiscount.com/juniors/jeux-de-construction/lego-speed-champions-77264-la-jaguar-project-7-et/f-12083-lego77264.html",
+    "price": 35.9,
+    "was": 54.99,
+    "pct": 35,
+    "currency": "EUR",
+    "countries": [
+      "FR",
+      "BE",
+      "LU",
+      "CH",
+      "DZ",
+      "MA",
+      "TN"
+    ],
+    "cat": "toys",
+    "found": "2026-12-19",
+    "expires": "2026-12-22"
+  },
+  {
+    "id": "cdiscount-lego-72162-eevee-20261219",
+    "title": "LEGO Pokémon 72162 Eevee and Lapras Treasure Hunt",
+    "store": "cdiscount",
+    "storeName": "Cdiscount",
+    "url": "https://www.cdiscount.com/juniors/jeux-de-construction/lego-pokemon-72162-set-de-construction-compatibl/f-12083-lego72162.html",
+    "price": 39.99,
+    "was": 59.99,
+    "pct": 33,
+    "currency": "EUR",
+    "countries": [
+      "FR",
+      "BE",
+      "LU",
+      "CH",
+      "DZ",
+      "MA",
+      "TN"
+    ],
+    "cat": "toys",
+    "found": "2026-12-19",
+    "expires": "2026-12-22"
+  },
+  {
+    "id": "cdiscount-lego-21367-tintin-rocket-20261219",
+    "title": "LEGO Ideas 21367 Tintin's Moon Rocket",
+    "store": "cdiscount",
+    "storeName": "Cdiscount",
+    "url": "https://www.cdiscount.com/juniors/jeux-de-construction/lego-ideas-21367-la-fusee-de-tintin-set-de-const/f-12083-lego21367.html",
+    "price": 114.99,
+    "was": 159.99,
+    "pct": 28,
+    "currency": "EUR",
+    "countries": [
+      "FR",
+      "BE",
+      "LU",
+      "CH",
+      "DZ",
+      "MA",
+      "TN"
+    ],
+    "cat": "toys",
+    "found": "2026-12-19",
+    "expires": "2026-12-22"
+  },
+  {
     "id": "fnac-tune-flex-2-20261219",
     "title": "JBL Tune Flex 2 Wireless Noise-Cancelling Earbuds (Black)",
     "store": "fnac",
