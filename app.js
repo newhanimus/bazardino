@@ -196,7 +196,7 @@
   const paid = (u) => !!(window.BZ && window.BZ.affiliate && window.BZ.affiliate(u) !== u);
   const aeSearch = (q) => ({ name: "AliExpress", domain: "aliexpress.com", url: `https://www.aliexpress.com/w/wholesale-${encodeURIComponent(String(q || "").trim().replace(/\s+/g, "-"))}.html` });
   const shopsFor = (p, max) => {
-    let list = window.BZShops ? window.BZShops.forProduct(FRANCO.includes(S.country) && p.name && p.name.fr ? p.name.fr : p.query, S.country, max + 1) : [];
+    let list = window.BZShops ? window.BZShops.forProduct(FRANCO.includes(S.country) && p.name && p.name.fr ? p.name.fr : p.query, S.country, max + 8) : [];
     const pays = list.filter((x) => paid(x.url)), rest = list.filter((x) => !paid(x.url));
     list = pays.length || AE_NO.includes(S.country) ? pays.concat(rest) : [aeSearch(p.query)].concat(rest);
     return list.slice(0, max);

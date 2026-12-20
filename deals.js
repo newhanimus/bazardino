@@ -75,7 +75,8 @@
     if (!["IN", "ID"].includes(country())) PAYS.push({ name: "AliExpress", domain: "aliexpress.com" });
     if (TEMU.has(country())) PAYS.push({ name: "Temu", domain: "temu.com" });
     const local = (STORES[country()] || []).filter((x) => /^[a-z0-9.-]+$/.test(x.domain) && !PAYS.some((y) => y.domain === x.domain.replace(/^www\./, "")));
-    const shops = PAYS.concat(local);
+    const payLocal = (x) => !!(window.BZ && window.BZ.affiliate && window.BZ.affiliate(`https://www.${x.domain.replace(/^www\./, "")}/`) !== `https://www.${x.domain.replace(/^www\./, "")}/`);
+    const shops = local.filter(payLocal).concat(PAYS, local.filter((x) => !payLocal(x)));
     $("hotShops").innerHTML = shops.length ? `<h3>${esc(t("shops", { c: countryName() }))}</h3><div class="shoprow">${shops.map((x) => `<a class="shop" href="https://www.${esc(x.domain.replace(/^www\./, ""))}/" data-aff="https://www.${esc(x.domain.replace(/^www\./, ""))}/" data-track="store:${esc(x.domain)}" data-store="${esc(x.domain)}" target="_blank" rel="sponsored noopener"><img src="https://www.google.com/s2/favicons?domain=${esc(x.domain)}&sz=64" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(x.name)}</a>`).join("")}</div>` : "";
     if (!list.length && !shops.length) { sec.hidden = true; return; }
     $("hotGridWrap").hidden = !list.length;
