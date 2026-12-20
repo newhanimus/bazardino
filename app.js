@@ -190,7 +190,17 @@
   const money = (n, cur) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + cur; } };
   const storeName = (amz) => "Amazon." + amz.replace(/^amazon\./, "");
   const FRANCO = ["FR", "BE", "LU", "CH", "DZ", "MA", "TN", "SN", "CI", "CM"];
-  const shopsFor = (p, max) => (window.BZShops ? window.BZShops.forProduct(FRANCO.includes(S.country) && p.name && p.name.fr ? p.name.fr : p.query, S.country, max) : []);
+  // Stores for a product, the ones that pay us a commission first. When no local store pays,
+  // AliExpress (pays, ships almost everywhere) leads and the local stores follow as "compare at".
+  const AE_NO = ["IN", "ID"];
+  const paid = (u) => !!(window.BZ && window.BZ.affiliate && window.BZ.affiliate(u) !== u);
+  const aeSearch = (q) => ({ name: "AliExpress", domain: "aliexpress.com", url: `https://www.aliexpress.com/w/wholesale-${encodeURIComponent(String(q || "").trim().replace(/\s+/g, "-"))}.html` });
+  const shopsFor = (p, max) => {
+    let list = window.BZShops ? window.BZShops.forProduct(FRANCO.includes(S.country) && p.name && p.name.fr ? p.name.fr : p.query, S.country, max + 1) : [];
+    const pays = list.filter((x) => paid(x.url)), rest = list.filter((x) => !paid(x.url));
+    list = pays.length || AE_NO.includes(S.country) ? pays.concat(rest) : [aeSearch(p.query)].concat(rest);
+    return list.slice(0, max);
+  };
   const amazonUrl = (p) => { const c = country(); const tag = (CFG.amazonTags || {})[c.amz]; return `https://www.${c.amz}/s?k=${encodeURIComponent(p.query)}${tag ? "&tag=" + encodeURIComponent(tag) : ""}`; };
   const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); };
   const verdictLabel = (v) => t(v === "skip" ? "skipv" : v === "depends" ? "depends" : "worth");
@@ -431,7 +441,7 @@
   applyText(); render();
   const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   if (window.BZTheme) window.BZTheme.apply(S.country);
-  Promise.all([getJSON("data/products.json"), fetchListings(S.country), window.BZShops ? window.BZShops.ready : null]).then(([p, l]) => {
+  Promise.all([getJSON("data/products.json"), fetchListings(S.country), window.BZShops ? window.BZShops.ready : null, window.BZ && window.BZ.affReady]).then(([p, l]) => {
     S.products = Array.isArray(p) ? p : [];
     S.listings = Array.isArray(l) ? l : [];
     render();

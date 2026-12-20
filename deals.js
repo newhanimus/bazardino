@@ -28,6 +28,9 @@
   const savedOnly = () => !!(window.BZAPP && window.BZAPP.savedOnly && window.BZAPP.savedOnly());
   const isAmazon = (d) => d.store === "amazon" || /(^|\.)amazon\./.test((window.BZ && window.BZ.hostOf(d.url)) || "");
 
+  const TEMU = new Set("US,CA,MX,BR,CL,CO,GB,IE,FR,BE,NL,LU,CH,DE,AT,ES,PT,IT,PL,SE,SA,AE,QA,KW,JO,JP,KR,SG,MY,PH,AU,NZ,ZA,PK,EG".split(","));
+  // Deals whose store pays Hani a commission are listed first.
+  const pays = (d) => (d.link || (window.BZ && window.BZ.affiliate && window.BZ.affiliate(d.url) !== d.url) ? 1 : 0);
   let all = [], hidden = new Set(), pct = 0, store = "", ready = false, STORES = {};
 
   const v = (x) => x == null ? null : "stringValue" in x ? x.stringValue : "integerValue" in x ? Number(x.integerValue) : "doubleValue" in x ? x.doubleValue
@@ -45,7 +48,8 @@
       fetch("/data/deals.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
       FB.apiKey ? fetch(`${FS}/deals?pageSize=200&key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : {})).then((j) => (j.documents || []).map((d) => ({ id: d.name.split("/").pop(), ...o(d.fields || {}) }))).catch(() => []) : [],
       FB.apiKey ? fetch(`${FS}/settings/deals?key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : {}; }).catch(() => ({})) : {},
-      fetch("/data/stores.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
+      fetch("/data/stores.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+      window.BZ && window.BZ.affReady
     ]);
     STORES = stores || {};
     hidden = new Set(cfg.hidden || []);
@@ -60,12 +64,17 @@
   function visible() {
     const c = country(), today = day();
     return all.filter((d) => !hidden.has(d.id) && d.status !== "hidden" && (!d.expires || d.expires >= today)
-      && (d.countries.includes("*") || d.countries.includes(c)) && (isAmazon(d) || d.pct >= 25) && (!savedOnly() || saved(d)));
+      && (d.countries.includes("*") ? !(d.store === "aliexpress" && ["IN", "ID"].includes(c)) : d.countries.includes(c)) && (isAmazon(d) || d.pct >= 25) && (!savedOnly() || saved(d)));
   }
   function render() {
     if (!ready) return;
     const sec = $("hot"), list = visible();
-    const shops = (STORES[country()] || []).filter((x) => /^[a-z0-9.-]+$/.test(x.domain));
+    // Stores that pay us go first: AliExpress (ships almost everywhere) and Temu where it sells.
+    const PAYS = [];
+    if (!["IN", "ID"].includes(country())) PAYS.push({ name: "AliExpress", domain: "aliexpress.com" });
+    if (TEMU.has(country())) PAYS.push({ name: "Temu", domain: "temu.com" });
+    const local = (STORES[country()] || []).filter((x) => /^[a-z0-9.-]+$/.test(x.domain) && !PAYS.some((y) => y.domain === x.domain.replace(/^www\./, "")));
+    const shops = PAYS.concat(local);
     $("hotShops").innerHTML = shops.length ? `<h3>${esc(t("shops", { c: countryName() }))}</h3><div class="shoprow">${shops.map((x) => `<a class="shop" href="https://www.${esc(x.domain.replace(/^www\./, ""))}/" data-aff="https://www.${esc(x.domain.replace(/^www\./, ""))}/" data-track="store:${esc(x.domain)}" data-store="${esc(x.domain)}" target="_blank" rel="sponsored noopener"><img src="https://www.google.com/s2/favicons?domain=${esc(x.domain)}&sz=64" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(x.name)}</a>`).join("")}</div>` : "";
     if (!list.length && !shops.length) { sec.hidden = true; return; }
     $("hotGridWrap").hidden = !list.length;
@@ -74,7 +83,7 @@
     const stores = [...new Map(list.map((d) => [d.store, d.storeName || d.store])).entries()];
     $("hotPct").innerHTML = [0, 25, 50, 75].map((n) => `<button type="button" data-pct="${n}" aria-pressed="${pct === n}">${esc(n ? t("off", { n }) : t("all"))} <span class="cnt">${list.filter((d) => d.pct >= n).length}</span></button>`).join("");
     $("hotStores").innerHTML = stores.length > 1 ? [`<button type="button" data-store="" aria-pressed="${!store}">${esc(t("store"))}</button>`].concat(stores.map(([k, name]) => `<button type="button" data-store="${esc(k)}" aria-pressed="${store === k}">${esc(name)}</button>`)).join("") : "";
-    const shown = list.filter((d) => d.pct >= pct && (!store || d.store === store)).sort((a, b) => b.pct - a.pct || String(b.found || "").localeCompare(String(a.found || "")));
+    const shown = list.filter((d) => d.pct >= pct && (!store || d.store === store)).sort((a, b) => pays(b) - pays(a) || b.pct - a.pct || String(b.found || "").localeCompare(String(a.found || "")));
     $("hotGrid").innerHTML = shown.length ? shown.slice(0, 60).map(card).join("") : `<p class="mute">${esc(t("none"))}</p>`;
   }
   function card(d) {
