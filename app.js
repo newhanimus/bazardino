@@ -468,21 +468,21 @@
   });
 })();
 
-/* Category bar: left/right arrows when the categories don't fit, mouse-wheel and drag scrolling. */
-(() => {
-  const bar = document.getElementById("cats"); if (!bar) return;
+/* Scrolling bars (categories, seasonal strip): left/right arrows when the items don't fit, mouse-wheel and drag scrolling. */
+const bzArrows = (bar, labels) => {
+  if (!bar) return;
   const wrap = document.createElement("div"); wrap.className = "wrap catwrap";
   bar.parentNode.insertBefore(wrap, bar); wrap.appendChild(bar); bar.classList.remove("wrap");
   const mk = (cls, ch, label) => { const b = document.createElement("button"); b.type = "button"; b.className = "catarrow " + cls; b.setAttribute("aria-label", label); b.innerHTML = `<span>${ch}</span>`; b.hidden = true; wrap.appendChild(b); return b; };
   const rtl = () => getComputedStyle(bar).direction === "rtl";
-  const L = mk("l", "‹", "Previous categories"), R = mk("r", "›", "More categories");
+  const L = mk("l", "‹", labels[0]), R = mk("r", "›", labels[1]);
   const pos = () => Math.abs(bar.scrollLeft), max = () => bar.scrollWidth - bar.clientWidth;
   const update = () => { L.hidden = pos() < 4; R.hidden = pos() > max() - 4; };
   const go = (dir) => bar.scrollBy({ left: dir * (rtl() ? -1 : 1) * bar.clientWidth * 0.7 });
   L.addEventListener("click", () => go(-1)); R.addEventListener("click", () => go(1));
   bar.addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
-  new MutationObserver(update).observe(bar, { childList: true, subtree: true });
+  new MutationObserver(update).observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
   bar.addEventListener("wheel", (e) => { if (max() > 0 && Math.abs(e.deltaY) > Math.abs(e.deltaX)) { e.preventDefault(); bar.scrollLeft += e.deltaY; } }, { passive: false });
   let sx = 0, sl = 0, down = false, moved = false;
   bar.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = bar.scrollLeft; });
@@ -490,7 +490,9 @@
   addEventListener("pointerup", () => { down = false; bar.classList.remove("drag"); });
   bar.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   setTimeout(update, 300); update();
-})();
+};
+bzArrows(document.getElementById("cats"), ["Previous categories", "More categories"]);
+bzArrows(document.getElementById("seasons"), ["Previous holidays", "More holidays"]);
 
 /* Seasonal strip: link to the visitor's language version, translate the labels, and hide
    holidays that are over or not celebrated in the visitor's country. */
