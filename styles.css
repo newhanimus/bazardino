@@ -322,7 +322,8 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .catwrap .cats{scroll-behavior:smooth}
 .catwrap .cats.drag{cursor:grabbing;scroll-behavior:auto;user-select:none}
 .catarrow{position:absolute;top:0;bottom:10px;width:44px;border:0;padding:0;cursor:pointer;color:inherit;display:flex;align-items:center;z-index:2;font-size:22px;font-weight:700}
-.catarrow span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg2,#1b2433);border:1.5px solid var(--line,#fff3);box-shadow:0 2px 8px #0005;line-height:1}
+.catarrow span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#1a1a1a;font-size:24px;padding-bottom:3px;box-shadow:0 2px 10px #0008;line-height:1}
+.catarrow:hover span{background:var(--gold,#f5b83d)}
 .catarrow.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,var(--bg,#0f1724) 55%,transparent)}
 .catarrow.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,var(--bg,#0f1724) 55%,transparent)}
 .catarrow[hidden]{display:none}
