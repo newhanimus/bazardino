@@ -71,8 +71,8 @@ textarea{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--l
 .chip.on{background:#2f9e5e;color:#fff}.chip.off{background:var(--bg2);color:var(--mute)}
 .conn a.apply{font-weight:800;color:var(--brand)}
 code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
-.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.drow .pct{font-weight:800;color:#fff;background:var(--brand);border-radius:8px;padding:2px 8px;font-size:14px}
+.drow{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.drow>div:nth-of-type(1){flex:1;min-width:0}.drow .pct{font-weight:800;color:#fff;background:var(--brand);border-radius:8px;padding:2px 8px;font-size:14px}
 .drow.off{opacity:.45}
 .links label{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:var(--bg2);font-weight:700;font-size:14px}
 .gate{max-width:520px;margin:60px auto;text-align:center;display:grid;gap:14px;justify-items:center}
@@ -153,6 +153,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
     <input id="dCur" value="USD" maxlength="3" style="flex:0 0 80px" aria-label="Currency">
     <input id="dCountries" value="US" placeholder="Countries (US,FR or *)" aria-label="Countries">
     <input id="dEnds" type="date" aria-label="Ends">
+    <input id="dImg" type="url" placeholder="Product photo link (right-click the store's photo → Copy image address)" aria-label="Photo link" style="flex-basis:100%">
     <input id="dLink" placeholder="Your affiliate link for this deal (optional)" aria-label="Affiliate link" style="flex-basis:100%">
     <button class="primary" type="submit">Add deal</button>
    </form>
@@ -432,7 +433,7 @@ async function loadDeals() {
   const pct = (d) => Number(d.pct) || (d.was > d.price && d.price > 0 ? Math.round((1 - d.price / d.was) * 100) : 0);
   const live = all.filter((d) => !d.expires || d.expires >= today);
   $("dealCount").textContent = `${live.filter((d) => !hiddenDeals.includes(d.id)).length} live`;
-  $("dealList").innerHTML = live.length ? live.sort((a, b) => String(b.found || "").localeCompare(String(a.found || ""))).map((d) => `<div class="drow${hiddenDeals.includes(d.id) ? " off" : ""}"><span class="pct">${pct(d) ? "-" + pct(d) + "%" : "Deal"}</span>
+  $("dealList").innerHTML = live.length ? live.sort((a, b) => String(b.found || "").localeCompare(String(a.found || ""))).map((d) => `<div class="drow${hiddenDeals.includes(d.id) ? " off" : ""}">${d.image ? `<img src="${esc(d.image)}" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer" style="object-fit:contain;background:#fff;border-radius:6px">` : ""}<span class="pct">${pct(d) ? "-" + pct(d) + "%" : "Deal"}</span>
       <div><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(typeof d.title === "object" ? d.title.en : d.title)}</a><div class="note">${esc(d.storeName || d.store)} · ${esc((d.countries || ["*"]).join(", "))}${d.found ? " · found " + esc(d.found) : ""}${d.manual ? " · added by you" : " · deal hunter"}</div></div>
       <div style="display:flex;gap:6px">${d.manual ? `<button type="button" data-ddel="${esc(d.id)}" style="min-height:36px">Delete</button>` : ""}<button type="button" data-dhide="${esc(d.id)}" style="min-height:36px">${hiddenDeals.includes(d.id) ? "Show" : "Hide"}</button></div></div>`).join("")
     : `<p class="mute">No deals yet. The deal hunter adds new ones every day, or add one below.</p>`;
@@ -451,7 +452,7 @@ $("dealForm").onsubmit = async (e) => {
   const price = parseFloat($("dPrice").value) || 0, was = parseFloat($("dWas").value) || 0;
   const deal = { title: $("dTitle").value.trim().slice(0, 140), url, store, storeName, price, was, pct: was > price && price > 0 ? Math.round((1 - price / was) * 100) : 0,
     currency: ($("dCur").value.trim() || "USD").toUpperCase().slice(0, 3), countries: $("dCountries").value.split(/[\s,]+/).map((c) => c.trim().toUpperCase()).filter(Boolean),
-    expires: $("dEnds").value || "", link: $("dLink").value.trim(), cat: "other", found: new Date().toISOString().slice(0, 10), at: serverTimestamp() };
+    expires: $("dEnds").value || "", link: $("dLink").value.trim(), image: /^https:\/\//.test($("dImg").value.trim()) ? $("dImg").value.trim() : "", cat: "other", found: new Date().toISOString().slice(0, 10), at: serverTimestamp() };
   if (deal.link && !/^https:\/\//.test(deal.link)) return toast("The affiliate link must start with https://");
   try { await setDoc(doc(db, "deals", "m" + Date.now().toString(36)), deal); toast("Deal added. It's live."); $("dealForm").reset(); $("dCur").value = "USD"; $("dCountries").value = "US"; loadDeals(); }
   catch (er) { toast("Couldn't add: " + er.code); }

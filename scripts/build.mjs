@@ -105,7 +105,8 @@ for (const p of products) {
   try { const j = JSON.parse(readFileSync("data/deals.json", "utf8")); deals = (Array.isArray(j) ? j : j.deals || []).filter((d) => d && d.url && d.title && (!d.expires || d.expires >= today)); } catch {}
   const pct = (d) => Number(d.pct) || (Number(d.was) > Number(d.price) && Number(d.price) > 0 ? Math.round((1 - d.price / d.was) * 100) : 0);
   const isAmz = (d) => d.store === "amazon" || /amazon\./.test(d.url);
-  const items = deals.sort((a, b) => pct(b) - pct(a)).map((d) => `<li class="card" style="padding:14px;list-style:none"><b>${esc(typeof d.title === "object" ? d.title.en : d.title)}</b><br>
+  const img = (d) => (!isAmz(d) && /^https:\/\/[^\s"'<>]+$/.test(String(d.image || "")) ? `<img src="${esc(d.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" style="width:96px;height:96px;object-fit:contain;background:#fff;border-radius:10px;float:inline-start;margin-inline-end:12px">` : "");
+  const items = deals.sort((a, b) => pct(b) - pct(a)).map((d) => `<li class="card" style="padding:14px;list-style:none;overflow:hidden">${img(d)}<b>${esc(typeof d.title === "object" ? d.title.en : d.title)}</b><br>
 <span class="mute">${esc(d.storeName || d.store || "")}${isAmz(d) ? "" : ` · <b style="color:#e8562a">-${pct(d)}%</b>${d.price ? ` · ${esc(d.price)} ${esc(d.currency || "")}` : ""}`}${d.found ? ` · found ${esc(d.found)}` : ""}</span><br>
 <a class="btn primary" style="margin-top:8px" href="${esc(d.url)}" data-aff="${esc(d.url)}" data-afflink="${esc(d.link || "")}" data-track="deal:${esc(d.id)}" data-store="${esc(d.store || "")}" target="_blank" rel="sponsored noopener">Get deal</a></li>`).join("\n");
   mkdirSync(`${OUT}/deals`, { recursive: true });

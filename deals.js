@@ -20,6 +20,8 @@
   const day = () => new Date().toISOString().slice(0, 10);
   const fmtDate = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(lang(), { day: "numeric", month: "short" }); } catch { return d; } };
   const money = (n, cur) => { try { return new Intl.NumberFormat(lang(), { style: "currency", currency: cur || "USD", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + (cur || ""); } };
+  // Store photos only from the store's own https image link; never for Amazon (its rules require their API for images).
+  const imgOf = (d) => (!isAmazon(d) && /^https:\/\/[^\s"'<>]+$/.test(String(d.image || "")) ? String(d.image) : "");
   const isAmazon = (d) => d.store === "amazon" || /(^|\.)amazon\./.test((window.BZ && window.BZ.hostOf(d.url)) || "");
 
   let all = [], hidden = new Set(), pct = 0, store = "", ready = false;
@@ -71,7 +73,7 @@
     const title = typeof d.title === "object" ? (d.title[lang()] || d.title.en) : d.title;
     const badge = amz ? t("deal") : `-${d.pct}%`, hot = d.pct >= 75 ? " mega" : d.pct >= 50 ? " big" : "";
     return `<article class="card dealc" id="deal-${esc(d.id)}">
-      <div class="dimg" style="--sc:${col}"><span class="demoji" aria-hidden="true">${ICON[d.cat] || ICON.other}</span><span class="dbadge${hot}">${esc(badge)}</span><span class="dstore">${esc(d.storeName || d.store)}</span></div>
+      <div class="dimg${imgOf(d) ? " hasimg" : ""}" style="--sc:${col}">${imgOf(d) ? `<img src="${esc(imgOf(d))}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.remove('hasimg');this.remove()">` : ""}<span class="demoji" aria-hidden="true">${ICON[d.cat] || ICON.other}</span><span class="dbadge${hot}">${esc(badge)}</span><span class="dstore">${esc(d.storeName || d.store)}</span></div>
       <div class="cbody">
         <h3 class="dtitle">${esc(title)}</h3>
         ${amz || !d.price ? "" : `<div class="dprice"><b>${esc(money(d.price, d.currency))}</b>${d.was ? ` <s>${esc(money(d.was, d.currency))}</s>` : ""}</div>`}
