@@ -189,7 +189,8 @@
   const locale = () => (S.lang === "ar" ? "ar-" : S.lang + "-") + S.country;
   const money = (n, cur) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + cur; } };
   const storeName = (amz) => "Amazon." + amz.replace(/^amazon\./, "");
-  const shopsFor = (p, max) => (window.BZShops ? window.BZShops.forProduct(p.query, S.country, max) : []);
+  const FRANCO = ["FR", "BE", "LU", "CH", "DZ", "MA", "TN", "SN", "CI", "CM"];
+  const shopsFor = (p, max) => (window.BZShops ? window.BZShops.forProduct(FRANCO.includes(S.country) && p.name && p.name.fr ? p.name.fr : p.query, S.country, max) : []);
   const amazonUrl = (p) => { const c = country(); const tag = (CFG.amazonTags || {})[c.amz]; return `https://www.${c.amz}/s?k=${encodeURIComponent(p.query)}${tag ? "&tag=" + encodeURIComponent(tag) : ""}`; };
   const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); };
   const verdictLabel = (v) => t(v === "skip" ? "skipv" : v === "depends" ? "depends" : "worth");
