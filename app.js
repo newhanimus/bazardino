@@ -345,6 +345,7 @@
     const u = new URL(location.href); u.searchParams.set("country", code); history.replaceState(null, "", u);
     applyText(); render(); reloadListings();
     document.dispatchEvent(new CustomEvent("bz:change"));
+    if (window.BZTheme) window.BZTheme.apply(code);
   }
 
   /* ---------- sell flow (AI, in sell.js) ---------- */
@@ -416,6 +417,7 @@
   /* ---------- boot ---------- */
   applyText(); render();
   const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
+  if (window.BZTheme) window.BZTheme.apply(S.country);
   Promise.all([getJSON("data/products.json"), fetchListings(S.country)]).then(([p, l]) => {
     S.products = Array.isArray(p) ? p : [];
     S.listings = Array.isArray(l) ? l : [];

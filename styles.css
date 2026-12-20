@@ -6,8 +6,8 @@
   --ink:light-dark(#1d2433,#f3eee4);
   --mute:light-dark(#5d6476,#aab0c2);
   --line:light-dark(#efdcb8,#2e3653);
-  --brand:#e8562a; --brand2:light-dark(#c9431b,#ff7a4d);
-  --green:#2f9e5e; --gold:#f5b83d;
+  --brand:var(--brand); --brand2:light-dark(#c9431b,#ff7a4d);
+  --green:#2f9e5e; --gold:var(--gold);
   --r:16px;
   --font:"Nunito Sans",system-ui,sans-serif;
   --display:"Fredoka","Nunito Sans",system-ui,sans-serif;
@@ -101,7 +101,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .heart{position:absolute;top:8px;inset-inline-end:8px;width:40px;height:40px;border-radius:50%;border:0;background:#ffffffe6;display:grid;place-items:center;cursor:pointer}
 .heart svg{width:20px;height:20px;fill:none;stroke:#c9431b;stroke-width:2}
-.heart[aria-pressed=true] svg{fill:#e8562a}
+.heart[aria-pressed=true] svg{fill:var(--brand)}
 .badge{position:absolute;bottom:8px;inset-inline-start:8px;font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;background:#fff;color:#1d2433}
 .v-worth{background:#d6f5e1;color:#17663a}
 .v-depends{background:#fff0c7;color:#7a5200}
@@ -184,9 +184,9 @@ dialog::backdrop{background:#0d1020a6}
 
 /* ---------- messages (OfferUp-style chat) ---------- */
 .iconbtn{position:relative}
-.badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e8562a;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center}
+.badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--brand);color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center}
 .dealbtns{display:flex;gap:8px}.dealbtns .btn{flex:1}
-.chipask{align-self:flex-start;border:1.5px solid #e8562a;color:#e8562a;background:transparent;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.chipask{align-self:flex-start;border:1.5px solid var(--brand);color:var(--brand);background:transparent;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
 .chatdlg{width:min(560px,100vw);max-height:min(92vh,820px)}
 .chatdlg #chatBody{display:flex;flex-direction:column;gap:10px;min-height:0}
 .tabs{display:flex;gap:6px;background:light-dark(#f1e7d6,#2a2420);border-radius:12px;padding:4px}
@@ -194,14 +194,14 @@ dialog::backdrop{background:#0d1020a6}
 .tabs button[aria-selected="true"]{background:light-dark(#fff,#3a322c);box-shadow:0 1px 3px #0002}
 .threads{display:flex;flex-direction:column}
 .thread{display:flex;gap:10px;align-items:center;text-align:start;border:0;border-bottom:1px solid light-dark(#0001,#fff1);background:transparent;padding:10px 2px;font:inherit;color:inherit;cursor:pointer}
-.thread.unread b{color:#e8562a}
+.thread.unread b{color:var(--brand)}
 .tthumb{flex:0 0 48px;width:48px;height:48px;border-radius:10px;overflow:hidden;background:light-dark(#f1e7d6,#2a2420)}
 .tthumb img{width:100%;height:100%;object-fit:cover}
 .tmain{flex:1;min-width:0;display:flex;flex-direction:column}
 .tmain b,.tsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tsub{font-size:13px;opacity:.75}
 .tmeta{font-size:12px;opacity:.75;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.tmeta i{font-style:normal;background:#e8562a;color:#fff;border-radius:9px;padding:0 6px;font-weight:700}
+.tmeta i{font-style:normal;background:var(--brand);color:#fff;border-radius:9px;padding:0 6px;font-weight:700}
 .chathead{display:flex;gap:10px;align-items:center}
 .back{border:0;background:transparent;font-size:30px;line-height:1;padding:0 6px;cursor:pointer;color:inherit}
 [dir="rtl"] .back{transform:scaleX(-1)}
@@ -209,9 +209,9 @@ dialog::backdrop{background:#0d1020a6}
 .msgs{display:flex;flex-direction:column;gap:6px;overflow-y:auto;min-height:180px;max-height:46vh;padding:4px 2px}
 .bub{max-width:80%;padding:8px 12px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:2px}
 .bub small{font-size:10.5px;opacity:.7;align-self:flex-end}
-.bub.me{align-self:flex-end;background:#2f9e5e;color:#fff;border-end-end-radius:4px}
+.bub.me{align-self:flex-end;background:var(--brand);color:#fff;border-end-end-radius:4px}
 .bub.them{align-self:flex-start;background:light-dark(#efe6d8,#332b26);border-end-start-radius:4px}
-.bub.offer{border:2px solid #f5b83d;min-width:170px}
+.bub.offer{border:2px solid var(--gold);min-width:170px}
 .bub.offer b{font-size:22px}
 .olbl{font-size:12px;font-weight:700;text-transform:uppercase;opacity:.85}
 .ost{font-size:12px;font-weight:700}.ost.accepted{color:#bff0c9}.bub.them .ost.accepted{color:#2f9e5e}.ost.declined{opacity:.7}
@@ -224,7 +224,7 @@ dialog::backdrop{background:#0d1020a6}
 .composer{display:flex;gap:6px}
 .composer input{flex:1;min-width:0;border:1.5px solid light-dark(#0002,#fff3);border-radius:999px;padding:10px 14px;font:inherit;background:light-dark(#fff,#1f1a17);color:inherit}
 .sendbtn,.offerbtn{border:0;border-radius:999px;padding:0 16px;font:inherit;font-weight:700;cursor:pointer}
-.sendbtn{background:#e8562a;color:#fff}.offerbtn{background:#f5b83d;color:#3a2a10}
+.sendbtn{background:var(--brand);color:#fff}.offerbtn{background:var(--gold);color:#3a2a10}
 .offersheet{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:12px;background:light-dark(#fff8e8,#2e2720)}
 .chatacts{display:flex;gap:14px;justify-content:center}
 .chatacts button{border:0;background:transparent;color:inherit;opacity:.7;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer}
@@ -232,9 +232,9 @@ dialog::backdrop{background:#0d1020a6}
 /* ---------- accounts ---------- */
 .acctbtn{display:inline-flex;align-items:center;gap:6px;height:40px;min-width:40px;padding:0 12px;border-radius:999px;border:1.5px solid light-dark(#0002,#fff3);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .acctbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-.acctbtn.in{padding:0;width:40px;justify-content:center;border-color:#e8562a;overflow:hidden}
+.acctbtn.in{padding:0;width:40px;justify-content:center;border-color:var(--brand);overflow:hidden}
 .acctbtn img{width:100%;height:100%;object-fit:cover}
-.acctbtn .initial{width:100%;height:100%;display:grid;place-items:center;background:#e8562a;color:#fff;font-family:Fredoka,system-ui,sans-serif;font-size:18px}
+.acctbtn .initial{width:100%;height:100%;display:grid;place-items:center;background:var(--brand);color:#fff;font-family:Fredoka,system-ui,sans-serif;font-size:18px}
 @media (max-width:640px){.acctbtn .lbl{display:none}.acctbtn{padding:0;width:40px;justify-content:center}}
 .authdlg{width:min(440px,100vw)}
 .authbody{display:flex;flex-direction:column;gap:12px}
@@ -243,7 +243,7 @@ dialog::backdrop{background:#0d1020a6}
 .gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;border:1.5px solid light-dark(#0003,#fff4);background:light-dark(#fff,#1f1a17);color:inherit;font:inherit;font-weight:700;cursor:pointer}
 .ordiv{display:flex;align-items:center;gap:10px;opacity:.6;font-size:13px}
 .ordiv::before,.ordiv::after{content:"";flex:1;height:1px;background:currentColor;opacity:.4}
-.linkbtn{border:0;background:transparent;color:#e8562a;font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
+.linkbtn{border:0;background:transparent;color:var(--brand);font:inherit;font-weight:700;padding:0;cursor:pointer;text-decoration:underline}
 .menulist{display:flex;flex-direction:column}
 .menulist button{display:flex;align-items:center;gap:10px;text-align:start;border:0;border-bottom:1px solid light-dark(#0001,#fff1);background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:600;padding:14px 4px;cursor:pointer}
 .badge.inline{position:static;margin-inline-start:auto}
@@ -255,18 +255,22 @@ dialog::backdrop{background:#0d1020a6}
 .band.hot{background:linear-gradient(180deg,light-dark(#fff1e6,#2b1d15),transparent)}
 .hotchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
 .hotchips button{flex:0 0 auto;border:1.5px solid light-dark(#0002,#fff3);background:light-dark(#fff,#1f1a17);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
-.hotchips button[aria-pressed="true"]{background:#e8562a;border-color:#e8562a;color:#fff}
+.hotchips button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
 .hotchips .cnt{opacity:.7;font-weight:600;font-size:.85em}
 .dealc{display:flex;flex-direction:column;overflow:hidden}
-.dealc.flash{outline:3px solid #f5b83d;outline-offset:2px}
+.dealc.flash{outline:3px solid var(--gold);outline-offset:2px}
 .dimg{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 22%,transparent),color-mix(in srgb,var(--sc) 8%,transparent))}
 .demoji{font-size:56px;filter:drop-shadow(0 4px 6px #0002)}
 .dbadge{position:absolute;top:10px;inset-inline-start:10px;background:#2f9e5e;color:#fff;font:700 15px/1 Fredoka,system-ui,sans-serif;padding:6px 10px;border-radius:10px}
-.dbadge.big{background:#e8562a}.dbadge.mega{background:#b4161b;font-size:17px;box-shadow:0 0 0 3px #f5b83d}
+.dbadge.big{background:var(--brand)}.dbadge.mega{background:#b4161b;font-size:17px;box-shadow:0 0 0 3px var(--gold)}
 .dstore{position:absolute;bottom:8px;inset-inline-end:8px;background:var(--sc);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
 .dealc .cbody{display:flex;flex-direction:column;gap:6px;flex:1}
 .dtitle{font-size:15px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.dprice b{font-size:19px;color:#e8562a}.dprice s{opacity:.6;font-size:13px}
+.dprice b{font-size:19px;color:var(--brand)}.dprice s{opacity:.6;font-size:13px}
 .dmeta{font-size:12px;opacity:.7}
 .dacts{display:flex;gap:6px;margin-top:auto}.dacts .btn.primary{flex:1;min-height:40px;font-size:14px}
 .dshare{min-width:44px;min-height:40px;padding:0}
+
+/* ---------- country themes (theme.js sets the colors from the flag) ---------- */
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;background:var(--flag,linear-gradient(90deg,var(--brand),var(--gold)));pointer-events:none}
+body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color .35s ease,color .35s ease}
