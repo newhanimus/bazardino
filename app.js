@@ -299,7 +299,7 @@
           <div><div class="lbl">${esc(t("bestFor"))}</div><p style="margin:2px 0 0">${esc(L(r.perfectFor))}</p></div>
           <p class="note">${esc(t("aiNote"))}</p>
         </section>
-        <a class="btn primary wide" href="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>
+        <a class="btn primary wide" href="${esc(amazonUrl(p))}" data-aff="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>
         <a class="note" href="${S.lang === "en" ? "" : "/" + S.lang}/p/${esc(p.id)}/">${esc(t("fullPage"))}</a>
         <p class="note">${esc(t("disclosure"))}</p>`;
     } else {
@@ -344,6 +344,7 @@
     S.country = code; store.set("country", code);
     const u = new URL(location.href); u.searchParams.set("country", code); history.replaceState(null, "", u);
     applyText(); render(); reloadListings();
+    document.dispatchEvent(new CustomEvent("bz:change"));
   }
 
   /* ---------- sell flow (AI, in sell.js) ---------- */
@@ -401,7 +402,7 @@
   document.querySelectorAll("dialog").forEach((dl) => dl.addEventListener("click", (e) => { if (e.target === dl) dl.close(); }));
   $("countryBtn").addEventListener("click", () => { $("countrySearch").value = ""; renderCountries(); $("countryDlg").showModal(); $("countrySearch").focus(); });
   $("countrySearch").addEventListener("input", renderCountries);
-  $("lang").addEventListener("change", (e) => { S.lang = e.target.value; store.set("lang", S.lang); applyText(); render(); });
+  $("lang").addEventListener("change", (e) => { S.lang = e.target.value; store.set("lang", S.lang); applyText(); render(); document.dispatchEvent(new CustomEvent("bz:change")); });
   $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.q = $("q").value.trim(); S.cat = $("catSel").value; render(); document.getElementById("deals").scrollIntoView({ behavior: "smooth" }); });
   $("q").addEventListener("input", () => { S.q = $("q").value.trim(); render(); });
   $("catSel").addEventListener("change", () => { S.cat = $("catSel").value; render(); });

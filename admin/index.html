@@ -63,6 +63,18 @@ td.n{text-align:right;font-weight:800}
 .note{font-size:14px;color:var(--mute)}
 .links{display:flex;flex-wrap:wrap;gap:8px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--bg2);color:var(--ink);font-weight:700;text-decoration:none}
+.conn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media(max-width:760px){.conn{grid-template-columns:minmax(0,1fr)}}
+.conn .fields{display:grid;gap:6px}.conn input,.conn textarea{width:100%}
+textarea{font:inherit;font-size:14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:8px 10px;min-height:44px}
+.chip{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;margin-inline-start:6px}
+.chip.on{background:#2f9e5e;color:#fff}.chip.off{background:var(--bg2);color:var(--mute)}
+.conn a.apply{font-weight:800;color:var(--brand)}
+code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
+.drow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.drow .pct{font-weight:800;color:#fff;background:var(--brand);border-radius:8px;padding:2px 8px;font-size:14px}
+.drow.off{opacity:.45}
+.links label{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 12px;border-radius:10px;background:var(--bg2);font-weight:700;font-size:14px}
 .gate{max-width:520px;margin:60px auto;text-align:center;display:grid;gap:14px;justify-items:center}
 .gate img{width:180px;height:auto}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;display:none;z-index:9}
@@ -106,6 +118,46 @@ td.n{text-align:right;font-weight:800}
   <section class="card"><h2>Top products</h2><div id="topP"></div></section>
   <section class="card"><h2>Top countries</h2><div id="topC"></div></section>
 
+  <section class="card wide" id="connCard">
+   <h2>💰 Money connections</h2>
+   <p class="note">Join each program (free), then paste your ID here. Every store link on Bazardino, including deals and products, switches to your affiliate link right away, without a code change. <b id="connCount"></b></p>
+   <div id="conn"></div>
+   <h3 style="margin:18px 0 6px">➕ Any other platform</h3>
+   <p class="note">Works with any network or store that gives you a link format. Put <code>{url}</code> where the product link goes (it's encoded automatically), or <code>{rawurl}</code> for an unencoded one. Example for a Shopify store on Sovrn: <code>https://redirect.viglink.com?key=YOURKEY&amp;u={url}</code></p>
+   <div id="custom"></div>
+   <button type="button" id="addCustom">+ Add a platform</button>
+   <div class="form" style="margin-top:14px"><button class="primary" type="button" id="saveConn">Save connections</button>
+    <input id="testUrl" placeholder="Paste any product link to test" aria-label="Test link"><button type="button" id="testBtn">Test</button></div>
+   <p class="note" id="testOut" style="overflow-wrap:anywhere"></p>
+  </section>
+
+  <section class="card">
+   <h2>🔥 Deal hunter</h2>
+   <div class="sw"><div><b>Find deals every day</b><p class="mute">Searches the stores below for real price drops, checks each one on the store's page, and posts them on the site.</p></div><button class="toggle" role="switch" id="sDeals" aria-checked="true" aria-label="Daily deals"></button></div>
+   <div class="sw"><div><b>New deals per day</b><p class="mute">More deals means more reasons to come back.</p></div><input id="sDealN" type="number" min="1" max="40" style="width:80px" aria-label="Deals per day"></div>
+   <div class="sw"><div><b>Smallest discount</b><p class="mute">Deals below this are ignored.</p></div><select id="sMinPct" aria-label="Smallest discount"><option value="25">25% off</option><option value="50">50% off</option><option value="75">75% off</option></select></div>
+   <div><b>Stores to search</b><div class="links" id="dealStores" style="margin-top:8px"></div></div>
+  </section>
+
+  <section class="card"><h2>Clicks by store</h2><div id="topS"></div></section>
+
+  <section class="card wide">
+   <h2>Deals on the site <span class="note" id="dealCount"></span></h2>
+   <div id="dealList" style="max-height:460px;overflow:auto"><p class="mute">Loading…</p></div>
+   <h3 style="margin:16px 0 6px">Add a deal by hand</h3>
+   <form class="form" id="dealForm">
+    <input id="dUrl" type="url" placeholder="Product link" required aria-label="Product link" style="flex-basis:100%">
+    <input id="dTitle" placeholder="Title" required aria-label="Title" style="flex-basis:100%">
+    <input id="dPrice" type="number" step="0.01" min="0" placeholder="Deal price" aria-label="Deal price">
+    <input id="dWas" type="number" step="0.01" min="0" placeholder="Normal price" aria-label="Normal price">
+    <input id="dCur" value="USD" maxlength="3" style="flex:0 0 80px" aria-label="Currency">
+    <input id="dCountries" value="US" placeholder="Countries (US,FR or *)" aria-label="Countries">
+    <input id="dEnds" type="date" aria-label="Ends">
+    <input id="dLink" placeholder="Your affiliate link for this deal (optional)" aria-label="Affiliate link" style="flex-basis:100%">
+    <button class="primary" type="submit">Add deal</button>
+   </form>
+  </section>
+
   <section class="card">
    <h2>Autopilot</h2>
    <div class="sw"><div><b>Add trending products every week</b><p class="mute">Finds new products, writes honest reviews in 3 languages and publishes their pages.</p></div><button class="toggle" role="switch" id="sWeekly" aria-checked="true" aria-label="Weekly products"></button></div>
@@ -126,7 +178,7 @@ td.n{text-align:right;font-weight:800}
    <table><thead><tr><th>Month</th><th>Source</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody id="earn"></tbody></table>
    <form class="form" id="earnForm">
     <input id="eMonth" type="month" required aria-label="Month">
-    <select id="eSrc" aria-label="Source"><option>Amazon Associates</option><option>TikTok Shop</option><option>Listings / ads</option><option>Other</option></select>
+    <select id="eSrc" aria-label="Source"><option>Amazon Associates</option><option>Temu</option><option>AliExpress</option><option>eBay</option><option>Walmart</option><option>Target</option><option>Awin (Etsy and others)</option><option>CJ</option><option>Rakuten</option><option>TikTok Shop</option><option>Listings / ads</option><option>Other</option></select>
     <input id="eAmt" type="number" step="0.01" min="0" placeholder="Amount ($)" required aria-label="Amount">
     <button class="primary" type="submit">Add</button>
    </form>
@@ -160,6 +212,7 @@ td.n{text-align:right;font-weight:800}
 <div id="toast" role="status"></div>
 
 <script src="/config.js"></script>
+<script src="/track.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
@@ -176,7 +229,7 @@ const monthKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1);
 const FB = (window.BAZARDINO || {}).firebase;
 if (!FB || !FB.apiKey) { $("gateTitle").textContent = "Dashboard not connected yet"; $("gateText").textContent = "The Firebase settings are missing from config.js."; $("signin").hidden = true; throw new Error("no firebase config"); }
 const app = initializeApp(FB), auth = getAuth(app), db = getFirestore(app);
-const DEFAULTS = { weeklyProducts: true, perWeek: 5, autoSocial: false, paused: false, conv: 5, aov: 35, rate: 3 };
+const DEFAULTS = { weeklyProducts: true, perWeek: 5, autoSocial: false, paused: false, conv: 5, aov: 35, rate: 3, dealsDaily: true, dealsPerDay: 10, minPct: 25, dealStores: ["walmart", "target", "ebay", "aliexpress", "temu", "amazon", "bestbuy", "etsy", "fnac", "cdiscount"] };
 let settings = { ...DEFAULTS };
 
 $("signin").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch((e) => toast("Sign-in failed: " + e.code));
@@ -204,7 +257,7 @@ function show(on) { $("gate").hidden = on; $("app").hidden = !on; $("heroBox").h
 async function load() {
   const s = await getDoc(doc(db, "settings", "automation")).catch(() => null);
   settings = { ...DEFAULTS, ...(s && s.exists() ? s.data() : {}) };
-  paintSettings();
+  paintSettings(); paintDealSettings(); loadConn(); loadDeals();
   const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - 29);
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
@@ -219,8 +272,8 @@ async function load() {
 function paintClicks(clicks) {
   const days = [...Array(30)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 29 + i); return dayKey(d); });
   const per = Object.fromEntries(days.map((k) => [k, 0]));
-  const byP = {}, byC = {};
-  for (const c of clicks) { const k = dayKey(c.t.toDate()); if (k in per) per[k]++; byP[c.p] = (byP[c.p] || 0) + 1; byC[c.c] = (byC[c.c] || 0) + 1; }
+  const byP = {}, byC = {}, byS = {};
+  for (const c of clicks) { const k = dayKey(c.t.toDate()); if (k in per) per[k]++; byP[c.p] = (byP[c.p] || 0) + 1; byC[c.c] = (byC[c.c] || 0) + 1; const st = String(c.s || "other").replace(/^www\./, ""); byS[st] = (byS[st] || 0) + 1; }
   const max = Math.max(1, ...Object.values(per));
   $("bars").innerHTML = days.map((k, i) => `<i class="${i === 29 ? "today" : ""}" style="height:${per[k] / max * 100}%" title="${k}: ${per[k]} clicks"></i>`).join("");
   $("axFrom").textContent = days[0];
@@ -228,9 +281,10 @@ function paintClicks(clicks) {
   $("k7").textContent = days.slice(23).reduce((a, k) => a + per[k], 0);
   const list = (o, name) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6); const top = e[0]?.[1] || 1; return e.length ? e.map(([k, v]) => `<div class="row"><span>${esc(name(k))}</span><div class="t"><i style="width:${v / top * 100}%"></i></div><b>${v}</b></div>`).join("") : `<p class="mute">No clicks yet. They'll show here as visitors arrive.</p>`; };
   let names = {};
-  fetch("/data/products.json").then((r) => r.json()).then((ps) => { ps.forEach((p) => names[p.id] = p.name.en); $("topP").innerHTML = list(byP, (k) => names[k] || k); }).catch(() => { $("topP").innerHTML = list(byP, (k) => k); });
+  fetch("/data/products.json").then((r) => r.json()).then((ps) => { ps.forEach((p) => names[p.id] = p.name.en); Object.keys(byP).forEach((k) => { if (k.startsWith("deal:")) names[k] = "🔥 " + k.slice(5); }); $("topP").innerHTML = list(byP, (k) => names[k] || k); }).catch(() => { $("topP").innerHTML = list(byP, (k) => k); });
   let dn; try { dn = new Intl.DisplayNames(["en"], { type: "region" }); } catch {}
   $("topC").innerHTML = list(byC, (k) => { try { return dn ? dn.of(k) : k; } catch { return k; } });
+  $("topS").innerHTML = list(byS, (k) => k);
   const thisMonth = monthKey(new Date());
   const monthClicks = clicks.filter((c) => monthKey(c.t.toDate()) === thisMonth).length;
   $("mEst").textContent = money(monthClicks * settings.conv / 100 * settings.aov * settings.rate / 100);
@@ -281,6 +335,127 @@ const flip = (id, key) => $(id).onclick = () => { settings[key] = !settings[key]
 flip("sWeekly", "weeklyProducts"); flip("sSocial", "autoSocial"); flip("sPause", "paused");
 $("sPer").onchange = () => { settings.perWeek = Math.max(1, Math.min(15, parseInt($("sPer").value) || 5)); saveSettings(); };
 $("saveAssump").onclick = () => { settings.conv = +$("aConv").value || 0; settings.aov = +$("aAov").value || 0; settings.rate = +$("aRate").value || 0; saveSettings(); load(); };
+
+/* ---------------- money connections ---------------- */
+const AMZ_STORES = ["amazon.com", "amazon.fr", "amazon.ca", "amazon.co.uk", "amazon.de", "amazon.es", "amazon.it", "amazon.ae", "amazon.sa", "amazon.eg", "amazon.com.mx", "amazon.com.br", "amazon.in", "amazon.com.au", "amazon.co.jp", "amazon.nl", "amazon.pl", "amazon.se", "amazon.com.be", "amazon.com.tr", "amazon.sg", "amazon.co.za"];
+const PLATFORMS = [
+  { key: "amazon", name: "Amazon Associates", rate: "1–10%", apply: "https://affiliate-program.amazon.com/", note: "One tracking ID per country store (US: affiliate-program.amazon.com, France: partenaires.amazon.fr, UK: affiliate-program.amazon.co.uk). Leave a store empty if you're not in it.", amazon: true },
+  { key: "temu", name: "Temu", rate: "up to 30%, plus a reward per app download", apply: "https://www.temu.com/affiliate_recruit.html", note: "Paste your Temu affiliate link. If Temu gives you a format with the product link inside, put {url} there; otherwise every Temu deal opens through your link.", fields: [["temuTemplate", "Your Temu affiliate link or format", "https://temu.to/k/YOURCODE"]] },
+  { key: "aliexpress", name: "AliExpress Portals", rate: "3–9%, worldwide incl. Algeria", apply: "https://portals.aliexpress.com/", note: "In Portals: Tools → Link generator. Your aff_short_key is in the links it makes.", fields: [["aliKey", "aff_short_key", "e.g. _dTabc12"]] },
+  { key: "ebay", name: "eBay Partner Network", rate: "1–4%", apply: "https://partnernetwork.ebay.com/", note: "In EPN: Campaigns → your 10-digit campaign ID.", fields: [["ebayCampid", "Campaign ID", "5338xxxxxx"]] },
+  { key: "impact", name: "Impact: Walmart, Target and hundreds of brands", rate: "1–8% (Target up to 8%)", apply: "https://impact.com/partners/", note: "Apply to Walmart at affiliates.walmart.com and Target at partners.target.com (both run on Impact). For each brand, make one tracking link in Impact and paste the part before the “?”. One brand per line.", lines: ["impact", "domain = tracking link", "walmart.com = https://goto.walmart.com/c/1234567/565706/9383\ntarget.com = https://goto.target.com/c/1234567/81938/2092"] },
+  { key: "awin", name: "Awin: Etsy and 25,000+ brands", rate: "Etsy 4–8%; strong in France and Europe", apply: "https://www.awin.com/", note: "Your publisher ID is at the top of your Awin dashboard. For each brand you're accepted by, add its domain and advertiser ID.", fields: [["awinPub", "Publisher ID", "e.g. 1234567"]], lines: ["awin", "domain = advertiser ID", "etsy.com = 6220\nfnac.com = 12665"] },
+  { key: "cj", name: "CJ Affiliate", rate: "varies by brand", apply: "https://www.cj.com/", note: "Your PID (website ID) is under Account → Websites. List the domains of brands that accepted you.", fields: [["cjPid", "Website ID (PID)", "e.g. 101234567"]], lines: ["cjDomains", "one domain per line", "lowes.com\nhotels.com"] },
+  { key: "rakuten", name: "Rakuten Advertising", rate: "varies by brand", apply: "https://rakutenadvertising.com/", note: "Your ID is in Links → Deep link (the id= value). Add each brand's domain and MID.", fields: [["rakutenId", "Your ID", "e.g. AbCdEfGh123"]], lines: ["rakuten", "domain = MID", "macys.com = 3184\nsephora.com = 2417"] }
+];
+let AFF = {};
+const parseLines = (txt, single) => String(txt || "").split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+  if (single) return l.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0];
+  const [d, ...rest] = l.split("="); return { domain: d.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0], v: rest.join("=").trim() };
+}).filter((x) => single ? x : x.domain && x.v);
+const linesOut = (key) => key === "cjDomains" ? (AFF.cjDomains || []).join("\n") : (AFF[key] || []).map((m) => `${m.domain} = ${m.base || m.mid}`).join("\n");
+const isOn = (p) => {
+  const n = (k) => (AFF[k] || []).length > 0;
+  switch (p.key) {
+    case "amazon": return Object.values(AFF.amazonTags || {}).some(Boolean) || Object.values((window.BAZARDINO || {}).amazonTags || {}).some(Boolean);
+    case "impact": return n("impact");
+    case "awin": return !!AFF.awinPub && n("awin");
+    case "cj": return !!AFF.cjPid && n("cjDomains");
+    case "rakuten": return !!AFF.rakutenId && n("rakuten");
+    default: return (p.fields || []).every(([k]) => AFF[k]);
+  }
+};
+function paintConn() {
+  $("conn").innerHTML = PLATFORMS.map((p) => `<div class="conn"><div><b>${esc(p.name)}</b><span class="chip ${isOn(p) ? "on" : "off"}">${isOn(p) ? "Connected" : "Not connected"}</span>
+      <div class="note">Pays ${esc(p.rate)}</div><p class="note">${esc(p.note)}</p><a class="apply" href="${esc(p.apply)}" target="_blank" rel="noopener">Join ${esc(p.name.split(":")[0])} ↗</a></div>
+    <div class="fields">${p.amazon ? `<details${isOn(p) ? "" : " open"}><summary class="note">Tracking IDs by store</summary>${AMZ_STORES.map((st) => `<label class="note" style="display:grid;grid-template-columns:9em 1fr;gap:6px;align-items:center;margin:4px 0">${st}<input data-amz="${st}" value="${esc((AFF.amazonTags || {})[st] || "")}" placeholder="yourtag-20"></label>`).join("")}</details>` : ""}
+      ${(p.fields || []).map(([k, label, ph]) => `<label class="note">${esc(label)}<input data-f="${k}" value="${esc(AFF[k] || "")}" placeholder="${esc(ph)}"></label>`).join("")}
+      ${p.lines ? `<label class="note">${esc(p.lines[1])}<textarea data-l="${p.lines[0]}" rows="3" placeholder="${esc(p.lines[2])}">${esc(linesOut(p.lines[0]))}</textarea></label>` : ""}</div></div>`).join("");
+  $("custom").innerHTML = (AFF.custom || []).map((c, i) => `<div class="conn"><div class="fields"><label class="note">Platform name<input data-c="${i}" data-k="name" value="${esc(c.name)}" placeholder="e.g. Nike via Rakuten"></label>
+      <label class="note">Its websites (comma separated)<input data-c="${i}" data-k="domains" value="${esc(c.domains)}" placeholder="nike.com, nike.fr"></label></div>
+      <div class="fields"><label class="note">Link format<input data-c="${i}" data-k="template" value="${esc(c.template)}" placeholder="https://network.example/click?id=ME&url={url}"></label><button type="button" data-rmc="${i}">Remove</button></div></div>`).join("");
+  $("connCount").textContent = `${PLATFORMS.filter(isOn).length + (AFF.custom || []).filter((c) => c.template).length} connected.`;
+}
+function readConn() {
+  const A = { custom: [] };
+  A.amazonTags = {}; document.querySelectorAll("[data-amz]").forEach((i) => { if (i.value.trim()) A.amazonTags[i.dataset.amz] = i.value.trim(); });
+  document.querySelectorAll("[data-f]").forEach((i) => { if (i.value.trim()) A[i.dataset.f] = i.value.trim(); });
+  document.querySelectorAll("[data-l]").forEach((t) => {
+    const k = t.dataset.l;
+    if (k === "cjDomains") A.cjDomains = parseLines(t.value, true);
+    else A[k] = parseLines(t.value).map((x) => k === "impact" ? { domain: x.domain, base: x.v } : { domain: x.domain, mid: x.v });
+  });
+  document.querySelectorAll("[data-c]").forEach((i) => { const n = +i.dataset.c; A.custom[n] = A.custom[n] || {}; A.custom[n][i.dataset.k] = i.value.trim(); });
+  A.custom = A.custom.filter((c) => c && (c.template || c.domains || c.name));
+  return A;
+}
+$("addCustom").onclick = () => { AFF = readConn(); AFF.custom.push({ name: "", domains: "", template: "" }); paintConn(); };
+$("custom").addEventListener("click", (e) => { const b = e.target.closest("[data-rmc]"); if (!b) return; AFF = readConn(); AFF.custom.splice(+b.dataset.rmc, 1); paintConn(); });
+$("saveConn").onclick = async () => {
+  AFF = readConn();
+  const bad = AFF.custom.find((c) => c.template && !/^https:\/\//.test(c.template));
+  if (bad) return toast("Link formats must start with https://");
+  try { await setDoc(doc(db, "settings", "affiliates"), { json: JSON.stringify(AFF), updatedAt: serverTimestamp() }); window.BZ && BZ.setAff(AFF); try { sessionStorage.removeItem("bz_aff"); } catch {} paintConn(); toast("Saved. Links are live on the site."); }
+  catch (e) { toast("Couldn't save: " + e.code); }
+};
+$("testBtn").onclick = () => { const u = $("testUrl").value.trim(); if (!u) return; window.BZ && BZ.setAff(readConn()); const out = window.BZ ? BZ.affiliate(u) : u; $("testOut").innerHTML = out === u ? "No program matches this store yet, so the link stays as it is." : `Visitors will go to: <a href="${esc(out)}" target="_blank" rel="noopener">${esc(out)}</a>`; };
+async function loadConn() {
+  const s = await getDoc(doc(db, "settings", "affiliates")).catch(() => null);
+  try { AFF = s && s.exists() && s.data().json ? JSON.parse(s.data().json) : {}; } catch { AFF = {}; }
+  paintConn();
+}
+
+/* ---------------- deal hunter + deals ---------------- */
+const DEAL_STORES = [["walmart", "Walmart"], ["target", "Target"], ["ebay", "eBay"], ["aliexpress", "AliExpress"], ["temu", "Temu"], ["amazon", "Amazon"], ["bestbuy", "Best Buy"], ["etsy", "Etsy"], ["fnac", "Fnac (France)"], ["cdiscount", "Cdiscount (France)"], ["jumia", "Jumia (Africa)"], ["noon", "Noon (Gulf)"]];
+const DEAL_DEFAULTS = { dealsDaily: true, dealsPerDay: 10, minPct: 25, dealStores: ["walmart", "target", "ebay", "aliexpress", "temu", "amazon", "bestbuy", "etsy", "fnac", "cdiscount"] };
+function paintDealSettings() {
+  $("sDeals").setAttribute("aria-checked", String(!!settings.dealsDaily));
+  $("sDealN").value = settings.dealsPerDay; $("sMinPct").value = String(settings.minPct);
+  $("dealStores").innerHTML = DEAL_STORES.map(([k, n]) => `<label><input type="checkbox" data-ds="${k}" ${settings.dealStores.includes(k) ? "checked" : ""}> ${esc(n)}</label>`).join("");
+}
+$("sDeals").onclick = () => { settings.dealsDaily = !settings.dealsDaily; paintDealSettings(); saveSettings(settings.dealsDaily ? "Deal hunter on" : "Deal hunter off"); };
+$("sDealN").onchange = () => { settings.dealsPerDay = Math.max(1, Math.min(40, parseInt($("sDealN").value) || 10)); saveSettings(); };
+$("sMinPct").onchange = () => { settings.minPct = +$("sMinPct").value; saveSettings(); };
+$("dealStores").addEventListener("change", () => { settings.dealStores = [...document.querySelectorAll("[data-ds]:checked")].map((i) => i.dataset.ds); saveSettings(); });
+
+let hiddenDeals = [];
+const storeFromUrl = (u) => { try { const h = new URL(u).hostname.replace(/^www\./, ""); const m = DEAL_STORES.find(([k]) => h.includes(k)); return m ? m : [h.split(".").slice(-2, -1)[0] || "other", h]; } catch { return ["other", "Store"]; } };
+async function loadDeals() {
+  const [json, fs, hid] = await Promise.all([
+    fetch("/data/deals.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : []).catch(() => []),
+    getDocs(collection(db, "deals")).then((sn) => sn.docs.map((d) => ({ id: d.id, ...d.data(), manual: true }))).catch(() => []),
+    getDoc(doc(db, "settings", "deals")).catch(() => null)
+  ]);
+  try { hiddenDeals = hid && hid.exists() && hid.data().json ? JSON.parse(hid.data().json).hidden || [] : []; } catch { hiddenDeals = []; }
+  const today = new Date().toISOString().slice(0, 10);
+  const all = (Array.isArray(json) ? json : json.deals || []).concat(fs);
+  const pct = (d) => Number(d.pct) || (d.was > d.price && d.price > 0 ? Math.round((1 - d.price / d.was) * 100) : 0);
+  const live = all.filter((d) => !d.expires || d.expires >= today);
+  $("dealCount").textContent = `${live.filter((d) => !hiddenDeals.includes(d.id)).length} live`;
+  $("dealList").innerHTML = live.length ? live.sort((a, b) => String(b.found || "").localeCompare(String(a.found || ""))).map((d) => `<div class="drow${hiddenDeals.includes(d.id) ? " off" : ""}"><span class="pct">${pct(d) ? "-" + pct(d) + "%" : "Deal"}</span>
+      <div><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(typeof d.title === "object" ? d.title.en : d.title)}</a><div class="note">${esc(d.storeName || d.store)} · ${esc((d.countries || ["*"]).join(", "))}${d.found ? " · found " + esc(d.found) : ""}${d.manual ? " · added by you" : " · deal hunter"}</div></div>
+      <div style="display:flex;gap:6px">${d.manual ? `<button type="button" data-ddel="${esc(d.id)}" style="min-height:36px">Delete</button>` : ""}<button type="button" data-dhide="${esc(d.id)}" style="min-height:36px">${hiddenDeals.includes(d.id) ? "Show" : "Hide"}</button></div></div>`).join("")
+    : `<p class="mute">No deals yet. The deal hunter adds new ones every day, or add one below.</p>`;
+}
+$("dealList").addEventListener("click", async (e) => {
+  const h = e.target.closest("[data-dhide]"), d = e.target.closest("[data-ddel]");
+  try {
+    if (h) { const id = h.dataset.dhide; hiddenDeals = hiddenDeals.includes(id) ? hiddenDeals.filter((x) => x !== id) : [...hiddenDeals, id]; await setDoc(doc(db, "settings", "deals"), { json: JSON.stringify({ hidden: hiddenDeals.slice(-2000) }), updatedAt: serverTimestamp() }); toast("Updated"); }
+    if (d) { await deleteDoc(doc(db, "deals", d.dataset.ddel)); toast("Deleted"); }
+    loadDeals();
+  } catch (er) { toast("Couldn't update: " + er.code); }
+});
+$("dealForm").onsubmit = async (e) => {
+  e.preventDefault();
+  const url = $("dUrl").value.trim(), [store, storeName] = storeFromUrl(url);
+  const price = parseFloat($("dPrice").value) || 0, was = parseFloat($("dWas").value) || 0;
+  const deal = { title: $("dTitle").value.trim().slice(0, 140), url, store, storeName, price, was, pct: was > price && price > 0 ? Math.round((1 - price / was) * 100) : 0,
+    currency: ($("dCur").value.trim() || "USD").toUpperCase().slice(0, 3), countries: $("dCountries").value.split(/[\s,]+/).map((c) => c.trim().toUpperCase()).filter(Boolean),
+    expires: $("dEnds").value || "", link: $("dLink").value.trim(), cat: "other", found: new Date().toISOString().slice(0, 10), at: serverTimestamp() };
+  if (deal.link && !/^https:\/\//.test(deal.link)) return toast("The affiliate link must start with https://");
+  try { await setDoc(doc(db, "deals", "m" + Date.now().toString(36)), deal); toast("Deal added. It's live."); $("dealForm").reset(); $("dCur").value = "USD"; $("dCountries").value = "US"; loadDeals(); }
+  catch (er) { toast("Couldn't add: " + er.code); }
+};
 </script>
 </body>
 </html>

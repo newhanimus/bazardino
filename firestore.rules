@@ -73,6 +73,11 @@ service cloud.firestore {
       }
     }
 
+    // Deals the owner adds by hand (the daily deal hunter writes data/deals.json instead).
+    match /deals/{id} {
+      allow read: if true;
+      allow write: if isOwner();
+    }
     match /earnings/{id} {
       allow read, write: if isOwner();
     }

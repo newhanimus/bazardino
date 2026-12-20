@@ -12,7 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin"]) {
+for (const f of ["index.html", "styles.css", "app.js", "deals.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
@@ -83,7 +83,7 @@ ${alts}
 </main>
 <script src="/config.js"></script>
 <script src="/track.js"></script>
-<script>{const b=document.getElementById("buy");try{if(localStorage.getItem("bz_country")&&window.BZ){const c=BZ.country();b.href=BZ.amazonUrl(b.dataset.q,c);b.dataset.store=BZ.storeFor(c);}}catch(e){}}</script>
+<script>{const b=document.getElementById("buy");try{if(localStorage.getItem("bz_country")&&window.BZ){const c=BZ.country();b.href=BZ.amazonUrl(b.dataset.q,c);b.dataset.store=BZ.storeFor(c);}b.dataset.aff=b.href;}catch(e){}}</script>
 </body>
 </html>`;
 }
@@ -98,8 +98,29 @@ for (const p of products) {
   }
 }
 
+// A crawlable deals page (the live, filterable version is on the home page).
+{
+  let deals = [];
+  try { const j = JSON.parse(readFileSync("data/deals.json", "utf8")); deals = (Array.isArray(j) ? j : j.deals || []).filter((d) => d && d.url && d.title && (!d.expires || d.expires >= today)); } catch {}
+  const pct = (d) => Number(d.pct) || (Number(d.was) > Number(d.price) && Number(d.price) > 0 ? Math.round((1 - d.price / d.was) * 100) : 0);
+  const isAmz = (d) => d.store === "amazon" || /amazon\./.test(d.url);
+  const items = deals.sort((a, b) => pct(b) - pct(a)).map((d) => `<li class="card" style="padding:14px;list-style:none"><b>${esc(typeof d.title === "object" ? d.title.en : d.title)}</b><br>
+<span class="mute">${esc(d.storeName || d.store || "")}${isAmz(d) ? "" : ` · <b style="color:#e8562a">-${pct(d)}%</b>${d.price ? ` · ${esc(d.price)} ${esc(d.currency || "")}` : ""}`}${d.found ? ` · found ${esc(d.found)}` : ""}</span><br>
+<a class="btn primary" style="margin-top:8px" href="${esc(d.url)}" data-aff="${esc(d.url)}" data-afflink="${esc(d.link || "")}" data-track="deal:${esc(d.id)}" data-store="${esc(d.store || "")}" target="_blank" rel="sponsored noopener">Get deal</a></li>`).join("\n");
+  mkdirSync(`${OUT}/deals`, { recursive: true });
+  writeFileSync(`${OUT}/deals/index.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today's best deals: 25%, 50% and 75% off | Bazardino</title><meta name="description" content="Price drops of 25% to 75% and more from Walmart, Target, eBay, AliExpress, Temu, Amazon and other stores, found every day by Bazardino.">
+<link rel="canonical" href="${SITE}/deals/"><meta property="og:image" content="${SITE}/assets/og.jpg"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/styles.css"></head>
+<body><header class="top"><div class="wrap topin"><a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="52" height="50"><span>Bazardino</span></a><div class="topacts"><a class="sellbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="/#hot">All deals</a></div></div></header>
+<main class="art" style="max-width:860px;margin:0 auto;padding:24px 16px"><h1>Today's best deals</h1><p class="lead">Price drops of 25%, 50% and 75% or more, updated every day. Prices change fast; the store's price at checkout is final.</p>
+<ul style="display:grid;gap:12px;padding:0">${items || "<li>New deals are on their way.</li>"}</ul>
+<p class="note">Bazardino may earn a commission when you buy through these links, at no extra cost to you.</p></main>
+<script src="/config.js"></script><script src="/track.js"></script></body></html>`);
+  urls.push({ loc: "/deals/" });
+}
+
 // Crawlable links to every review from the home page.
-const links = products.map((p) => `<a href="/p/${p.id}/">${esc(p.name.en)}</a>`).join(" · ");
+const links = [`<a href="/deals/">Today's deals</a>`].concat(products.map((p) => `<a href="/p/${p.id}/">${esc(p.name.en)}</a>`)).join(" · ");
 const home = readFileSync(`${OUT}/index.html`, "utf8").replace("<!--SEO_LINKS-->", `<p class="mute seo">${links}</p>`);
 writeFileSync(`${OUT}/index.html`, home);
 
@@ -114,7 +135,7 @@ const V = Date.now().toString(36);
 import("node:fs").then(({ readdirSync, statSync }) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
   for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
-    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|deals|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
     writeFileSync(f, html);
   }
   // Both modules must import the same fb.js URL so they share one Firebase app.

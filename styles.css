@@ -250,3 +250,23 @@ dialog::backdrop{background:#0d1020a6}
 /* small phones: favorites live in the account menu, so the header keeps room for Sell */
 .sellbtn{white-space:nowrap;flex-shrink:0}
 @media (max-width:440px){#savedBtn{display:none}.topacts{gap:6px}}
+
+/* ---------- deals ---------- */
+.band.hot{background:linear-gradient(180deg,light-dark(#fff1e6,#2b1d15),transparent)}
+.hotchips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.hotchips button{flex:0 0 auto;border:1.5px solid light-dark(#0002,#fff3);background:light-dark(#fff,#1f1a17);color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+.hotchips button[aria-pressed="true"]{background:#e8562a;border-color:#e8562a;color:#fff}
+.hotchips .cnt{opacity:.7;font-weight:600;font-size:.85em}
+.dealc{display:flex;flex-direction:column;overflow:hidden}
+.dealc.flash{outline:3px solid #f5b83d;outline-offset:2px}
+.dimg{position:relative;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--sc) 22%,transparent),color-mix(in srgb,var(--sc) 8%,transparent))}
+.demoji{font-size:56px;filter:drop-shadow(0 4px 6px #0002)}
+.dbadge{position:absolute;top:10px;inset-inline-start:10px;background:#2f9e5e;color:#fff;font:700 15px/1 Fredoka,system-ui,sans-serif;padding:6px 10px;border-radius:10px}
+.dbadge.big{background:#e8562a}.dbadge.mega{background:#b4161b;font-size:17px;box-shadow:0 0 0 3px #f5b83d}
+.dstore{position:absolute;bottom:8px;inset-inline-end:8px;background:var(--sc);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px}
+.dealc .cbody{display:flex;flex-direction:column;gap:6px;flex:1}
+.dtitle{font-size:15px;line-height:1.3;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dprice b{font-size:19px;color:#e8562a}.dprice s{opacity:.6;font-size:13px}
+.dmeta{font-size:12px;opacity:.7}
+.dacts{display:flex;gap:6px;margin-top:auto}.dacts .btn.primary{flex:1;min-height:40px;font-size:14px}
+.dshare{min-width:44px;min-height:40px;padding:0}
