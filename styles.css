@@ -309,7 +309,7 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 
 /* ---------- Best sellers (affiliate picks) ---------- */
 .picks .ships { color: #138a4a; font-size: .82rem; font-weight: 600; margin: .25rem 0 .5rem; }
-.picks .newp { color: var(--brand); font-weight: 600; }
+.picks .newp { color: var(--gold); font-weight: 600; }
 .picks .dtitle { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .picks .dimg.hasimg { background: #fff; }
 .picks .dimg.hasimg img { object-fit: contain; }
