@@ -293,3 +293,14 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .thumb,.ibig{position:relative;overflow:hidden}
 .pphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
 .thumb .badge{z-index:1;position:absolute}
+/* the country's flag, faint, behind the hero (text stays on top and readable) */
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--flagimg,none) center/cover no-repeat;opacity:.16;filter:saturate(.8)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 55%,transparent) 0%,transparent 70%)}
+.hero .btn.primary{color:var(--brand)}
+/* top stores in the visitor's country */
+.hotshops h3{font-size:18px;margin:18px 0 10px}
+.shoprow{display:flex;flex-wrap:wrap;gap:8px}
+.shoprow .shop{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:700;text-decoration:none}
+.shoprow .shop img{width:20px;height:20px;border-radius:4px}
+.shoprow .shop:hover{border-color:var(--brand)}

@@ -10,13 +10,14 @@
   const FB = (window.BAZARDINO || {}).firebase || {};
   const FS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
   const TX = {
-    en: { title: "🔥 Deals", note: "Price drops of 25% or more, checked by our deal hunter. Prices change fast.", all: "All", off: "{n}%+ off", store: "All stores", get: "Get deal", see: "See today's price", found: "Found {d}", share: "Share", copied: "Link copied", none: "No deals for your country right now. New ones are added every day.", ends: "Ends {d}", deal: "Deal", save: "Save" },
-    fr: { title: "🔥 Bons plans", note: "Baisses de prix de 25 % ou plus, repérées par notre chasseur de promos. Les prix changent vite.", all: "Tout", off: "-{n} % et plus", store: "Toutes les boutiques", get: "Voir l'offre", see: "Voir le prix du jour", found: "Repéré le {d}", share: "Partager", copied: "Lien copié", none: "Pas de bon plan pour votre pays pour l'instant. De nouveaux arrivent chaque jour.", ends: "Jusqu'au {d}", deal: "Promo", save: "Ajouter aux favoris" },
-    ar: { title: "🔥 العروض", note: "تخفيضات بنسبة 25٪ أو أكثر يرصدها صائد العروض لدينا. الأسعار تتغير بسرعة.", all: "الكل", off: "خصم {n}٪+", store: "كل المتاجر", get: "احصل على العرض", see: "شاهد سعر اليوم", found: "رُصد في {d}", share: "مشاركة", copied: "تم نسخ الرابط", none: "لا توجد عروض لبلدك حاليًا. نضيف عروضًا جديدة كل يوم.", ends: "ينتهي {d}", deal: "عرض", save: "حفظ" }
+    en: { title: "🔥 Deals", note: "Price drops of 25% or more, checked by our deal hunter. Prices change fast.", all: "All", off: "{n}%+ off", store: "All stores", get: "Get deal", see: "See today's price", found: "Found {d}", share: "Share", copied: "Link copied", none: "No deals for your country right now. New ones are added every day.", ends: "Ends {d}", deal: "Deal", save: "Save", shops: "Top stores in {c}" },
+    fr: { title: "🔥 Bons plans", note: "Baisses de prix de 25 % ou plus, repérées par notre chasseur de promos. Les prix changent vite.", all: "Tout", off: "-{n} % et plus", store: "Toutes les boutiques", get: "Voir l'offre", see: "Voir le prix du jour", found: "Repéré le {d}", share: "Partager", copied: "Lien copié", none: "Pas de bon plan pour votre pays pour l'instant. De nouveaux arrivent chaque jour.", ends: "Jusqu'au {d}", deal: "Promo", save: "Ajouter aux favoris", shops: "Les meilleures boutiques : {c}" },
+    ar: { title: "🔥 العروض", note: "تخفيضات بنسبة 25٪ أو أكثر يرصدها صائد العروض لدينا. الأسعار تتغير بسرعة.", all: "الكل", off: "خصم {n}٪+", store: "كل المتاجر", get: "احصل على العرض", see: "شاهد سعر اليوم", found: "رُصد في {d}", share: "مشاركة", copied: "تم نسخ الرابط", none: "لا توجد عروض لبلدك حاليًا. نضيف عروضًا جديدة كل يوم.", ends: "ينتهي {d}", deal: "عرض", save: "حفظ", shops: "أشهر المتاجر في {c}" }
   };
   const t = (k, v) => { let s = (TX[lang()] || TX.en)[k] ?? TX.en[k]; if (v) for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(b); return s; };
   const ICON = { tech: "📱", home: "🏠", fashion: "👟", beauty: "💄", kids: "🧸", auto: "🚗", sports: "⚽", toys: "🧸", kitchen: "🍳", garden: "🌱", gaming: "🎮", health: "💊", travel: "🧳", pets: "🐾", other: "🛍️" };
   const STORE_COLOR = { amazon: "#ff9900", walmart: "#0071ce", target: "#cc0000", ebay: "#e53238", aliexpress: "#e62e04", temu: "#fb7701", etsy: "#f1641e", bestbuy: "#0046be", other: "#5b4a3a" };
+  const countryName = () => { try { return new Intl.DisplayNames([lang()], { type: "region" }).of(country()); } catch { return country(); } };
   const day = () => new Date().toISOString().slice(0, 10);
   const fmtDate = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(lang(), { day: "numeric", month: "short" }); } catch { return d; } };
   const money = (n, cur) => { try { return new Intl.NumberFormat(lang(), { style: "currency", currency: cur || "USD", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + (cur || ""); } };
@@ -27,7 +28,7 @@
   const savedOnly = () => !!(window.BZAPP && window.BZAPP.savedOnly && window.BZAPP.savedOnly());
   const isAmazon = (d) => d.store === "amazon" || /(^|\.)amazon\./.test((window.BZ && window.BZ.hostOf(d.url)) || "");
 
-  let all = [], hidden = new Set(), pct = 0, store = "", ready = false;
+  let all = [], hidden = new Set(), pct = 0, store = "", ready = false, STORES = {};
 
   const v = (x) => x == null ? null : "stringValue" in x ? x.stringValue : "integerValue" in x ? Number(x.integerValue) : "doubleValue" in x ? x.doubleValue
     : "booleanValue" in x ? x.booleanValue : "arrayValue" in x ? (x.arrayValue.values || []).map(v) : "mapValue" in x ? o(x.mapValue.fields || {}) : "timestampValue" in x ? x.timestampValue : null;
@@ -40,11 +41,13 @@
     return { ...d, price, was, pct: p, store: String(d.store || "other").toLowerCase(), countries: Array.isArray(d.countries) && d.countries.length ? d.countries : ["*"] };
   }
   async function load() {
-    const [json, fsDeals, cfg] = await Promise.all([
+    const [json, fsDeals, cfg, stores] = await Promise.all([
       fetch("/data/deals.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []),
       FB.apiKey ? fetch(`${FS}/deals?pageSize=200&key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : {})).then((j) => (j.documents || []).map((d) => ({ id: d.name.split("/").pop(), ...o(d.fields || {}) }))).catch(() => []) : [],
-      FB.apiKey ? fetch(`${FS}/settings/deals?key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : {}; }).catch(() => ({})) : {}
+      FB.apiKey ? fetch(`${FS}/settings/deals?key=${FB.apiKey}`).then((r) => (r.ok ? r.json() : null)).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : {}; }).catch(() => ({})) : {},
+      fetch("/data/stores.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({}))
     ]);
+    STORES = stores || {};
     hidden = new Set(cfg.hidden || []);
     const list = (Array.isArray(json) ? json : json.deals || []).concat(fsDeals.map((d) => ({ ...d, manual: true })));
     const seen = new Set();
@@ -62,7 +65,10 @@
   function render() {
     if (!ready) return;
     const sec = $("hot"), list = visible();
-    if (!list.length) { sec.hidden = true; return; } // no empty shelf: the section appears when this country has deals
+    const shops = (STORES[country()] || []).filter((x) => /^[a-z0-9.-]+$/.test(x.domain));
+    $("hotShops").innerHTML = shops.length ? `<h3>${esc(t("shops", { c: countryName() }))}</h3><div class="shoprow">${shops.map((x) => `<a class="shop" href="https://www.${esc(x.domain.replace(/^www\./, ""))}/" data-aff="https://www.${esc(x.domain.replace(/^www\./, ""))}/" data-track="store:${esc(x.domain)}" data-store="${esc(x.domain)}" target="_blank" rel="sponsored noopener"><img src="https://www.google.com/s2/favicons?domain=${esc(x.domain)}&sz=64" alt="" width="20" height="20" loading="lazy" referrerpolicy="no-referrer">${esc(x.name)}</a>`).join("")}</div>` : "";
+    if (!list.length && !shops.length) { sec.hidden = true; return; }
+    $("hotGridWrap").hidden = !list.length;
     $("hotTitle").textContent = t("title"); $("hotNote").textContent = t("note");
     sec.hidden = false;
     const stores = [...new Map(list.map((d) => [d.store, d.storeName || d.store])).entries()];

@@ -9,8 +9,9 @@
   }
   function apply(code) {
     const t = T[code], s = document.documentElement.style;
-    if (!t) { KEYS.forEach((k) => s.removeProperty("--" + k)); return; }
+    if (!t) { KEYS.forEach((k) => s.removeProperty("--" + k)); s.removeProperty("--flagimg"); return; }
     KEYS.forEach((k) => s.setProperty("--" + k, t[k]));
+    s.setProperty("--flagimg", `url("/assets/flags/${code.toLowerCase()}.svg")`);
     document.documentElement.dataset.theme = code;
     let m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t.meta;
   }

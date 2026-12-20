@@ -1,0 +1,1186 @@
+{
+ "US": [
+  {
+   "name": "Amazon",
+   "domain": "amazon.com"
+  },
+  {
+   "name": "Walmart",
+   "domain": "walmart.com"
+  },
+  {
+   "name": "Best Buy",
+   "domain": "bestbuy.com"
+  },
+  {
+   "name": "Target",
+   "domain": "target.com"
+  },
+  {
+   "name": "eBay",
+   "domain": "ebay.com"
+  },
+  {
+   "name": "Newegg",
+   "domain": "newegg.com"
+  },
+  {
+   "name": "Home Depot",
+   "domain": "homedepot.com"
+  }
+ ],
+ "CA": [
+  {
+   "name": "Amazon.ca",
+   "domain": "amazon.ca"
+  },
+  {
+   "name": "Walmart Canada",
+   "domain": "walmart.ca"
+  },
+  {
+   "name": "Best Buy Canada",
+   "domain": "bestbuy.ca"
+  },
+  {
+   "name": "Canadian Tire",
+   "domain": "canadiantire.ca"
+  },
+  {
+   "name": "Costco Canada",
+   "domain": "costco.ca"
+  },
+  {
+   "name": "eBay Canada",
+   "domain": "ebay.ca"
+  }
+ ],
+ "MX": [
+  {
+   "name": "Mercado Libre",
+   "domain": "mercadolibre.com.mx"
+  },
+  {
+   "name": "Amazon México",
+   "domain": "amazon.com.mx"
+  },
+  {
+   "name": "Walmart México",
+   "domain": "walmart.com.mx"
+  },
+  {
+   "name": "Liverpool",
+   "domain": "liverpool.com.mx"
+  },
+  {
+   "name": "Coppel",
+   "domain": "coppel.com"
+  },
+  {
+   "name": "Elektra",
+   "domain": "elektra.mx"
+  }
+ ],
+ "BR": [
+  {
+   "name": "Mercado Livre",
+   "domain": "mercadolivre.com.br"
+  },
+  {
+   "name": "Amazon Brasil",
+   "domain": "amazon.com.br"
+  },
+  {
+   "name": "Magalu",
+   "domain": "magazineluiza.com.br"
+  },
+  {
+   "name": "Americanas",
+   "domain": "americanas.com.br"
+  },
+  {
+   "name": "Casas Bahia",
+   "domain": "casasbahia.com.br"
+  },
+  {
+   "name": "Shopee",
+   "domain": "shopee.com.br"
+  }
+ ],
+ "AR": [
+  {
+   "name": "Mercado Libre",
+   "domain": "mercadolibre.com.ar"
+  },
+  {
+   "name": "Frávega",
+   "domain": "fravega.com"
+  },
+  {
+   "name": "Garbarino",
+   "domain": "garbarino.com"
+  },
+  {
+   "name": "Musimundo",
+   "domain": "musimundo.com"
+  },
+  {
+   "name": "Carrefour",
+   "domain": "carrefour.com.ar"
+  }
+ ],
+ "CO": [
+  {
+   "name": "Mercado Libre",
+   "domain": "mercadolibre.com.co"
+  },
+  {
+   "name": "Falabella",
+   "domain": "falabella.com.co"
+  },
+  {
+   "name": "Éxito",
+   "domain": "exito.com"
+  },
+  {
+   "name": "Alkosto",
+   "domain": "alkosto.com"
+  },
+  {
+   "name": "Ktronix",
+   "domain": "ktronix.com"
+  }
+ ],
+ "CL": [
+  {
+   "name": "Mercado Libre",
+   "domain": "mercadolibre.cl"
+  },
+  {
+   "name": "Falabella",
+   "domain": "falabella.com"
+  },
+  {
+   "name": "Paris",
+   "domain": "paris.cl"
+  },
+  {
+   "name": "Ripley",
+   "domain": "ripley.cl"
+  },
+  {
+   "name": "Lider",
+   "domain": "lider.cl"
+  }
+ ],
+ "GB": [
+  {
+   "name": "Amazon UK",
+   "domain": "amazon.co.uk"
+  },
+  {
+   "name": "Argos",
+   "domain": "argos.co.uk"
+  },
+  {
+   "name": "Currys",
+   "domain": "currys.co.uk"
+  },
+  {
+   "name": "eBay UK",
+   "domain": "ebay.co.uk"
+  },
+  {
+   "name": "John Lewis",
+   "domain": "johnlewis.com"
+  },
+  {
+   "name": "AO",
+   "domain": "ao.com"
+  }
+ ],
+ "IE": [
+  {
+   "name": "Amazon UK",
+   "domain": "amazon.co.uk"
+  },
+  {
+   "name": "Harvey Norman",
+   "domain": "harveynorman.ie"
+  },
+  {
+   "name": "Currys Ireland",
+   "domain": "currys.ie"
+  },
+  {
+   "name": "DID Electrical",
+   "domain": "did.ie"
+  },
+  {
+   "name": "Littlewoods Ireland",
+   "domain": "littlewoodsireland.ie"
+  },
+  {
+   "name": "DoneDeal",
+   "domain": "donedeal.ie"
+  }
+ ],
+ "FR": [
+  {
+   "name": "Amazon.fr",
+   "domain": "amazon.fr"
+  },
+  {
+   "name": "Fnac",
+   "domain": "fnac.com"
+  },
+  {
+   "name": "Cdiscount",
+   "domain": "cdiscount.com"
+  },
+  {
+   "name": "Darty",
+   "domain": "darty.com"
+  },
+  {
+   "name": "Boulanger",
+   "domain": "boulanger.com"
+  },
+  {
+   "name": "Rakuten France",
+   "domain": "fr.shopping.rakuten.com"
+  },
+  {
+   "name": "E.Leclerc",
+   "domain": "e.leclerc"
+  }
+ ],
+ "BE": [
+  {
+   "name": "Bol",
+   "domain": "bol.com"
+  },
+  {
+   "name": "Amazon.com.be",
+   "domain": "amazon.com.be"
+  },
+  {
+   "name": "Coolblue",
+   "domain": "coolblue.be"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.be"
+  },
+  {
+   "name": "Vanden Borre",
+   "domain": "vandenborre.be"
+  },
+  {
+   "name": "Krëfel",
+   "domain": "krefel.be"
+  }
+ ],
+ "NL": [
+  {
+   "name": "Bol",
+   "domain": "bol.com"
+  },
+  {
+   "name": "Coolblue",
+   "domain": "coolblue.nl"
+  },
+  {
+   "name": "Amazon.nl",
+   "domain": "amazon.nl"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.nl"
+  },
+  {
+   "name": "Wehkamp",
+   "domain": "wehkamp.nl"
+  },
+  {
+   "name": "Marktplaats",
+   "domain": "marktplaats.nl"
+  }
+ ],
+ "LU": [
+  {
+   "name": "Amazon.fr",
+   "domain": "amazon.fr"
+  },
+  {
+   "name": "Amazon.de",
+   "domain": "amazon.de"
+  },
+  {
+   "name": "Hifi International",
+   "domain": "hifi.lu"
+  },
+  {
+   "name": "Auchan",
+   "domain": "auchan.lu"
+  },
+  {
+   "name": "eBay France",
+   "domain": "ebay.fr"
+  }
+ ],
+ "CH": [
+  {
+   "name": "Digitec",
+   "domain": "digitec.ch"
+  },
+  {
+   "name": "Galaxus",
+   "domain": "galaxus.ch"
+  },
+  {
+   "name": "Brack",
+   "domain": "brack.ch"
+  },
+  {
+   "name": "Interdiscount",
+   "domain": "interdiscount.ch"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.ch"
+  },
+  {
+   "name": "Manor",
+   "domain": "manor.ch"
+  }
+ ],
+ "DE": [
+  {
+   "name": "Amazon.de",
+   "domain": "amazon.de"
+  },
+  {
+   "name": "Otto",
+   "domain": "otto.de"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.de"
+  },
+  {
+   "name": "Saturn",
+   "domain": "saturn.de"
+  },
+  {
+   "name": "eBay.de",
+   "domain": "ebay.de"
+  },
+  {
+   "name": "Kaufland",
+   "domain": "kaufland.de"
+  }
+ ],
+ "AT": [
+  {
+   "name": "Amazon.de",
+   "domain": "amazon.de"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.at"
+  },
+  {
+   "name": "Otto",
+   "domain": "otto.at"
+  },
+  {
+   "name": "Cyberport",
+   "domain": "cyberport.at"
+  },
+  {
+   "name": "electronic4you",
+   "domain": "electronic4you.at"
+  }
+ ],
+ "ES": [
+  {
+   "name": "Amazon.es",
+   "domain": "amazon.es"
+  },
+  {
+   "name": "El Corte Inglés",
+   "domain": "elcorteingles.es"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.es"
+  },
+  {
+   "name": "PcComponentes",
+   "domain": "pccomponentes.com"
+  },
+  {
+   "name": "Carrefour",
+   "domain": "carrefour.es"
+  },
+  {
+   "name": "Fnac España",
+   "domain": "fnac.es"
+  }
+ ],
+ "PT": [
+  {
+   "name": "Worten",
+   "domain": "worten.pt"
+  },
+  {
+   "name": "Fnac Portugal",
+   "domain": "fnac.pt"
+  },
+  {
+   "name": "Amazon.es",
+   "domain": "amazon.es"
+  },
+  {
+   "name": "El Corte Inglés",
+   "domain": "elcorteingles.pt"
+  },
+  {
+   "name": "Radio Popular",
+   "domain": "radiopopular.pt"
+  }
+ ],
+ "IT": [
+  {
+   "name": "Amazon.it",
+   "domain": "amazon.it"
+  },
+  {
+   "name": "MediaWorld",
+   "domain": "mediaworld.it"
+  },
+  {
+   "name": "Unieuro",
+   "domain": "unieuro.it"
+  },
+  {
+   "name": "eBay.it",
+   "domain": "ebay.it"
+  },
+  {
+   "name": "Euronics",
+   "domain": "euronics.it"
+  }
+ ],
+ "PL": [
+  {
+   "name": "Allegro",
+   "domain": "allegro.pl"
+  },
+  {
+   "name": "Amazon.pl",
+   "domain": "amazon.pl"
+  },
+  {
+   "name": "Media Expert",
+   "domain": "mediaexpert.pl"
+  },
+  {
+   "name": "RTV Euro AGD",
+   "domain": "euro.com.pl"
+  },
+  {
+   "name": "x-kom",
+   "domain": "x-kom.pl"
+  },
+  {
+   "name": "Empik",
+   "domain": "empik.com"
+  }
+ ],
+ "SE": [
+  {
+   "name": "Amazon.se",
+   "domain": "amazon.se"
+  },
+  {
+   "name": "Elgiganten",
+   "domain": "elgiganten.se"
+  },
+  {
+   "name": "NetOnNet",
+   "domain": "netonnet.se"
+  },
+  {
+   "name": "Komplett",
+   "domain": "komplett.se"
+  },
+  {
+   "name": "CDON",
+   "domain": "cdon.se"
+  },
+  {
+   "name": "Power",
+   "domain": "power.se"
+  }
+ ],
+ "TR": [
+  {
+   "name": "Trendyol",
+   "domain": "trendyol.com"
+  },
+  {
+   "name": "Hepsiburada",
+   "domain": "hepsiburada.com"
+  },
+  {
+   "name": "Amazon.com.tr",
+   "domain": "amazon.com.tr"
+  },
+  {
+   "name": "n11",
+   "domain": "n11.com"
+  },
+  {
+   "name": "Teknosa",
+   "domain": "teknosa.com"
+  },
+  {
+   "name": "MediaMarkt",
+   "domain": "mediamarkt.com.tr"
+  }
+ ],
+ "DZ": [
+  {
+   "name": "Ouedkniss",
+   "domain": "ouedkniss.com"
+  },
+  {
+   "name": "Condor",
+   "domain": "condor.dz"
+  },
+  {
+   "name": "Iris",
+   "domain": "iris.dz"
+  },
+  {
+   "name": "AliExpress",
+   "domain": "aliexpress.com"
+  },
+  {
+   "name": "Temu",
+   "domain": "temu.com"
+  }
+ ],
+ "MA": [
+  {
+   "name": "Jumia",
+   "domain": "jumia.ma"
+  },
+  {
+   "name": "Avito",
+   "domain": "avito.ma"
+  },
+  {
+   "name": "Electroplanet",
+   "domain": "electroplanet.ma"
+  },
+  {
+   "name": "Marjane Mall",
+   "domain": "marjanemall.ma"
+  },
+  {
+   "name": "Biougnach",
+   "domain": "biougnach.ma"
+  },
+  {
+   "name": "Decathlon",
+   "domain": "decathlon.ma"
+  }
+ ],
+ "TN": [
+  {
+   "name": "Mytek",
+   "domain": "mytek.tn"
+  },
+  {
+   "name": "Tunisianet",
+   "domain": "tunisianet.com.tn"
+  },
+  {
+   "name": "Tayara",
+   "domain": "tayara.tn"
+  },
+  {
+   "name": "SpaceNet",
+   "domain": "spacenet.tn"
+  },
+  {
+   "name": "AliExpress",
+   "domain": "aliexpress.com"
+  }
+ ],
+ "EG": [
+  {
+   "name": "Amazon.eg",
+   "domain": "amazon.eg"
+  },
+  {
+   "name": "Noon",
+   "domain": "noon.com"
+  },
+  {
+   "name": "Jumia",
+   "domain": "jumia.com.eg"
+  },
+  {
+   "name": "B.TECH",
+   "domain": "btech.com"
+  },
+  {
+   "name": "2B",
+   "domain": "2b.com.eg"
+  }
+ ],
+ "SA": [
+  {
+   "name": "Amazon.sa",
+   "domain": "amazon.sa"
+  },
+  {
+   "name": "Noon",
+   "domain": "noon.com"
+  },
+  {
+   "name": "Jarir",
+   "domain": "jarir.com"
+  },
+  {
+   "name": "Extra",
+   "domain": "extra.com"
+  },
+  {
+   "name": "Namshi",
+   "domain": "namshi.com"
+  }
+ ],
+ "AE": [
+  {
+   "name": "Amazon.ae",
+   "domain": "amazon.ae"
+  },
+  {
+   "name": "Noon",
+   "domain": "noon.com"
+  },
+  {
+   "name": "Sharaf DG",
+   "domain": "uae.sharafdg.com"
+  },
+  {
+   "name": "Carrefour UAE",
+   "domain": "carrefouruae.com"
+  },
+  {
+   "name": "Jumbo",
+   "domain": "jumbo.ae"
+  },
+  {
+   "name": "Namshi",
+   "domain": "namshi.com"
+  }
+ ],
+ "QA": [
+  {
+   "name": "Amazon.ae",
+   "domain": "amazon.ae"
+  },
+  {
+   "name": "Carrefour Qatar",
+   "domain": "carrefourqatar.com"
+  },
+  {
+   "name": "LuLu",
+   "domain": "luluhypermarket.com"
+  },
+  {
+   "name": "Ubuy Qatar",
+   "domain": "ubuy.qa"
+  },
+  {
+   "name": "Snoonu",
+   "domain": "snoonu.com"
+  }
+ ],
+ "KW": [
+  {
+   "name": "X-cite",
+   "domain": "xcite.com"
+  },
+  {
+   "name": "Blink",
+   "domain": "blink.com.kw"
+  },
+  {
+   "name": "Eureka",
+   "domain": "eurekaonline.com"
+  },
+  {
+   "name": "LuLu",
+   "domain": "luluhypermarket.com"
+  },
+  {
+   "name": "Amazon.ae",
+   "domain": "amazon.ae"
+  }
+ ],
+ "JO": [
+  {
+   "name": "OpenSooq",
+   "domain": "jo.opensooq.com"
+  },
+  {
+   "name": "Smart Buy",
+   "domain": "smartbuy-me.com"
+  },
+  {
+   "name": "Leaders",
+   "domain": "leaders.jo"
+  },
+  {
+   "name": "AliExpress",
+   "domain": "aliexpress.com"
+  },
+  {
+   "name": "Amazon.ae",
+   "domain": "amazon.ae"
+  }
+ ],
+ "LB": [
+  {
+   "name": "Ishtari",
+   "domain": "ishtari.com"
+  },
+  {
+   "name": "Dubizzle Lebanon",
+   "domain": "dubizzle.com.lb"
+  },
+  {
+   "name": "Abed Tahan",
+   "domain": "abedtahan.com"
+  },
+  {
+   "name": "AliExpress",
+   "domain": "aliexpress.com"
+  },
+  {
+   "name": "Temu",
+   "domain": "temu.com"
+  }
+ ],
+ "SN": [
+  {
+   "name": "Jumia",
+   "domain": "jumia.sn"
+  },
+  {
+   "name": "Amazon.fr",
+   "domain": "amazon.fr"
+  },
+  {
+   "name": "CoinAfrique",
+   "domain": "coinafrique.com"
+  },
+  {
+   "name": "Expat-Dakar",
+   "domain": "expat-dakar.com"
+  },
+  {
+   "name": "Cdiscount",
+   "domain": "cdiscount.com"
+  }
+ ],
+ "CI": [
+  {
+   "name": "Jumia",
+   "domain": "jumia.ci"
+  },
+  {
+   "name": "CoinAfrique",
+   "domain": "coinafrique.com"
+  },
+  {
+   "name": "Amazon.fr",
+   "domain": "amazon.fr"
+  },
+  {
+   "name": "Cdiscount",
+   "domain": "cdiscount.com"
+  },
+  {
+   "name": "AliExpress",
+   "domain": "aliexpress.com"
+  }
+ ],
+ "CM": [
+  {
+   "name": "Amazon.fr",
+   "domain": "amazon.fr"
+  },
+  {
+   "name": "Cdiscount",
+   "domain": "cdiscount.com"
+  },
+  {
+   "name": "Glotelho",
+   "domain": "glotelho.cm"
+  },
+  {
+   "name": "CoinAfrique",
+   "domain": "coinafrique.com"
+  },
+  {
+   "name": "AliExpress",
+   "domain": "aliexpress.com"
+  }
+ ],
+ "NG": [
+  {
+   "name": "Jumia",
+   "domain": "jumia.com.ng"
+  },
+  {
+   "name": "Konga",
+   "domain": "konga.com"
+  },
+  {
+   "name": "Slot",
+   "domain": "slot.ng"
+  },
+  {
+   "name": "Jiji",
+   "domain": "jiji.ng"
+  },
+  {
+   "name": "Temu",
+   "domain": "temu.com"
+  }
+ ],
+ "GH": [
+  {
+   "name": "Jumia",
+   "domain": "jumia.com.gh"
+  },
+  {
+   "name": "Jiji Ghana",
+   "domain": "jiji.com.gh"
+  },
+  {
+   "name": "Melcom",
+   "domain": "melcom.com"
+  },
+  {
+   "name": "CompuGhana",
+   "domain": "compughana.com"
+  },
+  {
+   "name": "Temu",
+   "domain": "temu.com"
+  }
+ ],
+ "KE": [
+  {
+   "name": "Jumia",
+   "domain": "jumia.co.ke"
+  },
+  {
+   "name": "Kilimall",
+   "domain": "kilimall.co.ke"
+  },
+  {
+   "name": "Jiji Kenya",
+   "domain": "jiji.co.ke"
+  },
+  {
+   "name": "Hotpoint",
+   "domain": "hotpoint.co.ke"
+  },
+  {
+   "name": "Carrefour Kenya",
+   "domain": "carrefour.ke"
+  }
+ ],
+ "ZA": [
+  {
+   "name": "Takealot",
+   "domain": "takealot.com"
+  },
+  {
+   "name": "Amazon.co.za",
+   "domain": "amazon.co.za"
+  },
+  {
+   "name": "Makro",
+   "domain": "makro.co.za"
+  },
+  {
+   "name": "Game",
+   "domain": "game.co.za"
+  },
+  {
+   "name": "Incredible",
+   "domain": "incredible.co.za"
+  }
+ ],
+ "IN": [
+  {
+   "name": "Amazon.in",
+   "domain": "amazon.in"
+  },
+  {
+   "name": "Flipkart",
+   "domain": "flipkart.com"
+  },
+  {
+   "name": "Myntra",
+   "domain": "myntra.com"
+  },
+  {
+   "name": "Croma",
+   "domain": "croma.com"
+  },
+  {
+   "name": "Reliance Digital",
+   "domain": "reliancedigital.in"
+  },
+  {
+   "name": "Tata CLiQ",
+   "domain": "tatacliq.com"
+  }
+ ],
+ "PK": [
+  {
+   "name": "Daraz",
+   "domain": "daraz.pk"
+  },
+  {
+   "name": "OLX",
+   "domain": "olx.com.pk"
+  },
+  {
+   "name": "PriceOye",
+   "domain": "priceoye.pk"
+  },
+  {
+   "name": "Telemart",
+   "domain": "telemart.pk"
+  },
+  {
+   "name": "iShopping",
+   "domain": "ishopping.pk"
+  }
+ ],
+ "BD": [
+  {
+   "name": "Daraz",
+   "domain": "daraz.com.bd"
+  },
+  {
+   "name": "Chaldal",
+   "domain": "chaldal.com"
+  },
+  {
+   "name": "Star Tech",
+   "domain": "startech.com.bd"
+  },
+  {
+   "name": "Rokomari",
+   "domain": "rokomari.com"
+  },
+  {
+   "name": "Ryans",
+   "domain": "ryans.com"
+  }
+ ],
+ "JP": [
+  {
+   "name": "Amazon.co.jp",
+   "domain": "amazon.co.jp"
+  },
+  {
+   "name": "Rakuten",
+   "domain": "rakuten.co.jp"
+  },
+  {
+   "name": "Yahoo! Shopping",
+   "domain": "shopping.yahoo.co.jp"
+  },
+  {
+   "name": "Yodobashi",
+   "domain": "yodobashi.com"
+  },
+  {
+   "name": "Bic Camera",
+   "domain": "biccamera.com"
+  }
+ ],
+ "KR": [
+  {
+   "name": "Coupang",
+   "domain": "coupang.com"
+  },
+  {
+   "name": "Gmarket",
+   "domain": "gmarket.co.kr"
+  },
+  {
+   "name": "11st",
+   "domain": "11st.co.kr"
+  },
+  {
+   "name": "Naver Shopping",
+   "domain": "shopping.naver.com"
+  },
+  {
+   "name": "SSG",
+   "domain": "ssg.com"
+  }
+ ],
+ "SG": [
+  {
+   "name": "Shopee",
+   "domain": "shopee.sg"
+  },
+  {
+   "name": "Lazada",
+   "domain": "lazada.sg"
+  },
+  {
+   "name": "Amazon.sg",
+   "domain": "amazon.sg"
+  },
+  {
+   "name": "Courts",
+   "domain": "courts.com.sg"
+  },
+  {
+   "name": "Challenger",
+   "domain": "challenger.sg"
+  }
+ ],
+ "MY": [
+  {
+   "name": "Shopee",
+   "domain": "shopee.com.my"
+  },
+  {
+   "name": "Lazada",
+   "domain": "lazada.com.my"
+  },
+  {
+   "name": "Zalora",
+   "domain": "zalora.com.my"
+  },
+  {
+   "name": "Senheng",
+   "domain": "senheng.com.my"
+  },
+  {
+   "name": "Harvey Norman",
+   "domain": "harveynorman.com.my"
+  }
+ ],
+ "ID": [
+  {
+   "name": "Tokopedia",
+   "domain": "tokopedia.com"
+  },
+  {
+   "name": "Shopee",
+   "domain": "shopee.co.id"
+  },
+  {
+   "name": "Lazada",
+   "domain": "lazada.co.id"
+  },
+  {
+   "name": "Blibli",
+   "domain": "blibli.com"
+  },
+  {
+   "name": "Erafone",
+   "domain": "eraspace.com"
+  }
+ ],
+ "PH": [
+  {
+   "name": "Shopee",
+   "domain": "shopee.ph"
+  },
+  {
+   "name": "Lazada",
+   "domain": "lazada.com.ph"
+  },
+  {
+   "name": "Zalora",
+   "domain": "zalora.com.ph"
+  },
+  {
+   "name": "Abenson",
+   "domain": "abenson.com"
+  },
+  {
+   "name": "SM Appliance",
+   "domain": "smappliance.com"
+  }
+ ],
+ "AU": [
+  {
+   "name": "Amazon.com.au",
+   "domain": "amazon.com.au"
+  },
+  {
+   "name": "JB Hi-Fi",
+   "domain": "jbhifi.com.au"
+  },
+  {
+   "name": "Harvey Norman",
+   "domain": "harveynorman.com.au"
+  },
+  {
+   "name": "The Good Guys",
+   "domain": "thegoodguys.com.au"
+  },
+  {
+   "name": "eBay Australia",
+   "domain": "ebay.com.au"
+  },
+  {
+   "name": "Kogan",
+   "domain": "kogan.com"
+  }
+ ],
+ "NZ": [
+  {
+   "name": "Trade Me",
+   "domain": "trademe.co.nz"
+  },
+  {
+   "name": "Noel Leeming",
+   "domain": "noelleeming.co.nz"
+  },
+  {
+   "name": "The Warehouse",
+   "domain": "thewarehouse.co.nz"
+  },
+  {
+   "name": "PB Tech",
+   "domain": "pbtech.co.nz"
+  },
+  {
+   "name": "JB Hi-Fi NZ",
+   "domain": "jbhifi.co.nz"
+  }
+ ]
+}
