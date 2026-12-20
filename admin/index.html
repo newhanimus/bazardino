@@ -109,6 +109,17 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 
 <main class="wrap" id="app" hidden>
  <div class="grid">
+  <section class="card wide" id="allEarn">
+   <h2>💰 All my earnings <span class="note" id="aeUpd"></span></h2>
+   <div class="kpis" style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px">
+    <div><div class="note">Pending (waiting for delivery)</div><b id="aePend" style="font-size:1.5rem">$0.00</b></div>
+    <div><div class="note">Confirmed</div><b id="aeConf" style="font-size:1.5rem">$0.00</b></div>
+    <div><div class="note">Ready to withdraw</div><b id="aeBal" style="font-size:1.5rem">$0.00</b></div>
+    <div><div class="note">Orders, last 30 days</div><b id="aeOrd" style="font-size:1.5rem">0</b></div>
+   </div>
+   <table><thead><tr><th>Store</th><th style="text-align:right">Clicks 7d</th><th style="text-align:right">Orders 30d</th><th style="text-align:right">Pending</th><th style="text-align:right">Confirmed</th><th style="text-align:right">Balance</th><th></th></tr></thead><tbody id="aeRows"></tbody></table>
+   <p class="note">Filled in every morning from your AliExpress, Amazon, eBay and Temu accounts. Stores report with a delay (AliExpress about 2 days, Amazon about 1 day).</p>
+  </section>
   <section class="card wide">
    <h2>Affiliate clicks, last 30 days</h2>
    <div class="bars" id="bars"></div>
@@ -269,7 +280,7 @@ function show(on) { $("gate").hidden = on; $("app").hidden = !on; $("heroBox").h
 async function load() {
   const s = await getDoc(doc(db, "settings", "automation")).catch(() => null);
   settings = { ...DEFAULTS, ...(s && s.exists() ? s.data() : {}) };
-  paintSettings(); paintDealSettings(); loadConn(); loadDeals(); loadCat();
+  paintSettings(); paintDealSettings(); loadConn(); loadDeals(); loadCat(); paintAll();
   const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - 29);
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
@@ -302,9 +313,40 @@ function paintClicks(clicks) {
   $("mEst").textContent = money(monthClicks * settings.conv / 100 * settings.aov * settings.rate / 100);
 }
 
+
+// ---------- All earnings: one document filled daily by the earnings collector ----------
+const AE_STORES = [["aliexpress", "AliExpress", "https://portals.aliexpress.com/"], ["amazon", "Amazon (10 countries)", "https://affiliate-program.amazon.com/home/reports"], ["ebay", "eBay", "https://partner.ebay.com/secure/mediapartner/reports/pview.ihtml"], ["temu", "Temu", "https://www.temu.com/kuiper/kol-dashboard.html"]];
+const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
+async function paintAll() {
+  const s = await getDoc(doc(db, "earnings", "_live")).catch(() => null);
+  const d = s && s.exists() ? s.data() : { platforms: {} }, P = d.platforms || {};
+  let pend = 0, conf = 0, bal = 0, ord = 0;
+  $("aeRows").innerHTML = AE_STORES.map(([k, name, url]) => {
+    const r = P[k] || {}; pend += num(r.pending); conf += num(r.confirmed); bal += num(r.balance); ord += num(r.orders30);
+    const has = Object.keys(r).length > 0;
+    return `<tr><td><b>${esc(name)}</b>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}${r.asOf ? `<div class="note">data to ${esc(r.asOf)}</div>` : ""}</td><td class="n">${has && r.clicks7 != null ? esc(r.clicks7) : "–"}</td><td class="n">${has && r.orders30 != null ? esc(r.orders30) : "–"}</td><td class="n">${has ? esc(money(num(r.pending))) : "–"}</td><td class="n">${has ? esc(money(num(r.confirmed))) : "–"}</td><td class="n">${has ? esc(money(num(r.balance))) : "–"}</td><td><a href="${url}" target="_blank" rel="noopener">Open</a></td></tr>`;
+  }).join("");
+  $("aePend").textContent = money(pend); $("aeConf").textContent = money(conf); $("aeBal").textContent = money(bal); $("aeOrd").textContent = String(ord);
+  const at = d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate() : null;
+  $("aeUpd").textContent = at ? "updated " + at.toLocaleString() : "not filled yet: the first update runs tomorrow morning";
+}
+// Called by the daily earnings collector from this signed-in page. Only the owner can write.
+window.BZSaveEarnings = async (data) => {
+  const clean = { platforms: {} };
+  for (const [k] of AE_STORES) {
+    const r = (data && data.platforms && data.platforms[k]) || null; if (!r) continue;
+    const o = {};
+    for (const f of ["clicks7", "orders30", "pending", "confirmed", "balance"]) if (typeof r[f] === "number" && isFinite(r[f]) && r[f] >= 0 && r[f] < 1e7) o[f] = Math.round(r[f] * 100) / 100;
+    for (const f of ["note", "asOf"]) if (typeof r[f] === "string") o[f] = r[f].slice(0, 160);
+    clean.platforms[k] = o;
+  }
+  await setDoc(doc(db, "earnings", "_live"), { ...clean, updatedAt: serverTimestamp() });
+  await paintAll();
+  return "saved " + Object.keys(clean.platforms).join(",");
+};
 async function paintEarnings() {
   const snap = await getDocs(collection(db, "earnings")).catch(() => null);
-  const rows = snap ? snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.month).localeCompare(a.month)) : [];
+  const rows = snap ? snap.docs.filter((d) => !d.id.startsWith("_")).map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.month).localeCompare(a.month)) : [];
   $("earn").innerHTML = rows.map((r) => `<tr><td>${esc(r.month)}</td><td>${esc(r.source)}</td><td class="n">${esc(money(r.amount))}</td><td><button type="button" data-del="${esc(r.id)}" style="min-height:36px">Remove</button></td></tr>`).join("") || `<tr><td colspan="4" class="mute">Nothing yet. Add your first payout below.</td></tr>`;
   const m = monthKey(new Date());
   $("mReal").textContent = money(rows.filter((r) => r.month === m).reduce((a, r) => a + Number(r.amount || 0), 0));
