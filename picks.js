@@ -43,13 +43,15 @@
 
   function visible() {
     const c = country(), seen = new Set();
-    return items.filter((p) => p.ships.includes(c) && !hidden.has(p.id) && (!savedOnly() || saved(p)))
+    const ok = (p) => !window.BZAPP || !window.BZAPP.passes || window.BZAPP.passes(p.title, p.cat);
+    return items.filter((p) => p.ships.includes(c) && !hidden.has(p.id) && (!savedOnly() || saved(p)) && ok(p))
       .sort((a, b) => score(b) - score(a))
       .filter((p) => { const k = p.image || p.title; if (seen.has(k)) return false; seen.add(k); return true; });
   }
   function render() {
     if (!ready) return;
-    const sec = $("picks"), list = visible(), c = country(), temu = TEMU.has(c) && !savedOnly();
+    const filtering = !!(window.BZAPP && window.BZAPP.cat && (window.BZAPP.cat() !== "all" || window.BZAPP.query()));
+    const sec = $("picks"), list = visible(), c = country(), temu = TEMU.has(c) && !savedOnly() && !filtering;
     if (!list.length && !temu) { sec.hidden = true; return; }
     sec.hidden = false;
     $("picksTitle").textContent = t("title", { c: countryName() });

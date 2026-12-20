@@ -64,6 +64,7 @@
   function visible() {
     const c = country(), today = day();
     return all.filter((d) => !hidden.has(d.id) && d.status !== "hidden" && (!d.expires || d.expires >= today)
+      && (!window.BZAPP || !window.BZAPP.passes || window.BZAPP.passes(typeof d.title === "object" ? (d.title.en || "") : d.title, d.cat))
       && (d.countries.includes("*") ? !(d.store === "aliexpress" && ["IN", "ID"].includes(c)) : d.countries.includes(c)) && (isAmazon(d) || d.pct >= 25) && (!savedOnly() || saved(d)));
   }
   function render() {

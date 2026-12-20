@@ -401,7 +401,27 @@
     S.listings = await fetchListings(S.country); render();
     if (openId) { document.getElementById("local").scrollIntoView({ behavior: "smooth" }); if (S.listings.some((l) => l.id === openId)) openItem("l:" + openId); }
   }
-  window.BZAPP = { country, t, reloadListings, listing: (id) => S.listings.find((l) => l.id === id),
+  // Shared category + search filter for the other sections (Best sellers, Deals).
+  const CAT_MAP = { gaming: "tech", kitchen: "home", garden: "home", pets: "home", toys: "kids", health: "other", travel: "other" };
+  const CAT_WORDS = [
+    ["home", /\b(pliers|screwdrivers?|wrench|spanner|caliper|drill|toolkit|tool kit|repair kit|sleep mask)\b/i],
+    ["kids", /\b(toy|toys|lego|kids?|child|children|baby|babies|tamagotchi|puzzle|plush|doll)\b/i],
+    ["auto", /\b(car|cars|automotive|vehicle|windshield|tire|tyre|dash ?cam|carplay|motorcycle)\b/i],
+    ["beauty", /\b(lip|lips|makeup|make-up|cosmetic|lash|lashes|eyelash|nail|nails|hair|comb|shaver|trimmer|clipper|skincare|perfume|serum)\b/i],
+    ["sports", /\b(cycling|hiking|running|camping|fitness|gym|yoga|sport|sports|ski|skiing|fishing|bike|football|soccer)\b/i],
+    ["fashion", /\b(gloves?|belt|fanny pack|bag|backpack|glasses|sunglasses|eyewear|bracelet|necklace|jewelry|jewellery|ring|earrings|shoes?|sneakers?|jacket|hoodie|dress|shirt|watch)\b/i],
+    ["tech", /\b(phone|iphone|samsung|xiaomi|usb|usb-c|type-c|type c|charger|charging|cable|earbuds?|headphones?|headset|bluetooth|speaker|ssd|laptop|computer|monitor|tv|projector|power ?bank|tablet|ipad|camera|tracker|gaming|console|screen protector|tempered glass|wifi|keyboard|mouse|smartwatch)\b/i],
+    ["home", /\b(kitchen|towels?|lamp|lights?|led|tape|cleaning|cloth|mug|bottle|thermometer|tongs|screwdriver|tools?|wrench|pliers|caliper|washers?|o-ring|ties|magnet|inverter|solar|fan|blower|coffee|bouquet|flowers?|decor|decoration|home|bedroom|bath|radio|flashlight)\b/i]
+  ];
+  const catOf = (text, hint) => {
+    if (hint && CATS.includes(hint)) return hint;
+    if (hint && CAT_MAP[hint]) return CAT_MAP[hint];
+    for (const [k, re] of CAT_WORDS) if (re.test(String(text || ""))) return k;
+    return "other";
+  };
+  const passes = (text, hint) => (S.cat === "all" || catOf(text, hint) === S.cat) && matches(String(text || ""));
+
+  window.BZAPP = { country, t, reloadListings, cat: () => S.cat, query: () => S.q, catOf, passes, listing: (id) => S.listings.find((l) => l.id === id),
     getSaved: () => [...S.saved],
     isSaved: (k) => S.saved.has(k),
     savedOnly: () => S.savedOnly,
