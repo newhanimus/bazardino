@@ -65,7 +65,7 @@
         <h1 id="heroTitle">The friendly bazaar</h1>
         <p class="lead" data-t="heroSub">Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.</p>
         <div class="herobtns">
-          <a class="btn primary" href="#local" data-t="browse">Browse listings</a>
+          <a class="btn primary" href="#picks" data-t="heroDeals">See today's deals</a>
           <button class="btn ghost" type="button" id="heroSell" data-t="sellFree">Sell for free</button>
         </div>
         <ul class="heropoints">
@@ -75,23 +75,25 @@
         </ul>
       </div>
       <div class="herovid">
+        <span class="herotag t1" aria-hidden="true" data-t="tagHot">🔥 Hot today</span>
+        <span class="herotag t2" aria-hidden="true">−70%</span>
         <video id="brandVid" src="assets/bazardino-brand-v2.mp4" poster="assets/bazardino-brand-v2.jpg" autoplay muted loop playsinline preload="metadata" width="720" height="1280" aria-label="Bazardino brand video: our dinosaur merchant and his deals"></video>
         <button type="button" class="vidsound" id="vidSound" aria-label="Turn sound on">🔇 <span>Tap for sound</span></button>
       </div>
     </div>
   </section>
 
-  <nav class="wrap seasons" id="seasons" aria-label="Seasonal deals"><!--SEASON_CHIPS--></nav>
-  <section class="wrap howstrip" aria-labelledby="howTitle"><h2 class="sr" id="howTitle" data-t="howTitle">How Bazardino works</h2>
+  <section class="wrap howstrip reveal" aria-labelledby="howTitle"><h2 class="sr" id="howTitle" data-t="howTitle">How Bazardino works</h2>
     <div><span>🔎</span><b data-t="how1">We hunt the best deals every day</b></div>
     <div><span>🛒</span><b data-t="how2">You buy directly from the store</b></div>
     <div><span>💸</span><b data-t="how3">It's free: stores may pay us a small commission</b></div>
     <a data-legal="about" href="/about/" class="howmore" data-t="howTitle">How Bazardino works</a>
   </section>
 
-  <section class="band storedeals" id="storeDeals" hidden></section>
-  <section class="band dinopick" id="dinopick" hidden></section>
-  <section class="band picks" id="picks" hidden>
+  <nav class="wrap seasons" id="seasons" aria-label="Seasonal deals"><!--SEASON_CHIPS--></nav>
+  <section class="band storedeals reveal" id="storeDeals" hidden></section>
+  <section class="band dinopick reveal" id="dinopick" hidden></section>
+  <section class="band picks reveal" id="picks" hidden>
     <div class="wrap">
       <div class="sechead">
         <h2 id="picksTitle">⭐ Best sellers</h2>
@@ -102,7 +104,7 @@
     </div>
   </section>
 
-  <section class="band hot" id="hot" hidden>
+  <section class="band hot reveal" id="hot" hidden>
     <div class="wrap">
       <div class="sechead">
         <h2 id="hotTitle">🔥 Deals</h2>
@@ -117,7 +119,7 @@
     </div>
   </section>
 
-  <section class="band" id="deals">
+  <section class="band reveal" id="deals">
     <div class="wrap">
       <div class="sechead">
         <h2 id="dealsTitle">Trending</h2>
@@ -127,7 +129,7 @@
     </div>
   </section>
 
-  <section class="band alt" id="local">
+  <section class="band alt reveal" id="local">
     <div class="wrap">
       <div class="sechead">
         <h2 id="localTitle">Local listings</h2>
@@ -147,7 +149,7 @@
     </div>
   </section>
 
-  <section class="band trust">
+  <section class="band trust reveal">
     <div class="wrap trustgrid">
       <div><h3 data-t="t1h">Sell in 30 seconds</h3><p data-t="t1p">Tell us what you're selling in one sentence. Our AI writes a listing that makes buyers want it.</p></div>
       <div><h3 data-t="t2h">Stay safe</h3><p data-t="t2p">Meet in a public place, check the item before paying, and never send money in advance.</p></div>

@@ -15,7 +15,7 @@
   const T = {
     en: {
       skip: "Skip to content", language: "Language", sell: "Sell an item", sellFree: "Sell for free", search: "Search",
-      searchPh: "Search products and listings", all: "All categories", browse: "Browse listings",
+      searchPh: "Search products and listings", all: "All categories", browse: "Browse listings", heroDeals: "See today's deals", tagHot: "🔥 Hot today",
       kicker: "Bazardino {flag} {country}", heroTitle: "The friendly bazaar for {country}",
       heroSub: "Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.",
       p1: "AI writes your listing for you", p2: "The trending products everyone wants", p3: "Free to post, in 40+ countries",
@@ -46,7 +46,7 @@
     },
     fr: {
       skip: "Aller au contenu", language: "Langue", sell: "Vendre", sellFree: "Vendre gratuitement", search: "Rechercher",
-      searchPh: "Rechercher produits et annonces", all: "Toutes les catégories", browse: "Voir les annonces",
+      searchPh: "Rechercher produits et annonces", all: "Toutes les catégories", browse: "Voir les annonces", heroDeals: "Voir les bons plans", tagHot: "🔥 Top du jour",
       kicker: "Bazardino {flag} {country}", heroTitle: "Le bazar sympa de {country}",
       heroSub: "Découvrez les produits les plus en vogue et vendez n'importe quoi en 30 secondes : dites ce que c'est, notre IA rédige l'annonce.",
       p1: "L'IA rédige votre annonce", p2: "Les produits tendance que tout le monde veut", p3: "Publication gratuite, dans plus de 40 pays",
@@ -77,7 +77,7 @@
     },
     ar: {
       skip: "انتقل إلى المحتوى", language: "اللغة", sell: "بِع منتجًا", sellFree: "بِع مجانًا", search: "بحث",
-      searchPh: "ابحث عن منتجات وإعلانات", all: "كل الفئات", browse: "تصفح الإعلانات",
+      searchPh: "ابحث عن منتجات وإعلانات", all: "كل الفئات", browse: "تصفح الإعلانات", heroDeals: "شاهد عروض اليوم", tagHot: "🔥 الأكثر رواجاً",
       kicker: "بازاردينو {flag} {country}", heroTitle: "البازار الودود في {country}",
       heroSub: "اكتشف أكثر المنتجات رواجًا الآن، وبِع أي شيء في 30 ثانية: قل ما هو ويكتب الذكاء الاصطناعي الإعلان.",
       p1: "الذكاء الاصطناعي يكتب إعلانك", p2: "المنتجات الرائجة التي يريدها الجميع", p3: "النشر مجاني في أكثر من 40 دولة",
@@ -517,4 +517,14 @@ bzArrows(document.getElementById("seasons"), ["Previous holidays", "More holiday
   };
   paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   addEventListener("bz:country", paint); window.BZSeasons = { paint };
+})();
+
+/* Gentle reveal of each home-page section as it scrolls into view. */
+(() => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.documentElement.classList.add("rv");
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px", threshold: 0.04 });
+  const watch = () => document.querySelectorAll(".reveal:not(.in)").forEach((el) => io.observe(el));
+  watch(); setTimeout(() => document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")), 4000);
+  new MutationObserver(watch).observe(document.getElementById("main") || document.body, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
 })();
