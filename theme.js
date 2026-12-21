@@ -26,8 +26,27 @@
   const get = () => { try { const v = localStorage.getItem(K); return v === "light" || v === "dark" ? v : ""; } catch { return ""; } };
   const eff = () => get() || (mq.matches ? "dark" : "light");
   const L = { en: ["Light mode", "Dark mode"], fr: ["Mode clair", "Mode sombre"], ar: ["الوضع الفاتح", "الوضع الداكن"] };
+  // Tell the browser the site has its own light AND dark look, so phone browsers (Samsung Internet, Chrome "dark web pages")
+  // don't darken it on their own and override the visitor's choice.
+  let meta = document.querySelector('meta[name="color-scheme"]');
+  if (!meta) { meta = document.createElement("meta"); meta.name = "color-scheme"; document.head.appendChild(meta); }
+  // Older browsers without CSS light-dark(): rewrite the colors for the chosen mode.
+  const LD = (() => { try { return CSS.supports("color", "light-dark(#000,#fff)"); } catch { return false; } })();
+  const ldPick = (txt, dark) => txt.replace(/light-dark\(\s*([^,()]+(?:\([^()]*\))?)\s*,\s*([^()]+(?:\([^()]*\))?)\s*\)/g, (_, a, b) => (dark ? b : a));
+  let cssText = null;
+  async function fallback(dark) {
+    if (LD) return;
+    try {
+      if (cssText == null) cssText = await (await fetch([...document.styleSheets].map((x) => x.href).find((h) => h && /styles\.css/.test(h)) || "/styles.css")).text();
+      let st = document.getElementById("ldfix"); if (!st) { st = document.createElement("style"); st.id = "ldfix"; document.head.appendChild(st); }
+      st.textContent = ldPick(cssText, dark);
+      const sty = root.style; for (let i = 0; i < sty.length; i++) { const k = sty[i]; const v = sty.getPropertyValue(k); if (/light-dark/.test(v)) { sty.setProperty(k, ldPick(v, dark)); } }
+    } catch {}
+  }
   function paint() {
     const m = get(); root.style.colorScheme = m || ""; root.dataset.mode = eff();
+    meta.content = m ? m + " only" : "light dark";
+    fallback(eff() === "dark");
     const b = document.getElementById("modeBtn"); if (!b) return;
     const t = L[(root.lang || "en").slice(0, 2)] || L.en, dark = eff() === "dark";
     b.innerHTML = dark ? SUN : MOON; b.title = dark ? t[0] : t[1]; b.setAttribute("aria-label", b.title);
@@ -42,6 +61,7 @@
   }
   paint();
   mq.addEventListener && mq.addEventListener("change", paint);
+  document.addEventListener("bz:change", paint);
   function addBtn() {
     const bar = document.querySelector(".topacts"); if (!bar || document.getElementById("modeBtn")) return;
     const b = document.createElement("button"); b.type = "button"; b.id = "modeBtn"; b.className = "iconbtn modebtn";

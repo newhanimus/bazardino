@@ -48,6 +48,7 @@ ${alts}
 <meta property="og:description" content="${esc(summary)}">
 <meta property="og:image" content="${photoUrl(p, 1200, 630) || SITE + "/assets/og.jpg"}">
 <meta name="theme-color" content="#e8562a">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito+Sans:wght@400;700;800&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
