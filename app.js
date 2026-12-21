@@ -230,7 +230,6 @@
     $("fSort").value = S.sort;
     $("cats").innerHTML = ["all", ...CATS].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
     const repo = "https://github.com/" + CFG.repo;
-    $("repoLink").href = repo;
     $("reportLink").href = repo + "/issues/new?labels=report&title=" + encodeURIComponent("Report: ");
     $("yr").textContent = new Date().getFullYear();
   }
