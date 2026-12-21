@@ -44,7 +44,11 @@
     } catch {}
   }
   function paint() {
-    const m = get(); root.style.colorScheme = m || ""; root.dataset.mode = eff();
+    const m = get();
+    // Browsers don't run the color fade when only color-scheme changes and get stuck on the old colors,
+    // so switch fades off for the change, then back on.
+    root.classList.add("mswitch"); root.style.colorScheme = m || ""; root.dataset.mode = eff();
+    void root.offsetHeight; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("mswitch")));
     meta.content = "light dark";
     fallback(eff() === "dark");
     const b = document.getElementById("modeBtn"); if (!b) return;

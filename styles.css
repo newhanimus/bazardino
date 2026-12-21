@@ -465,3 +465,5 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
   .howstrip>div:nth-of-type(3){border-bottom:0}
   .howstrip .howmore{padding:2px 0 8px}
 }
+
+.mswitch,.mswitch *,.mswitch *::before,.mswitch *::after{transition:none!important}
