@@ -1,6 +1,64 @@
 {
  "videos": [
   {
+   "id": "1005012499001058",
+   "title": "M-VAVE（SK15）FM-1 Synthesizer, Portable Handheld Sound Source, 128 Presets, Built-in Speaker, Battery Powered",
+   "name": "M-VAVE（SK15）FM-1 Synthesizer",
+   "price": 55.39,
+   "was": 60.37,
+   "img": "S53d75f9792024df1b74a13271f2917dee.jpg",
+   "sold": 5027,
+   "ships": [
+    "US",
+    "CA",
+    "MX",
+    "BR",
+    "AR",
+    "CO",
+    "CL",
+    "GB",
+    "IE",
+    "FR",
+    "BE",
+    "NL",
+    "LU",
+    "CH",
+    "DE",
+    "AT",
+    "ES",
+    "PT",
+    "IT",
+    "PL",
+    "SE",
+    "DZ",
+    "MA",
+    "TN",
+    "SA",
+    "AE",
+    "QA",
+    "KW",
+    "SN",
+    "CM",
+    "NG",
+    "GH",
+    "KE",
+    "ZA",
+    "PK",
+    "JP",
+    "KR",
+    "SG",
+    "MY",
+    "PH",
+    "AU",
+    "NZ"
+   ],
+   "store": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005012499001058.html",
+   "video": "/assets/videos/1005012499001058.mp4",
+   "poster": "/assets/videos/1005012499001058.jpg",
+   "date": "2026-12-21"
+  },
+  {
    "id": "1005013407945060",
    "title": "2.1\" ADS-B Desktop Live Flight Tracker, Real-Time Aircraft Tracking Board for Aviation Enthusiasts And Pilots",
    "name": "2.1\" ADS-B Desktop Live Flight Tracker",
@@ -60,5 +118,5 @@
    "date": "2026-12-20"
   }
  ],
- "updated": "2026-12-20T22:36:07.472Z"
+ "updated": "2026-12-21T19:26:03.675Z"
 }
