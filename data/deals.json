@@ -1,5 +1,95 @@
 [
  {
+  "id": "mediamarkt-jbl-tune-735bt-20261220",
+  "title": "JBL Tune 735BT Wireless Over-Ear Headphones, Black",
+  "store": "other",
+  "storeName": "MediaMarkt",
+  "url": "https://www.mediamarkt.de/de/product/_jbl-tune-735bt-over-ear-kopfhorer-bluetooth-schwarz-3060905.html",
+  "image": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_185445274/fee_786_587_png",
+  "price": 44.0,
+  "was": 79.99,
+  "pct": 45,
+  "currency": "EUR",
+  "countries": [
+   "DE"
+  ],
+  "cat": "tech",
+  "found": "2026-12-20",
+  "expires": "2026-12-27"
+ },
+ {
+  "id": "mediamarkt-sony-wf-c510-20261220",
+  "title": "Sony WF-C510 Wireless In-Ear Earbuds, Black",
+  "store": "other",
+  "storeName": "MediaMarkt",
+  "url": "https://www.mediamarkt.de/de/product/_sony-sony-wf-c510-in-ear-kopfhorer-bluetooth-schwarz-2948944.html",
+  "image": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_144046122/fee_786_587_png",
+  "price": 34.99,
+  "was": 59.99,
+  "pct": 42,
+  "currency": "EUR",
+  "countries": [
+   "DE"
+  ],
+  "cat": "tech",
+  "found": "2026-12-20",
+  "expires": "2026-12-27"
+ },
+ {
+  "id": "mediamarkt-bose-qc-sc-20261220",
+  "title": "Bose QuietComfort SC Noise Cancelling Headphones, Black",
+  "store": "other",
+  "storeName": "MediaMarkt",
+  "url": "https://www.mediamarkt.at/de/product/_bose-quietcomfort-sc-kopfhorer-black-1992694.html",
+  "image": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_144730480/fee_786_587_png",
+  "price": 179.0,
+  "was": 359.95,
+  "pct": 50,
+  "currency": "EUR",
+  "countries": [
+   "AT"
+  ],
+  "cat": "tech",
+  "found": "2026-12-20",
+  "expires": "2026-12-27"
+ },
+ {
+  "id": "mediamarkt-sony-wh1000xm5-20261220",
+  "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones, Black",
+  "store": "other",
+  "storeName": "MediaMarkt",
+  "url": "https://www.mediamarkt.at/de/product/_sony-wh-1000xm5b-kabelloser-high-resolution-noisecancelling-kopfhorer-schwarz-1884821.html",
+  "image": "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_165589486/fee_786_587_png",
+  "price": 229.0,
+  "was": 419.0,
+  "pct": 45,
+  "currency": "EUR",
+  "countries": [
+   "AT"
+  ],
+  "cat": "tech",
+  "found": "2026-12-20",
+  "expires": "2026-12-27"
+ },
+ {
+  "id": "pccomponentes-logitech-astro-a50-20261220",
+  "title": "Logitech G Astro A50 Gen 5 Wireless Gaming Headset + Base Station, White",
+  "store": "other",
+  "storeName": "PcComponentes",
+  "url": "https://www.pccomponentes.com/logitech-g-astro-a50-gen-5-auriculares-gaming-inalambricos-multiplataforma-blancos-plus-estacion-base",
+  "image": "https://img.pccomponentes.com/articles/1087/10876820/1863-logitech-g-astro-a50-gen-5-auriculares-gaming-inalambricos-multiplataforma-blancos-estacion-base.jpg",
+  "price": 179.99,
+  "was": 299.99,
+  "pct": 40,
+  "currency": "EUR",
+  "countries": [
+   "ES"
+  ],
+  "cat": "gaming",
+  "found": "2026-12-20",
+  "expires": "2026-12-27"
+ },
+ {
   "id": "bestbuy-tcl-50-m8lf-20261219",
   "title": "TCL 50\" M8LF Series 4K Mini-LED Smart TV with Fire TV (2026)",
   "store": "bestbuy",
