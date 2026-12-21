@@ -19,3 +19,28 @@
   document.addEventListener("bz:change", () => apply(pick()));
   window.BZTheme = { apply, themes: T };
 })();
+
+/* Light / dark choice. Empty = follow the phone or computer setting. Shared with the dashboard (same key). */
+(() => {
+  const K = "bz_mode", root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+  const get = () => { try { const v = localStorage.getItem(K); return v === "light" || v === "dark" ? v : ""; } catch { return ""; } };
+  const eff = () => get() || (mq.matches ? "dark" : "light");
+  const L = { en: ["Light mode", "Dark mode"], fr: ["Mode clair", "Mode sombre"], ar: ["الوضع الفاتح", "الوضع الداكن"] };
+  function paint() {
+    const m = get(); root.style.colorScheme = m || ""; root.dataset.mode = eff();
+    const b = document.getElementById("modeBtn"); if (!b) return;
+    const t = L[(root.lang || "en").slice(0, 2)] || L.en, dark = eff() === "dark";
+    b.textContent = dark ? "☀️" : "🌙"; b.title = dark ? t[0] : t[1]; b.setAttribute("aria-label", b.title);
+  }
+  function toggle() { try { localStorage.setItem(K, eff() === "dark" ? "light" : "dark"); } catch {} paint(); }
+  paint();
+  mq.addEventListener && mq.addEventListener("change", paint);
+  function addBtn() {
+    const bar = document.querySelector(".topacts"); if (!bar || document.getElementById("modeBtn")) return;
+    const b = document.createElement("button"); b.type = "button"; b.id = "modeBtn"; b.className = "iconbtn modebtn";
+    b.onclick = toggle; bar.insertBefore(b, document.getElementById("savedBtn") || bar.firstChild.nextSibling); paint();
+    new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["lang"] });
+  }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", addBtn) : addBtn();
+  window.BZMode = { get, toggle, effective: eff };
+})();

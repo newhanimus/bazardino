@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* light/dark choice, shared with the site */(()=>{const K="bz_mode",r=document.documentElement,mq=matchMedia("(prefers-color-scheme: dark)");const g=()=>{try{const v=localStorage.getItem(K);return v==="light"||v==="dark"?v:""}catch{return""}};const e=()=>g()||(mq.matches?"dark":"light");function p(){r.style.colorScheme=g()||"";const b=document.getElementById("modeBtn");if(b){const d=e()==="dark";b.textContent=d?"☀️ Light":"🌙 Dark";b.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode")}}p();mq.addEventListener&&mq.addEventListener("change",p);window.BZModeToggle=()=>{try{localStorage.setItem(K,e()==="dark"?"light":"dark")}catch{}p()};document.addEventListener("DOMContentLoaded",p)})();</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Bazardino money dashboard</title>
@@ -105,7 +107,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 <header>
  <div class="wrap">
   <div class="top"><div class="brand"><img src="/assets/logo-160.webp" alt="">Money dashboard</div>
-   <div><a href="/">Open site</a> · <button id="signout" type="button" hidden style="min-height:36px;background:#ffffff33;color:#fff">Sign out</button></div></div>
+   <div><button id="modeBtn" type="button" onclick="BZModeToggle()" style="min-height:36px;background:#ffffff33;color:#fff;margin-inline-end:8px">🌙 Dark</button><a href="/">Open site</a> · <button id="signout" type="button" hidden style="min-height:36px;background:#ffffff33;color:#fff">Sign out</button></div></div>
   <div class="hero" id="heroBox" hidden>
    <div><div class="mute" style="color:#fff8ee;opacity:.9" id="monthLbl">This month</div>
     <div class="big" id="mReal">$0</div>
