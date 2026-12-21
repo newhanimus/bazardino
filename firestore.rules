@@ -82,6 +82,12 @@ service cloud.firestore {
     match /earnings/{id} {
       allow read, write: if isOwner();
     }
+    match /costs/{id} {
+      allow read, delete: if isOwner();
+      allow create, update: if isOwner() && request.resource.data.keys().hasOnly(['month', 'item', 'amount', 'recurring', 'at'])
+        && request.resource.data.amount is number && request.resource.data.amount >= 0 && request.resource.data.amount < 100000
+        && request.resource.data.item is string && request.resource.data.item.size() <= 80;
+    }
   
     // ---------- Messages: only the buyer, the seller (and the site owner) can see a chat ----------
     match /threads/{tid} {

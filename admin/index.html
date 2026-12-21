@@ -94,6 +94,8 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
     <div class="kpi"><b id="k7">0</b><span>clicks, last 7 days</span></div>
     <div class="kpi"><b id="kPending">0</b><span>live listings</span></div>
     <div class="kpi"><b id="kAll">$0</b><span>earned all time</span></div>
+    <div class="kpi"><b id="kSpent">$0</b><span>spent this month</span></div>
+    <div class="kpi"><b id="kProfit">$0</b><span>profit this month</span></div>
    </div>
   </div>
  </div>
@@ -129,6 +131,24 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
   <section class="card"><h2>Top products</h2><div id="topP"></div></section>
   <section class="card"><h2>Top countries</h2><div id="topC"></div></section>
 
+  <section class="card wide" id="costCard">
+   <h2>💸 What the website costs</h2>
+   <div class="kpis" style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px">
+    <div><div class="note">This month</div><b id="cMonth" style="font-size:1.5rem">$0</b></div>
+    <div><div class="note">Every month (fixed)</div><b id="cFixed" style="font-size:1.5rem">$0</b></div>
+    <div><div class="note">All time</div><b id="cAll" style="font-size:1.5rem">$0</b></div>
+    <div><div class="note">Profit this month</div><b id="cProfit" style="font-size:1.5rem">$0</b></div>
+   </div>
+   <table><thead><tr><th>Month</th><th>What</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody id="costRows"></tbody></table>
+   <form class="form" id="costForm">
+    <input id="cMon" type="month" required aria-label="Month">
+    <select id="cItem" aria-label="What"><option>Alibaba Cloud (AI videos)</option><option>Firebase hosting</option><option>Domain bazardino.com</option><option>Ads (TikTok / Instagram / Facebook)</option><option>Buffer</option><option>Claude</option><option>vidIQ</option><option>Other</option></select>
+    <input id="cAmt" type="number" step="0.01" min="0" placeholder="Amount ($)" required aria-label="Amount">
+    <label class="note" style="display:flex;gap:6px;align-items:center"><input id="cRec" type="checkbox"> every month</label>
+    <button class="primary" type="submit">Add</button>
+   </form>
+   <p class="note">AI videos are added here automatically (about $1.50 each, as an estimate). Free today: GitHub, Buffer free plan, Firebase within its free allowance. Tick "every month" for fixed costs like a subscription: they count in every month from the one you pick.</p>
+  </section>
   <section class="card wide" id="connCard">
    <h2>💰 Money connections</h2>
    <p class="note">Join each program (free), then paste your ID here. Every store link on Bazardino, including deals and products, switches to your affiliate link right away, without a code change. <b id="connCount"></b></p>
@@ -285,7 +305,7 @@ async function load() {
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
   paintClicks(clicks);
-  await paintEarnings(clicks);
+  await paintEarnings(clicks); paintCosts();
   paintPending();
   fetch("/data/autopilot.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((a) => {
     $("lastRun").textContent = a && a.lastRun ? `Last autopilot run: ${a.lastRun}. Added: ${(a.added || []).join(", ") || "nothing new"}.` : "The autopilot hasn't run yet. Its first run is next Monday.";
@@ -314,6 +334,37 @@ function paintClicks(clicks) {
 }
 
 
+
+// ---------- Costs: one-off and monthly costs (owner-only), plus AI videos counted automatically ----------
+const VIDEO_COST = 1.5;
+let costRows = [];
+async function paintCosts() {
+  const snap = await getDocs(collection(db, "costs")).catch(() => null);
+  const manual = snap ? snap.docs.map((d) => ({ id: d.id, ...d.data() })) : [];
+  let vids = [];
+  try { vids = ((await (await fetch("/data/videos.json?x=" + Date.now())).json()).videos || []).map((v) => ({ id: "", month: String(v.date || "").slice(0, 7), item: "AI video: " + (v.name || v.title || "product").slice(0, 40), amount: VIDEO_COST, auto: true })); } catch {}
+  costRows = manual.concat(vids).sort((a, b) => String(b.month).localeCompare(a.month));
+  const m = monthKey(new Date());
+  const inMonth = (r, mm) => r.recurring ? String(r.month) <= mm : r.month === mm;
+  const month = costRows.filter((r) => inMonth(r, m)).reduce((a, r) => a + Number(r.amount || 0), 0);
+  const fixed = costRows.filter((r) => r.recurring).reduce((a, r) => a + Number(r.amount || 0), 0);
+  // all time: one-offs once, monthly costs once per month since they started
+  const months = (from) => { const [y1, m1] = String(from).split("-").map(Number), [y2, m2] = m.split("-").map(Number); return Math.max(1, (y2 - y1) * 12 + (m2 - m1) + 1); };
+  const all = costRows.reduce((a, r) => a + Number(r.amount || 0) * (r.recurring ? months(r.month) : 1), 0);
+  $("costRows").innerHTML = costRows.map((r) => `<tr><td>${esc(r.month)}${r.recurring ? " →" : ""}</td><td>${esc(r.item)}${r.recurring ? ' <span class="note">every month</span>' : ""}${r.auto ? ' <span class="note">auto</span>' : ""}</td><td class="n">${esc(money(r.amount))}</td><td>${r.id ? `<button type="button" data-cdel="${esc(r.id)}" style="min-height:36px">Remove</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="4" class="mute">No costs yet.</td></tr>`;
+  $("cMonth").textContent = money(month); $("cFixed").textContent = money(fixed); $("cAll").textContent = money(all);
+  const earned = parseFloat(String($("mReal").textContent).replace(/[^0-9.]/g, "")) || 0;
+  const profit = earned - month;
+  for (const id of ["cProfit", "kProfit"]) { $(id).textContent = (profit < 0 ? "-" : "") + money(Math.abs(profit)); $(id).style.color = profit < 0 ? "#e5484d" : ""; }
+  $("kSpent").textContent = money(month);
+}
+$("costRows").addEventListener("click", async (e) => { const b = e.target.closest("[data-cdel]"); if (!b) return; await deleteDoc(doc(db, "costs", b.dataset.cdel)); toast("Removed"); paintCosts(); });
+$("cMon").value = monthKey(new Date());
+$("costForm").onsubmit = async (e) => {
+  e.preventDefault();
+  await addDoc(collection(db, "costs"), { month: $("cMon").value, item: $("cItem").value, amount: Math.round(parseFloat($("cAmt").value) * 100) / 100, recurring: $("cRec").checked, at: serverTimestamp() }).catch((er) => toast("Couldn't save: " + er.code));
+  $("cAmt").value = ""; $("cRec").checked = false; toast("Saved"); paintCosts();
+};
 // ---------- All earnings: one document filled daily by the earnings collector ----------
 const AE_STORES = [["aliexpress", "AliExpress", "https://portals.aliexpress.com/"], ["amazon", "Amazon (10 countries)", "https://affiliate-program.amazon.com/home/reports"], ["ebay", "eBay", "https://partner.ebay.com/secure/mediapartner/reports/pview.ihtml"], ["temu", "Temu", "https://www.temu.com/kuiper/kol-dashboard.html"]];
 const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
