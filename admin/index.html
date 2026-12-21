@@ -377,7 +377,7 @@ async function mailLoad() {
 }
 function paintMail() {
   const box = $("mailBox");
-  if (MAIL.connected === null) { box.innerHTML = MAIL.error === "not-deployed" ? `<p class="mute">The inbox server isn't running yet. It needs the Firebase <b>Blaze</b> plan; once it's on, it starts automatically.</p>` : `<p class="mute">${MAIL.error ? "Couldn't reach the inbox: " + esc(MAIL.error) : "Loading…"}</p>`; return; }
+  if (MAIL.connected === null) { box.innerHTML = MAIL.error === "not-deployed" ? `<p class="mute">The inbox server isn't running yet. It needs the Firebase <b>Blaze</b> plan; once that's on, the server is switched on and this inbox appears here.</p>` : `<p class="mute">${MAIL.error ? "Couldn't reach the inbox: " + esc(MAIL.error) : "Loading…"}</p>`; return; }
   if (!MAIL.connected) {
     box.innerHTML = `<p>Connect contact@bazardino.com once, and you can read and answer your email here.</p>
      <ol class="note" style="line-height:1.7"><li>Open <a href="https://api-console.zoho.com/" target="_blank" rel="noopener">api-console.zoho.com</a>, signed in as contact@bazardino.com, and choose <b>Self Client</b> → Create.</li>
