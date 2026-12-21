@@ -343,21 +343,36 @@ async function paintCosts() {
   const manual = snap ? snap.docs.map((d) => ({ id: d.id, ...d.data() })) : [];
   let vids = [];
   try { vids = ((await (await fetch("/data/videos.json?x=" + Date.now())).json()).videos || []).map((v) => ({ id: "", month: String(v.date || "").slice(0, 7), item: "AI video: " + (v.name || v.title || "product").slice(0, 40), amount: VIDEO_COST, auto: true })); } catch {}
+  // A real Alibaba bill for a month replaces that month's video estimates.
+  const billed = new Set(manual.filter((r) => r.id.startsWith("_bill_alibaba_")).map((r) => r.month));
+  for (const r of manual.concat(vids)) if (billed.has(r.month) && !String(r.id).startsWith("_bill_") && (r.auto || r.item === "Alibaba Cloud (AI videos)")) r.replaced = true;
   costRows = manual.concat(vids).sort((a, b) => String(b.month).localeCompare(a.month));
   const m = monthKey(new Date());
-  const inMonth = (r, mm) => r.recurring ? String(r.month) <= mm : r.month === mm;
+  const inMonth = (r, mm) => !r.replaced && (r.recurring ? String(r.month) <= mm : r.month === mm);
   const month = costRows.filter((r) => inMonth(r, m)).reduce((a, r) => a + Number(r.amount || 0), 0);
   const fixed = costRows.filter((r) => r.recurring).reduce((a, r) => a + Number(r.amount || 0), 0);
   // all time: one-offs once, monthly costs once per month since they started
   const months = (from) => { const [y1, m1] = String(from).split("-").map(Number), [y2, m2] = m.split("-").map(Number); return Math.max(1, (y2 - y1) * 12 + (m2 - m1) + 1); };
-  const all = costRows.reduce((a, r) => a + Number(r.amount || 0) * (r.recurring ? months(r.month) : 1), 0);
-  $("costRows").innerHTML = costRows.map((r) => `<tr><td>${esc(r.month)}${r.recurring ? " →" : ""}</td><td>${esc(r.item)}${r.recurring ? ' <span class="note">every month</span>' : ""}${r.auto ? ' <span class="note">auto</span>' : ""}</td><td class="n">${esc(money(r.amount))}</td><td>${r.id ? `<button type="button" data-cdel="${esc(r.id)}" style="min-height:36px">Remove</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="4" class="mute">No costs yet.</td></tr>`;
+  const all = costRows.filter((r) => !r.replaced).reduce((a, r) => a + Number(r.amount || 0) * (r.recurring ? months(r.month) : 1), 0);
+  $("costRows").innerHTML = costRows.map((r) => `<tr><td>${esc(r.month)}${r.recurring ? " →" : ""}</td><td>${esc(r.item)}${r.recurring ? ' <span class="note">every month</span>' : ""}${r.auto ? ' <span class="note">auto</span>' : ""}${String(r.id).startsWith("_bill_") ? ' <span class="note">real bill</span>' : ""}${r.replaced ? ' <span class="note">estimate, replaced by the real bill</span>' : ""}</td><td class="n">${esc(money(r.amount))}</td><td>${r.id && !String(r.id).startsWith("_bill_") ? `<button type="button" data-cdel="${esc(r.id)}" style="min-height:36px">Remove</button>` : ""}</td></tr>`).join("") || `<tr><td colspan="4" class="mute">No costs yet.</td></tr>`;
   $("cMonth").textContent = money(month); $("cFixed").textContent = money(fixed); $("cAll").textContent = money(all);
   const earned = parseFloat(String($("mReal").textContent).replace(/[^0-9.]/g, "")) || 0;
   const profit = earned - month;
   for (const id of ["cProfit", "kProfit"]) { $(id).textContent = (profit < 0 ? "-" : "") + money(Math.abs(profit)); $(id).style.color = profit < 0 ? "#e5484d" : ""; }
   $("kSpent").textContent = money(month);
 }
+
+// Called by the daily collector: real month-to-date bills read from Alibaba Cloud and Firebase.
+window.BZSaveBills = async (bills) => {
+  const names = { alibaba: "Alibaba Cloud bill (AI videos)", firebase: "Firebase / Google Cloud bill" }, done = [];
+  for (const [k, b] of Object.entries(bills || {})) {
+    if (!names[k] || !b || !/^\d{4}-\d{2}$/.test(b.month) || typeof b.amount !== "number" || !(b.amount >= 0 && b.amount < 100000)) continue;
+    await setDoc(doc(db, "costs", `_bill_${k}_${b.month}`), { month: b.month, item: names[k], amount: Math.round(b.amount * 100) / 100, recurring: false, at: serverTimestamp() });
+    done.push(k + " " + b.month);
+  }
+  await paintCosts();
+  return "saved " + done.join(", ");
+};
 $("costRows").addEventListener("click", async (e) => { const b = e.target.closest("[data-cdel]"); if (!b) return; await deleteDoc(doc(db, "costs", b.dataset.cdel)); toast("Removed"); paintCosts(); });
 $("cMon").value = monthKey(new Date());
 $("costForm").onsubmit = async (e) => {
