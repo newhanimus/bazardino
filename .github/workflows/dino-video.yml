@@ -6,6 +6,15 @@ name: Weekly dino product video
 # Each run costs about $1.50, so don't add a second timer here.
 on:
   workflow_dispatch:
+    inputs:
+      lyrics:
+        description: "What the dino sings: 4-5 short lines separated by ' / ' (32 words at most)"
+        required: false
+        type: string
+      product_id:
+        description: "Film this product id again (empty = next best product)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -32,6 +41,8 @@ jobs:
         env:
           DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
           DASHSCOPE_WORKSPACE_ID: ${{ vars.DASHSCOPE_WORKSPACE_ID || 'ws-in2bzcvjqpofb5yx' }}
+          DINO_LYRICS: ${{ inputs.lyrics }}
+          DINO_ID: ${{ inputs.product_id }}
         run: node scripts/dino-video.mjs
       - name: Commit and deploy
         env:
