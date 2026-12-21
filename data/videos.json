@@ -7,6 +7,7 @@
    "price": 55.39,
    "was": 60.37,
    "img": "S53d75f9792024df1b74a13271f2917dee.jpg",
+   "lyrics": "Ba-zar-di-no, ciao ciao ciao! / Handheld synth, take it anywhere, / One-twenty-eight sounds to share! / Built-in speaker, battery too, / Bazardino picked it for you!",
    "sold": 5027,
    "ships": [
     "US",
@@ -54,8 +55,8 @@
    ],
    "store": "aliexpress",
    "url": "https://www.aliexpress.com/item/1005012499001058.html",
-   "video": "/assets/videos/1005012499001058.mp4",
-   "poster": "/assets/videos/1005012499001058.jpg",
+   "video": "/assets/videos/1005012499001058-mxxonhsp.mp4",
+   "poster": "/assets/videos/1005012499001058-mxxonhsp.jpg",
    "date": "2026-12-21"
   },
   {
@@ -118,5 +119,5 @@
    "date": "2026-12-20"
   }
  ],
- "updated": "2026-12-21T19:26:03.675Z"
+ "updated": "2026-12-21T19:43:41.432Z"
 }
