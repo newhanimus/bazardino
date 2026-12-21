@@ -11,13 +11,13 @@ const TX = {
 const KEYS = ["scam", "fake", "price", "content", "other"];
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 let dlg;
-function open(e) {
-  if (e) e.preventDefault();
+function open(e, prefill) {
+  if (e && e.preventDefault) e.preventDefault();
   const t = TX[lang()] || TX.en;
   if (!dlg) { dlg = document.createElement("dialog"); dlg.className = "reportdlg"; document.body.appendChild(dlg); }
   dlg.innerHTML = `<form method="dialog" class="reportform"><h3>${esc(t.title)}</h3>
     <label>${esc(t.what)}<select name="reason">${KEYS.map((k, i) => `<option value="${k}">${esc(t.reasons[i])}</option>`).join("")}</select></label>
-    <label>${esc(t.url)}<input name="url" maxlength="300" value="${esc(location.pathname.startsWith("/p/") || location.hash ? location.href : "")}"></label>
+    <label>${esc(t.url)}<input name="url" maxlength="300" value="${esc(prefill || (location.pathname.startsWith("/p/") ? location.href : ""))}"></label>
     <label>${esc(t.details)}<textarea name="details" maxlength="1000" rows="4" required></textarea></label>
     <label>${esc(t.email)}<input name="email" type="email" maxlength="120"></label>
     <p class="note" data-msg aria-live="polite"></p>
@@ -36,6 +36,7 @@ function open(e) {
   };
   dlg.showModal();
 }
+window.BZReport = (prefill) => open(null, prefill);
 const link = document.getElementById("reportLink");
 if (link) { link.href = "#report"; link.addEventListener("click", open); }
 if (location.hash === "#report") open();

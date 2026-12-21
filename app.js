@@ -38,7 +38,7 @@
       t3h: "Made for your country", t3p: "Local prices in your currency, local sellers, and the right online store for where you live.",
       report: "Report a listing", chooseCountry: "Choose your country", searchCountry: "Search countries",
       fTitle: "What are you selling?", fCat: "Category", fCity: "City", fDesc: "Description", fContact: "How buyers reach you (phone, WhatsApp or email)",
-      price: "Price ({cur})", sellHow: "Next, you'll add photos and post on GitHub (a free account). We check each listing, then publish it with an honest AI buyer's check. Your contact details will be public.",
+      price: "Price ({cur})", sellHow: "Next, you'll add photos and post your listing. We check each listing, then publish it with an honest AI buyer's check. Your contact details will be public.",
       sellGo: "Continue to add photos and post", opening: "Opening the posting page…",
       cat_tech: "Phones & tech", cat_home: "Home & kitchen", cat_fashion: "Fashion", cat_beauty: "Beauty", cat_kids: "Kids & toys",
       cat_auto: "Cars & parts", cat_sports: "Sports", cat_realestate: "Real estate", cat_services: "Services", cat_other: "Other",
@@ -69,7 +69,7 @@
       t3h: "Pensé pour votre pays", t3p: "Prix dans votre monnaie, vendeurs locaux et la bonne boutique en ligne pour votre pays.",
       report: "Signaler une annonce", chooseCountry: "Choisissez votre pays", searchCountry: "Rechercher un pays",
       fTitle: "Que vendez-vous ?", fCat: "Catégorie", fCity: "Ville", fDesc: "Description", fContact: "Comment vous joindre (téléphone, WhatsApp ou e-mail)",
-      price: "Prix ({cur})", sellHow: "Ensuite, vous ajouterez des photos et publierez sur GitHub (compte gratuit). Nous vérifions chaque annonce, puis la publions avec une vérification IA honnête. Vos coordonnées seront publiques.",
+      price: "Prix ({cur})", sellHow: "Ensuite, vous ajouterez des photos et publierez votre annonce. Nous vérifions chaque annonce, puis la publions avec une vérification IA honnête. Vos coordonnées seront publiques.",
       sellGo: "Continuer : photos et publication", opening: "Ouverture de la page de publication…",
       cat_tech: "Téléphones & tech", cat_home: "Maison & cuisine", cat_fashion: "Mode", cat_beauty: "Beauté", cat_kids: "Enfants & jouets",
       cat_auto: "Auto & pièces", cat_sports: "Sport", cat_realestate: "Immobilier", cat_services: "Services", cat_other: "Autre",
@@ -100,7 +100,7 @@
       t3h: "مصمم لبلدك", t3p: "أسعار بعملتك المحلية، بائعون محليون، والمتجر الإلكتروني المناسب لبلدك.",
       report: "الإبلاغ عن إعلان", chooseCountry: "اختر بلدك", searchCountry: "ابحث عن بلد",
       fTitle: "ماذا تبيع؟", fCat: "الفئة", fCity: "المدينة", fDesc: "الوصف", fContact: "كيف يتواصل معك المشترون (هاتف، واتساب أو بريد)",
-      price: "السعر ({cur})", sellHow: "بعد ذلك ستضيف الصور وتنشر على GitHub (حساب مجاني). نراجع كل إعلان ثم ننشره مع فحص صادق بالذكاء الاصطناعي. ستكون معلومات التواصل علنية.",
+      price: "السعر ({cur})", sellHow: "بعد ذلك ستضيف الصور وتنشر إعلانك. نراجع كل إعلان ثم ننشره مع فحص صادق بالذكاء الاصطناعي. ستكون معلومات التواصل علنية.",
       sellGo: "متابعة: إضافة الصور والنشر", opening: "جارٍ فتح صفحة النشر…",
       cat_tech: "هواتف وتقنية", cat_home: "المنزل والمطبخ", cat_fashion: "أزياء", cat_beauty: "تجميل", cat_kids: "أطفال وألعاب",
       cat_auto: "سيارات وقطع", cat_sports: "رياضة", cat_realestate: "عقارات", cat_services: "خدمات", cat_other: "أخرى",
@@ -338,7 +338,8 @@
           ${Number(x.price) > 0 ? `<button type="button" class="btn" id="makeOffer">${esc(CT().offer)}</button>` : ""}
         </div>
         ${x.contact ? `<button type="button" class="btn wide" id="showContact">${esc(t("contact"))}</button><div class="contact" id="contactBox" hidden></div>` : ""}
-        <a class="note" href="https://github.com/${esc(CFG.repo)}/issues/new?labels=report&title=${encodeURIComponent("Report listing " + x.id)}" target="_blank" rel="noopener">${esc(t("reportThis"))}</a>`;
+        <a class="note" href="#report" id="reportThis">${esc(t("reportThis"))}</a>`;
+      if ($("reportThis")) $("reportThis").onclick = (e) => { e.preventDefault(); dlg.close(); if (window.BZReport) window.BZReport("Listing " + x.id + ": " + String(x.title || "").slice(0, 80)); };
       if ($("showContact")) $("showContact").onclick = () => { const b = $("contactBox"); b.textContent = x.contact || ""; b.hidden = false; $("showContact").hidden = true; };
       const chat = (o) => { if (!window.BZChat) { toast("…"); return; } dlg.close(); window.BZChat.start(x, o); };
       $("msgSeller").onclick = () => chat({});
