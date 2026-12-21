@@ -1,10 +1,10 @@
 name: Weekly dino product video
 
-# Mondays 12:07 UTC (4:07 am Pacific): makes the "Dino's pick" video with HappyWan,
-# commits it, then starts the Firebase deploy. Can also be run by hand (Actions tab).
+# Makes the "Dino's pick" video with HappyWan, commits it, then starts the Firebase deploy.
+# Started every Monday by the "Bazardino weekly dino video poster" scheduled task in Claude
+# (GitHub's own timer never fired reliably). Can also be run by hand (Actions tab).
+# Each run costs about $1.50, so don't add a second timer here.
 on:
-  schedule:
-    - cron: "7 12 * * 1"
   workflow_dispatch:
 
 permissions:
