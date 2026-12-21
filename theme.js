@@ -45,7 +45,7 @@
   }
   function paint() {
     const m = get(); root.style.colorScheme = m || ""; root.dataset.mode = eff();
-    meta.content = m ? m + " only" : "light dark";
+    meta.content = "light dark";
     fallback(eff() === "dark");
     const b = document.getElementById("modeBtn"); if (!b) return;
     const t = L[(root.lang || "en").slice(0, 2)] || L.en, dark = eff() === "dark";
