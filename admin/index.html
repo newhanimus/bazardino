@@ -58,6 +58,16 @@ table{width:100%;border-collapse:collapse;font-size:15px}
 td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:600;font-size:14px}
 td.n{text-align:right;font-weight:800}
+.card{min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
+ table.stack thead{display:none}
+ table.stack tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--bg2)}
+ table.stack td{border:0;padding:5px 0}
+ table.stack td[data-l]{display:flex;justify-content:space-between;align-items:baseline;gap:12px;text-align:right}
+ table.stack td[data-l]::before{content:attr(data-l);color:var(--mute);font-weight:600;font-size:14px;text-align:left}
+ table.stack td.go{padding-top:8px}
+}
 .form{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .form input{flex:1 1 120px}
 .note{font-size:14px;color:var(--mute)}
@@ -130,7 +140,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
     <div><div class="note">Ready to withdraw</div><b id="aeBal" style="font-size:1.5rem">$0.00</b></div>
     <div><div class="note">Orders, last 30 days</div><b id="aeOrd" style="font-size:1.5rem">0</b></div>
    </div>
-   <table><thead><tr><th>Store</th><th style="text-align:right">Clicks 7d</th><th style="text-align:right">Orders 30d</th><th style="text-align:right">Pending</th><th style="text-align:right">Confirmed</th><th style="text-align:right">Balance</th><th></th></tr></thead><tbody id="aeRows"></tbody></table>
+   <table class="stack"><thead><tr><th>Store</th><th style="text-align:right">Clicks 7d</th><th style="text-align:right">Orders 30d</th><th style="text-align:right">Pending</th><th style="text-align:right">Confirmed</th><th style="text-align:right">Balance</th><th></th></tr></thead><tbody id="aeRows"></tbody></table>
    <p class="note">Filled in every morning from your AliExpress, Amazon, eBay and Temu accounts. Stores report with a delay (AliExpress about 2 days, Amazon about 1 day).</p>
   </section>
   <section class="card wide">
@@ -495,7 +505,7 @@ async function paintAll() {
   $("aeRows").innerHTML = AE_STORES.map(([k, name, url]) => {
     const r = P[k] || {}; pend += num(r.pending); conf += num(r.confirmed); bal += num(r.balance); ord += num(r.orders30);
     const has = Object.keys(r).length > 0;
-    return `<tr><td><b>${esc(name)}</b>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}${r.asOf ? `<div class="note">data to ${esc(r.asOf)}</div>` : ""}</td><td class="n">${has && r.clicks7 != null ? esc(r.clicks7) : "–"}</td><td class="n">${has && r.orders30 != null ? esc(r.orders30) : "–"}</td><td class="n">${has ? esc(money(num(r.pending))) : "–"}</td><td class="n">${has ? esc(money(num(r.confirmed))) : "–"}</td><td class="n">${has ? esc(money(num(r.balance))) : "–"}</td><td><a href="${url}" target="_blank" rel="noopener">Open</a></td></tr>`;
+    return `<tr><td><b>${esc(name)}</b>${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}${r.asOf ? `<div class="note">data to ${esc(r.asOf)}</div>` : ""}</td><td class="n" data-l="Clicks, 7 days">${has && r.clicks7 != null ? esc(r.clicks7) : "–"}</td><td class="n" data-l="Orders, 30 days">${has && r.orders30 != null ? esc(r.orders30) : "–"}</td><td class="n" data-l="Pending">${has ? esc(money(num(r.pending))) : "–"}</td><td class="n" data-l="Confirmed">${has ? esc(money(num(r.confirmed))) : "–"}</td><td class="n" data-l="Balance">${has ? esc(money(num(r.balance))) : "–"}</td><td class="go"><a href="${url}" target="_blank" rel="noopener">Open ${esc(name.split(" (")[0])} →</a></td></tr>`;
   }).join("");
   $("aePend").textContent = money(pend); $("aeConf").textContent = money(conf); $("aeBal").textContent = money(bal); $("aeOrd").textContent = String(ord);
   const at = d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate() : null;
