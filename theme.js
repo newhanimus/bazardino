@@ -30,15 +30,22 @@
     const m = get(); root.style.colorScheme = m || ""; root.dataset.mode = eff();
     const b = document.getElementById("modeBtn"); if (!b) return;
     const t = L[(root.lang || "en").slice(0, 2)] || L.en, dark = eff() === "dark";
-    b.textContent = dark ? "☀️" : "🌙"; b.title = dark ? t[0] : t[1]; b.setAttribute("aria-label", b.title);
+    b.innerHTML = dark ? SUN : MOON; b.title = dark ? t[0] : t[1]; b.setAttribute("aria-label", b.title);
+    const sb = document.getElementById("sellBtn"); if (sb) sb.dataset.short = ({ en: "Sell", fr: "Vendre", ar: "بيع" })[(root.lang || "en").slice(0, 2)] || "Sell";
   }
-  function toggle() { try { localStorage.setItem(K, eff() === "dark" ? "light" : "dark"); } catch {} paint(); }
+  const SUN = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+  const MOON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>';
+  function toggle() {
+    try { localStorage.setItem(K, eff() === "dark" ? "light" : "dark"); } catch {}
+    const b = document.getElementById("modeBtn"); if (b) { b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin"); }
+    paint();
+  }
   paint();
   mq.addEventListener && mq.addEventListener("change", paint);
   function addBtn() {
     const bar = document.querySelector(".topacts"); if (!bar || document.getElementById("modeBtn")) return;
     const b = document.createElement("button"); b.type = "button"; b.id = "modeBtn"; b.className = "iconbtn modebtn";
-    b.onclick = toggle; bar.insertBefore(b, document.getElementById("savedBtn") || bar.firstChild.nextSibling); paint();
+    b.onclick = toggle; const lw = bar.querySelector(".langwrap"); lw ? lw.after(b) : bar.prepend(b); paint();
     new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ["lang"] });
   }
   document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", addBtn) : addBtn();

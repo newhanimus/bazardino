@@ -349,4 +349,33 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .howstrip{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding-top:14px;font-size:.92rem}.howstrip div{display:flex;gap:8px;align-items:center}.howstrip span{font-size:1.2rem}.howstrip b{font-weight:700;opacity:.9}.howstrip .howmore{margin-inline-start:auto;font-size:.85rem}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.legal{max-width:760px;padding-top:28px;padding-bottom:40px;line-height:1.65}.legal h2{margin:26px 0 6px;font-size:1.2rem}.footlinks a{white-space:nowrap}@media(max-width:620px){.howstrip{font-size:.85rem}.howstrip .howmore{margin-inline-start:0}}
 
 /* light / dark button */
-.modebtn{font-size:18px;line-height:1;padding:0 12px;min-width:44px}
+.modebtn{justify-content:center;padding:0;width:44px;flex:none;color:var(--brand2,var(--brand))}
+.modebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[data-mode=dark] .modebtn{color:var(--gold)}
+[data-mode=dark] .modebtn svg circle{fill:currentColor}
+.modebtn path[d^="M20.5"]{fill:currentColor;stroke:none}
+.modebtn.spin svg{animation:modespin .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes modespin{from{transform:rotate(-120deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+
+/* phone top bar: country, language and light/dark sit together in one capsule; nothing gets squeezed */
+@media(max-width:640px){
+  .topin{gap:6px}
+  .brand img{width:44px;height:auto}
+  .topacts{gap:6px;min-width:0}
+  .topacts>*{flex:none}
+  #countryBtn,.langwrap select,.modebtn,.iconbtn,.sellbtn{min-height:40px;height:40px}
+  #countryBtn{width:44px;padding:0;justify-content:center;border-radius:999px 0 0 999px;border-inline-end:0}
+  #countryFlag{font-size:20px;line-height:1}
+  .langwrap select{border-radius:0;padding:0 6px;width:46px;text-align:center;text-align-last:center;appearance:none;-webkit-appearance:none;background:var(--card);font-size:14px;border-inline:1px solid var(--line);margin-inline-start:-6px}
+  .modebtn{width:42px;border-radius:0 999px 999px 0;border-inline-start:0;margin-inline-start:-6px}
+  [dir=rtl] #countryBtn{border-radius:0 999px 999px 0}
+  [dir=rtl] .modebtn{border-radius:999px 0 0 999px}
+  #inboxBtn{width:40px;padding:0;justify-content:center}
+  .acctbtn{height:40px;width:40px}
+}
+@media(max-width:480px){
+  .sellbtn{font-size:0;padding:0 14px 0 12px;display:inline-flex;align-items:center;gap:4px}
+  .sellbtn::before{content:"+";font-size:20px;line-height:1;font-weight:800}
+  .sellbtn::after{content:attr(data-short);font-size:15px}
+}
+@media(max-width:360px){.brand img{width:38px}#inboxBtn{display:none}}
