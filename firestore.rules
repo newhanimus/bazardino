@@ -82,6 +82,17 @@ service cloud.firestore {
     match /earnings/{id} {
       allow read, write: if isOwner();
     }
+    // Site reports from the "Report a listing" form: anyone can send one small report; only the owner reads them.
+    match /siteReports/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['reason', 'url', 'details', 'email', 'lang', 'at'])
+        && request.resource.data.reason in ['scam', 'fake', 'price', 'content', 'other']
+        && request.resource.data.url is string && request.resource.data.url.size() <= 300
+        && request.resource.data.details is string && request.resource.data.details.size() > 0 && request.resource.data.details.size() <= 1000
+        && request.resource.data.email is string && request.resource.data.email.size() <= 120
+        && request.resource.data.lang in ['en', 'fr', 'ar']
+        && request.resource.data.at == request.time;
+      allow read, delete: if isOwner();
+    }
     match /costs/{id} {
       allow read, delete: if isOwner();
       allow create, update: if isOwner() && request.resource.data.keys().hasOnly(['month', 'item', 'amount', 'recurring', 'at'])

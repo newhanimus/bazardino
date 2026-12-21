@@ -229,8 +229,6 @@
     $("fSort").innerHTML = [["new", "sortNew"], ["low", "sortLow"], ["high", "sortHigh"]].map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join("");
     $("fSort").value = S.sort;
     $("cats").innerHTML = ["all", ...CATS].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
-    const repo = "https://github.com/" + CFG.repo;
-    $("reportLink").href = repo + "/issues/new?labels=report&title=" + encodeURIComponent("Report: ");
     $("yr").textContent = new Date().getFullYear();
   }
 

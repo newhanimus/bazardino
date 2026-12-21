@@ -131,6 +131,10 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
   <section class="card"><h2>Top products</h2><div id="topP"></div></section>
   <section class="card"><h2>Top countries</h2><div id="topC"></div></section>
 
+  <section class="card wide" id="repCard">
+   <h2>🚩 Reports from visitors <span class="note" id="repCount"></span></h2>
+   <div id="repList"><p class="mute">No reports.</p></div>
+  </section>
   <section class="card wide" id="costCard">
    <h2>💸 What the website costs</h2>
    <div class="kpis" style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px">
@@ -305,7 +309,7 @@ async function load() {
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
   paintClicks(clicks);
-  await paintEarnings(clicks); paintCosts();
+  await paintEarnings(clicks); paintCosts(); paintReports();
   paintPending();
   fetch("/data/autopilot.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((a) => {
     $("lastRun").textContent = a && a.lastRun ? `Last autopilot run: ${a.lastRun}. Added: ${(a.added || []).join(", ") || "nothing new"}.` : "The autopilot hasn't run yet. Its first run is next Monday.";
@@ -335,6 +339,16 @@ function paintClicks(clicks) {
 
 
 
+
+// ---------- Reports sent with the site's "Report a listing" form ----------
+const REASON = { scam: "Scam or fraud", fake: "Fake product", price: "Wrong price / broken link", content: "Offensive or illegal", other: "Other" };
+async function paintReports() {
+  const snap = await getDocs(collection(db, "siteReports")).catch(() => null);
+  const rows = snap ? snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((x, y) => (y.at?.seconds || 0) - (x.at?.seconds || 0)) : [];
+  $("repCount").textContent = rows.length ? `(${rows.length})` : "";
+  $("repList").innerHTML = rows.length ? rows.map((r) => `<div style="border-top:1px solid #0001;padding:10px 0"><b>${esc(REASON[r.reason] || r.reason)}</b> <span class="note">${r.at ? esc(r.at.toDate().toLocaleString()) : ""}</span><p style="margin:6px 0;white-space:pre-wrap">${esc(r.details)}</p>${r.url ? `<div class="note">Listing: ${esc(r.url)}</div>` : ""}${r.email ? `<div class="note">Reply to: ${esc(r.email)}</div>` : ""}<button type="button" data-rdel="${esc(r.id)}" style="min-height:36px;margin-top:6px">Done, remove</button></div>`).join("") : `<p class="mute">No reports.</p>`;
+}
+$("repList").addEventListener("click", async (e) => { const b = e.target.closest("[data-rdel]"); if (!b) return; await deleteDoc(doc(db, "siteReports", b.dataset.rdel)); toast("Removed"); paintReports(); });
 // ---------- Costs: one-off and monthly costs (owner-only), plus AI videos counted automatically ----------
 const VIDEO_COST = 1.5;
 let costRows = [];
