@@ -49,6 +49,7 @@ service cloud.firestore {
         && d.contact is string && d.contact.size() <= 120
         && d.country is string && d.country.size() == 2
         && d.thumb is string && d.thumb.size() <= 60000
+        && (d.thumb == '' || d.thumb.matches('^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$'))
         && d.photoCount is int && d.photoCount >= 0 && d.photoCount <= 3
         && d.status in ['live', 'hidden', 'sold'];
     }
@@ -92,10 +93,11 @@ service cloud.firestore {
         && request.resource.data.buyerUid == request.auth.uid
         && request.resource.data.sellerUid != request.auth.uid
         && request.resource.data.participants == [request.resource.data.sellerUid, request.auth.uid]
-        && get(/databases/$(database)/documents/listings/$(request.resource.data.listingId)).data.uid == request.resource.data.sellerUid
+        && get(/databases/$(db)/documents/listings/$(request.resource.data.listingId)).data.uid == request.resource.data.sellerUid
         && request.resource.data.blockedBy == null && request.resource.data.status == "open"
         && request.resource.data.listingTitle is string && request.resource.data.listingTitle.size() <= 80
-        && request.resource.data.listingThumb is string && request.resource.data.listingThumb.size() <= 60000;
+        && request.resource.data.listingThumb is string && request.resource.data.listingThumb.size() <= 60000
+        && (request.resource.data.listingThumb == '' || request.resource.data.listingThumb.matches('^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$'));
       allow update: if inThread(resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["lastText", "lastAt", "lastFrom", "unread", "blockedBy", "status"])
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(["blockedBy"]) || (resource.data.blockedBy == null && request.resource.data.blockedBy == request.auth.uid))
@@ -104,7 +106,7 @@ service cloud.firestore {
         && request.resource.data.lastText is string && request.resource.data.lastText.size() <= 120;
       allow delete: if isOwner();
       match /messages/{mid} {
-        function th() { return get(/databases/$(database)/documents/threads/$(tid)).data; }
+        function th() { return get(/databases/$(db)/documents/threads/$(tid)).data; }
         allow read: if request.auth != null && (request.auth.uid in th().participants || isOwner());
         allow create: if request.auth != null && request.auth.uid in th().participants
           && th().blockedBy == null
