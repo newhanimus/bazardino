@@ -168,6 +168,34 @@ const sm = urls.map((u) => {
   const alt = u.id ? Object.keys(LANGS).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${urlFor(l, u.id)}"/>`).join("") : "";
   return `<url><loc>${SITE}${u.loc}</loc><lastmod>${today}</lastmod>${alt}</url>`;
 }).join("\n");
+// About, Contact, Privacy and Terms pages in English, French and Arabic.
+let LEGAL = {};
+try { LEGAL = JSON.parse(readFileSync("data/legal.json", "utf8")); } catch {}
+const LEGAL_NAV = { en: { about: "About", contact: "Contact", privacy: "Privacy", terms: "Terms", home: "Back to the deals" }, fr: { about: "À propos", contact: "Contact", privacy: "Confidentialité", terms: "Conditions", home: "Retour aux offres" }, ar: { about: "من نحن", contact: "تواصل معنا", privacy: "الخصوصية", terms: "الشروط", home: "العودة إلى العروض" } };
+const linkify = (s) => esc(s).replace(/contact@bazardino\.com/g, '<a href="mailto:contact@bazardino.com">contact@bazardino.com</a>').replace(/\n/g, "<br>");
+for (const [slug, page] of Object.entries(LEGAL)) {
+  for (const lang of Object.keys(LANGS)) {
+    const L = page[lang]; if (!L) continue;
+    const url = `${LANGS[lang].prefix}/${slug}/`, N = LEGAL_NAV[lang];
+    const alts = Object.keys(LANGS).filter((l) => page[l]).map((l) => `<link rel="alternate" hreflang="${l}" href="${SITE}${LANGS[l].prefix}/${slug}/">`).join("") + `<link rel="alternate" hreflang="x-default" href="${SITE}/${slug}/">`;
+    const body = L.body.map(([h, t]) => `${h ? `<h2>${esc(h)}</h2>` : ""}<p>${linkify(t)}</p>`).join("\n");
+    const nav = ["about", "contact", "privacy", "terms"].map((k) => `<a href="${LANGS[lang].prefix}/${k}/">${esc(N[k])}</a>`).join(" · ");
+    mkdirSync(`${OUT}${url}`, { recursive: true });
+    writeFileSync(`${OUT}${url}index.html`, `<!DOCTYPE html><html lang="${lang}" dir="${LANGS[lang].dir}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(L.title)} | Bazardino</title><meta name="description" content="${esc(L.desc)}">
+<link rel="canonical" href="${SITE}${url}">${alts}
+<meta property="og:title" content="${esc(L.title)}"><meta property="og:image" content="${SITE}/assets/og.jpg">
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script></head>
+<body><header class="top"><div class="wrap topin"><a class="brand" href="${LANGS[lang].prefix || "/"}"><img src="/assets/logo-160.webp" alt="" width="52" height="50"><span>Bazardino</span></a></div></header>
+<main class="wrap legal"><h1>${esc(L.h1)}</h1>${L.updated ? `<p class="mute">${esc(L.updated)}</p>` : ""}
+${body}
+<p style="margin-top:28px"><a class="btn" href="${LANGS[lang].prefix || "/"}">${esc(N.home)}</a></p></main>
+<footer class="foot"><div class="wrap"><p class="mute">${nav} · © ${new Date().getFullYear()} Bazardino</p></div></footer>
+</body></html>`);
+    urls.push({ loc: url });
+  }
+}
+
 writeFileSync(`${OUT}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
 writeFileSync(`${OUT}/robots.txt`, `User-agent: *\nAllow: /\nDisallow: /admin/\nSitemap: ${SITE}/sitemap.xml\n`);
 // Cache-busting: every build gets fresh script and style URLs.

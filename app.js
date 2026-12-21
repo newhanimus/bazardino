@@ -36,7 +36,7 @@
       t1h: "Sell in 30 seconds", t1p: "Tell us what you're selling in one sentence. Our AI writes a listing that makes buyers want it.",
       t2h: "Stay safe", t2p: "Meet in a public place, check the item before paying, and never send money in advance.",
       t3h: "Made for your country", t3p: "Local prices in your currency, local sellers, and the right online store for where you live.",
-      report: "Report a listing", chooseCountry: "Choose your country", searchCountry: "Search countries",
+      report: "Report a listing", aboutL: "About", contactL: "Contact", privacyL: "Privacy", termsL: "Terms", disclaim: "Bazardino hunts the best deals and links you to the stores. We don't sell or ship products and aren't responsible for them: each product is sold and guaranteed by its store.", howTitle: "How Bazardino works", how1: "We hunt the best deals every day", how2: "You buy directly from the store", how3: "It's free: stores may pay us a small commission", chooseCountry: "Choose your country", searchCountry: "Search countries",
       fTitle: "What are you selling?", fCat: "Category", fCity: "City", fDesc: "Description", fContact: "How buyers reach you (phone, WhatsApp or email)",
       price: "Price ({cur})", sellHow: "Next, you'll add photos and post your listing. We check each listing, then publish it with an honest AI buyer's check. Your contact details will be public.",
       sellGo: "Continue to add photos and post", opening: "Opening the posting page…",
@@ -67,7 +67,7 @@
       t1h: "Vendez en 30 secondes", t1p: "Dites en une phrase ce que vous vendez. Notre IA rédige une annonce qui donne envie d'acheter.",
       t2h: "En toute sécurité", t2p: "Rencontrez-vous dans un lieu public, vérifiez l'article avant de payer et n'envoyez jamais d'argent à l'avance.",
       t3h: "Pensé pour votre pays", t3p: "Prix dans votre monnaie, vendeurs locaux et la bonne boutique en ligne pour votre pays.",
-      report: "Signaler une annonce", chooseCountry: "Choisissez votre pays", searchCountry: "Rechercher un pays",
+      report: "Signaler une annonce", aboutL: "À propos", contactL: "Contact", privacyL: "Confidentialité", termsL: "Conditions", disclaim: "Bazardino chasse les meilleures offres et vous renvoie vers les boutiques. Nous ne vendons ni n'expédions de produits et n'en sommes pas responsables : chaque produit est vendu et garanti par sa boutique.", howTitle: "Comment fonctionne Bazardino", how1: "Nous chassons les meilleures offres chaque jour", how2: "Vous achetez directement auprès de la boutique", how3: "C'est gratuit : les boutiques peuvent nous verser une petite commission", chooseCountry: "Choisissez votre pays", searchCountry: "Rechercher un pays",
       fTitle: "Que vendez-vous ?", fCat: "Catégorie", fCity: "Ville", fDesc: "Description", fContact: "Comment vous joindre (téléphone, WhatsApp ou e-mail)",
       price: "Prix ({cur})", sellHow: "Ensuite, vous ajouterez des photos et publierez votre annonce. Nous vérifions chaque annonce, puis la publions avec une vérification IA honnête. Vos coordonnées seront publiques.",
       sellGo: "Continuer : photos et publication", opening: "Ouverture de la page de publication…",
@@ -98,7 +98,7 @@
       t1h: "بِع في 30 ثانية", t1p: "قل في جملة واحدة ما تبيعه، ويكتب الذكاء الاصطناعي إعلانًا يجذب المشترين.",
       t2h: "ابقَ آمنًا", t2p: "التقِ في مكان عام، افحص المنتج قبل الدفع، ولا ترسل المال مسبقًا أبدًا.",
       t3h: "مصمم لبلدك", t3p: "أسعار بعملتك المحلية، بائعون محليون، والمتجر الإلكتروني المناسب لبلدك.",
-      report: "الإبلاغ عن إعلان", chooseCountry: "اختر بلدك", searchCountry: "ابحث عن بلد",
+      report: "الإبلاغ عن إعلان", aboutL: "من نحن", contactL: "تواصل معنا", privacyL: "الخصوصية", termsL: "الشروط", disclaim: "يبحث بازاردينو عن أفضل العروض ويوصلك إلى المتاجر. لا نبيع المنتجات ولا نشحنها ولسنا مسؤولين عنها: يبيع كلَّ منتج ويضمنه متجرُه.", howTitle: "كيف يعمل بازاردينو", how1: "نبحث عن أفضل العروض كل يوم", how2: "تشتري مباشرة من المتجر", how3: "مجاني: قد تدفع لنا المتاجر عمولة صغيرة", chooseCountry: "اختر بلدك", searchCountry: "ابحث عن بلد",
       fTitle: "ماذا تبيع؟", fCat: "الفئة", fCity: "المدينة", fDesc: "الوصف", fContact: "كيف يتواصل معك المشترون (هاتف، واتساب أو بريد)",
       price: "السعر ({cur})", sellHow: "بعد ذلك ستضيف الصور وتنشر إعلانك. نراجع كل إعلان ثم ننشره مع فحص صادق بالذكاء الاصطناعي. ستكون معلومات التواصل علنية.",
       sellGo: "متابعة: إضافة الصور والنشر", opening: "جارٍ فتح صفحة النشر…",
@@ -491,6 +491,12 @@ const bzArrows = (bar, labels) => {
 };
 bzArrows(document.getElementById("cats"), ["Previous categories", "More categories"]);
 bzArrows(document.getElementById("seasons"), ["Previous holidays", "More holidays"]);
+
+/* Footer and "how it works" links: go to the visitor's language version of the page. */
+(() => {
+  const paint = () => { const l = document.documentElement.lang, pre = l === "fr" ? "/fr" : l === "ar" ? "/ar" : ""; document.querySelectorAll("a[data-legal]").forEach((a) => { a.href = `${pre}/${a.dataset.legal}/`; }); };
+  paint(); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+})();
 
 /* Seasonal strip: link to the visitor's language version, translate the labels, and hide
    holidays that are over or not celebrated in the visitor's country. */

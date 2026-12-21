@@ -1,0 +1,406 @@
+{
+ "about": {
+  "en": {
+   "title": "About Bazardino",
+   "h1": "About Bazardino",
+   "desc": "Bazardino finds the best deals and best sellers from trusted stores, only showing what ships to your country.",
+   "body": [
+    [
+     "",
+     "Bazardino is a worldwide deals marketplace. Our dino merchant searches trusted stores every day (Amazon, AliExpress, eBay, Temu and more) and shows you the best deals, best sellers and seasonal gift ideas, filtered to what actually ships to your country."
+    ],
+    [
+     "How Bazardino works",
+     "1. We find the deals: every day we compare prices and popularity across trusted stores.\n2. You pick what you like: each product shows its price, discount and the countries it ships to.\n3. You buy directly from the store: the button takes you to the store's own page. Payment, delivery, returns and customer service are handled by that store, never by Bazardino.\n4. Bazardino is free for you: when you buy after clicking one of our links, the store may pay us a small commission. Your price stays the same.\n\nBazardino doesn't sell or ship products itself and isn't responsible for them: every product is sold, shipped and guaranteed by the store that offers it."
+    ],
+    [
+     "Local listings",
+     "People can also sell their own items on Bazardino. Buyers and sellers talk through Bazardino messages and arrange the sale between them. Please read our safety tips and report anything suspicious."
+    ],
+    [
+     "Contact",
+     "Questions, partnerships or press: contact@bazardino.com."
+    ]
+   ],
+   "updated": ""
+  },
+  "fr": {
+   "title": "À propos de Bazardino",
+   "h1": "À propos de Bazardino",
+   "desc": "Bazardino trouve les meilleures offres et meilleures ventes des boutiques de confiance, livrées dans votre pays.",
+   "body": [
+    [
+     "",
+     "Bazardino est une place de marché mondiale des bons plans. Notre marchand dino parcourt chaque jour des boutiques de confiance (Amazon, AliExpress, eBay, Temu et d'autres) et vous montre les meilleures offres, les meilleures ventes et des idées cadeaux de saison, uniquement parmi les produits livrés dans votre pays."
+    ],
+    [
+     "Comment fonctionne Bazardino",
+     "1. Nous trouvons les offres : chaque jour, nous comparons les prix et la popularité dans des boutiques de confiance.\n2. Vous choisissez : chaque produit indique son prix, sa remise et les pays où il est livré.\n3. Vous achetez directement auprès de la boutique : le bouton vous mène à la page de la boutique. Le paiement, la livraison, les retours et le service client sont gérés par la boutique, jamais par Bazardino.\n4. Bazardino est gratuit pour vous : si vous achetez après avoir cliqué sur l'un de nos liens, la boutique peut nous verser une petite commission. Votre prix reste le même.\n\nBazardino ne vend ni n'expédie lui-même de produits et n'en est pas responsable : chaque produit est vendu, expédié et garanti par la boutique qui le propose."
+    ],
+    [
+     "Annonces locales",
+     "Chacun peut aussi vendre ses propres articles sur Bazardino. Acheteurs et vendeurs échangent via la messagerie Bazardino et organisent la vente entre eux. Lisez nos conseils de sécurité et signalez tout ce qui vous paraît suspect."
+    ],
+    [
+     "Contact",
+     "Questions, partenariats ou presse : contact@bazardino.com."
+    ]
+   ],
+   "updated": ""
+  },
+  "ar": {
+   "title": "عن بازاردينو",
+   "h1": "عن بازاردينو",
+   "desc": "يجد بازاردينو أفضل العروض والأكثر مبيعًا من متاجر موثوقة، ويعرض فقط ما يُشحن إلى بلدك.",
+   "body": [
+    [
+     "",
+     "بازاردينو سوق عالمي للعروض. يبحث تاجرنا الديناصور كل يوم في متاجر موثوقة (أمازون وعلي إكسبريس وإيباي وتيمو وغيرها) ويعرض لك أفضل العروض والأكثر مبيعًا وأفكار هدايا المواسم، مع إظهار ما يُشحن فعلًا إلى بلدك فقط."
+    ],
+    [
+     "كيف يعمل بازاردينو",
+     "1. نجد العروض: نقارن كل يوم الأسعار والشعبية في متاجر موثوقة.\n2. تختار ما يعجبك: يعرض كل منتج سعره وخصمه والدول التي يُشحن إليها.\n3. تشتري مباشرة من المتجر: يأخذك الزر إلى صفحة المتجر نفسه. الدفع والتوصيل والإرجاع وخدمة العملاء مسؤولية المتجر، وليست مسؤولية بازاردينو.\n4. بازاردينو مجاني لك: عندما تشتري بعد النقر على أحد روابطنا قد يدفع لنا المتجر عمولة صغيرة، ويبقى سعرك كما هو.\n\nلا يبيع بازاردينو المنتجات ولا يشحنها بنفسه وليس مسؤولًا عنها: يبيع كلَّ منتج ويشحنه ويضمنه المتجرُ الذي يعرضه."
+    ],
+    [
+     "الإعلانات المحلية",
+     "يمكن لأي شخص أيضًا بيع أغراضه على بازاردينو. يتواصل البائع والمشتري عبر رسائل بازاردينو ويتفقان على البيع بينهما. اقرأ نصائح الأمان وأبلغ عن أي شيء مريب."
+    ],
+    [
+     "تواصل معنا",
+     "للأسئلة أو الشراكات أو الصحافة: contact@bazardino.com."
+    ]
+   ],
+   "updated": ""
+  }
+ },
+ "contact": {
+  "en": {
+   "title": "Contact Bazardino",
+   "h1": "Contact us",
+   "desc": "How to reach Bazardino.",
+   "body": [
+    [
+     "Email",
+     "contact@bazardino.com. We usually answer within 2 business days."
+    ],
+    [
+     "About an order",
+     "Orders are placed and paid on the store's own website (Amazon, AliExpress, eBay, Temu…). For delivery, refunds or returns, please contact that store: they have your order details and Bazardino does not."
+    ],
+    [
+     "Report a problem",
+     "To report a listing, a scam or a broken link, use \"Report a listing\" at the bottom of any page. It reaches us directly."
+    ]
+   ],
+   "updated": ""
+  },
+  "fr": {
+   "title": "Contacter Bazardino",
+   "h1": "Nous contacter",
+   "desc": "Comment joindre Bazardino.",
+   "body": [
+    [
+     "E-mail",
+     "contact@bazardino.com. Nous répondons généralement sous 2 jours ouvrés."
+    ],
+    [
+     "À propos d'une commande",
+     "Les commandes sont passées et payées sur le site de la boutique (Amazon, AliExpress, eBay, Temu…). Pour la livraison, un remboursement ou un retour, contactez cette boutique : elle dispose des détails de votre commande, Bazardino non."
+    ],
+    [
+     "Signaler un problème",
+     "Pour signaler une annonce, une arnaque ou un lien cassé, utilisez « Signaler une annonce » en bas de chaque page. Le message nous parvient directement."
+    ]
+   ],
+   "updated": ""
+  },
+  "ar": {
+   "title": "تواصل مع بازاردينو",
+   "h1": "تواصل معنا",
+   "desc": "كيف تتواصل مع بازاردينو.",
+   "body": [
+    [
+     "البريد الإلكتروني",
+     "contact@bazardino.com. نرد عادة خلال يومي عمل."
+    ],
+    [
+     "بخصوص طلب",
+     "تُقدَّم الطلبات وتُدفع على موقع المتجر نفسه (أمازون، علي إكسبريس، إيباي، تيمو…). للتوصيل أو الاسترداد أو الإرجاع تواصل مع ذلك المتجر، فلديه تفاصيل طلبك وليست لدى بازاردينو."
+    ],
+    [
+     "الإبلاغ عن مشكلة",
+     "للإبلاغ عن إعلان أو احتيال أو رابط معطل استخدم «الإبلاغ عن إعلان» أسفل أي صفحة. يصلنا البلاغ مباشرة."
+    ]
+   ],
+   "updated": ""
+  }
+ },
+ "privacy": {
+  "en": {
+   "title": "Privacy Policy",
+   "h1": "Privacy Policy",
+   "desc": "What Bazardino collects, why, and your choices.",
+   "body": [
+    [
+     "Who we are",
+     "Bazardino (bazardino.com) is a deals website based in California, USA. Contact: contact@bazardino.com."
+    ],
+    [
+     "What we collect",
+     "• Affiliate clicks: when you click a store button we record the product, store, page, your country (from your settings) and the time. No name, email or IP address is stored with it.\n• Account (only if you create one to sell or message): your name, email and profile photo from Google, your saved items, your listings and photos, and your messages with other users.\n• Reports you send us, and your email if you choose to add it.\n• Preferences kept in your own browser (country, language, theme)."
+    ],
+    [
+     "Why",
+     "To show deals that ship to your country, to run listings and messages, to keep the site safe from spam and fraud, and to know which stores and products are useful to visitors."
+    ],
+    [
+     "Stores and partners",
+     "When you click a store link you leave Bazardino. The store (Amazon, AliExpress, eBay, Temu…) and its affiliate program may use cookies to know you came from Bazardino and to pay us a commission. Their own privacy policies apply on their sites. We use Google Firebase for hosting, accounts and data, Google reCAPTCHA to block bots, and Google Fonts."
+    ],
+    [
+     "We don't sell your data",
+     "We don't sell or rent personal information, and we don't show third-party ads that track you."
+    ],
+    [
+     "Your choices and rights",
+     "You can delete your listings and messages, and ask us to delete your account and data at contact@bazardino.com. Depending on where you live (for example the EU, UK or California) you may have rights to access, correct, delete or export your data and to object to its use. We answer within 30 days."
+    ],
+    [
+     "Keeping data",
+     "Click records are kept up to 24 months. Account data is kept until you delete your account. Reports are deleted once handled."
+    ],
+    [
+     "Children",
+     "Bazardino is not meant for children under 13, and we don't knowingly collect their data."
+    ],
+    [
+     "Changes",
+     "If we change this policy we will update the date above."
+    ]
+   ],
+   "updated": "Last updated: December 20, 2026"
+  },
+  "fr": {
+   "title": "Politique de confidentialité",
+   "h1": "Politique de confidentialité",
+   "desc": "Ce que Bazardino collecte, pourquoi, et vos choix.",
+   "body": [
+    [
+     "Qui sommes-nous",
+     "Bazardino (bazardino.com) est un site de bons plans basé en Californie, aux États-Unis. Contact : contact@bazardino.com."
+    ],
+    [
+     "Ce que nous collectons",
+     "• Clics vers les boutiques : quand vous cliquez sur un bouton de boutique, nous enregistrons le produit, la boutique, la page, votre pays (selon vos réglages) et l'heure. Aucun nom, e-mail ni adresse IP n'y est associé.\n• Compte (seulement si vous en créez un pour vendre ou écrire) : votre nom, e-mail et photo de profil Google, vos favoris, vos annonces et photos, et vos messages avec d'autres utilisateurs.\n• Les signalements que vous nous envoyez, et votre e-mail si vous choisissez de l'ajouter.\n• Des préférences gardées dans votre navigateur (pays, langue, thème)."
+    ],
+    [
+     "Pourquoi",
+     "Pour afficher des offres livrées dans votre pays, faire fonctionner les annonces et la messagerie, protéger le site du spam et de la fraude, et savoir quelles boutiques et quels produits sont utiles."
+    ],
+    [
+     "Boutiques et partenaires",
+     "Quand vous cliquez sur un lien de boutique, vous quittez Bazardino. La boutique (Amazon, AliExpress, eBay, Temu…) et son programme d'affiliation peuvent utiliser des cookies pour savoir que vous venez de Bazardino et nous verser une commission. Leurs propres politiques s'appliquent sur leurs sites. Nous utilisons Google Firebase (hébergement, comptes, données), Google reCAPTCHA (anti-robots) et Google Fonts."
+    ],
+    [
+     "Nous ne vendons pas vos données",
+     "Nous ne vendons ni ne louons de données personnelles, et n'affichons pas de publicités tierces qui vous suivent."
+    ],
+    [
+     "Vos choix et vos droits",
+     "Vous pouvez supprimer vos annonces et messages, et nous demander de supprimer votre compte et vos données à contact@bazardino.com. Selon votre lieu de résidence (UE, Royaume-Uni, Californie…), vous pouvez avoir le droit d'accéder à vos données, de les corriger, de les supprimer, de les exporter et de vous opposer à leur utilisation. Nous répondons sous 30 jours."
+    ],
+    [
+     "Conservation",
+     "Les clics sont conservés jusqu'à 24 mois. Les données de compte jusqu'à la suppression du compte. Les signalements sont supprimés une fois traités."
+    ],
+    [
+     "Enfants",
+     "Bazardino n'est pas destiné aux enfants de moins de 13 ans et nous ne collectons pas sciemment leurs données."
+    ],
+    [
+     "Modifications",
+     "Si nous modifions cette politique, nous mettrons à jour la date ci-dessus."
+    ]
+   ],
+   "updated": "Dernière mise à jour : 20 décembre 2026"
+  },
+  "ar": {
+   "title": "سياسة الخصوصية",
+   "h1": "سياسة الخصوصية",
+   "desc": "ما يجمعه بازاردينو ولماذا، وخياراتك.",
+   "body": [
+    [
+     "من نحن",
+     "بازاردينو (bazardino.com) موقع عروض مقره كاليفورنيا، الولايات المتحدة. للتواصل: contact@bazardino.com."
+    ],
+    [
+     "ما نجمعه",
+     "• النقرات على المتاجر: عند النقر على زر متجر نسجل المنتج والمتجر والصفحة وبلدك (من إعداداتك) والوقت، دون اسم أو بريد إلكتروني أو عنوان IP.\n• الحساب (فقط إن أنشأته للبيع أو المراسلة): اسمك وبريدك وصورتك من Google، والعناصر المحفوظة، وإعلاناتك وصورها، ورسائلك مع المستخدمين.\n• البلاغات التي ترسلها، وبريدك إن اخترت إضافته.\n• تفضيلات محفوظة في متصفحك (البلد واللغة والمظهر)."
+    ],
+    [
+     "لماذا",
+     "لعرض عروض تُشحن إلى بلدك، وتشغيل الإعلانات والرسائل، وحماية الموقع من الرسائل المزعجة والاحتيال، ومعرفة المتاجر والمنتجات المفيدة للزوار."
+    ],
+    [
+     "المتاجر والشركاء",
+     "عند النقر على رابط متجر تغادر بازاردينو. قد يستخدم المتجر (أمازون، علي إكسبريس، إيباي، تيمو…) وبرنامج التسويق بالعمولة الخاص به ملفات تعريف الارتباط لمعرفة أنك جئت من بازاردينو ودفع عمولة لنا، وتنطبق سياساتهم على مواقعهم. نستخدم Google Firebase للاستضافة والحسابات والبيانات، وGoogle reCAPTCHA لصد الروبوتات، وGoogle Fonts."
+    ],
+    [
+     "لا نبيع بياناتك",
+     "لا نبيع البيانات الشخصية ولا نؤجرها، ولا نعرض إعلانات طرف ثالث تتتبعك."
+    ],
+    [
+     "خياراتك وحقوقك",
+     "يمكنك حذف إعلاناتك ورسائلك، وطلب حذف حسابك وبياناتك عبر contact@bazardino.com. بحسب مكان إقامتك قد يحق لك الاطلاع على بياناتك وتصحيحها وحذفها وتصديرها والاعتراض على استخدامها. نرد خلال 30 يومًا."
+    ],
+    [
+     "مدة الحفظ",
+     "تُحفظ سجلات النقر حتى 24 شهرًا، وبيانات الحساب حتى حذفه، وتُحذف البلاغات بعد معالجتها."
+    ],
+    [
+     "الأطفال",
+     "بازاردينو غير موجه للأطفال دون 13 عامًا، ولا نجمع بياناتهم عن قصد."
+    ],
+    [
+     "التغييرات",
+     "إذا غيّرنا هذه السياسة سنحدّث التاريخ أعلاه."
+    ]
+   ],
+   "updated": "آخر تحديث: 20 ديسمبر 2026"
+  }
+ },
+ "terms": {
+  "en": {
+   "title": "Terms of Use",
+   "h1": "Terms of Use",
+   "desc": "The rules for using Bazardino.",
+   "body": [
+    [
+     "Using Bazardino",
+     "By using bazardino.com you agree to these terms. If you don't agree, please don't use the site."
+    ],
+    [
+     "What Bazardino is",
+     "Bazardino is a deal-hunting service: we search stores for good deals and link to them. We don't make, sell, stock, ship, inspect or guarantee any product, and we are not the seller of anything shown on the site. Each product is sold by the store or seller that offers it, and they alone are responsible for it: its quality, safety, description, price, delivery, warranty and returns."
+    ],
+    [
+     "Deals and prices",
+     "Bazardino shows products and deals from other stores. Prices, discounts, stock and delivery can change at any time and the store's website is always right. Product descriptions are written with the help of AI: check the details on the store before you buy."
+    ],
+    [
+     "Buying from stores",
+     "When you buy through a store link, your contract is with that store. Payment, delivery, warranty, returns and refunds are the store's responsibility and follow its terms."
+    ],
+    [
+     "Affiliate links",
+     "Many links on Bazardino are affiliate links. We may earn a commission when you buy, at no extra cost to you. As an Amazon Associate, Bazardino earns from qualifying purchases."
+    ],
+    [
+     "Listings by users",
+     "Sellers are responsible for their listings and must own what they sell. No illegal, dangerous, counterfeit, adult or stolen items, no weapons or drugs, and no misleading content. Bazardino is not a party to sales between users and does not handle payments between them: meet safely, check the item, and never pay in advance to someone you don't trust. We may remove any listing or account that breaks these rules."
+    ],
+    [
+     "Your account",
+     "Keep your account secure. Don't harass other users, send spam, or try to break or abuse the site."
+    ],
+    [
+     "Liability",
+     "Bazardino is provided \"as is\". To the extent the law allows, we are not responsible for products bought from stores or other users, or for losses from using the site."
+    ],
+    [
+     "Changes and law",
+     "We may update these terms; the date above shows the latest version. These terms are governed by the laws of the State of California, USA. Questions: contact@bazardino.com."
+    ]
+   ],
+   "updated": "Last updated: December 20, 2026"
+  },
+  "fr": {
+   "title": "Conditions d'utilisation",
+   "h1": "Conditions d'utilisation",
+   "desc": "Les règles d'utilisation de Bazardino.",
+   "body": [
+    [
+     "Utiliser Bazardino",
+     "En utilisant bazardino.com, vous acceptez ces conditions. Si vous ne les acceptez pas, n'utilisez pas le site."
+    ],
+    [
+     "Ce qu'est Bazardino",
+     "Bazardino est un service de chasse aux bonnes affaires : nous cherchons les bonnes offres dans les boutiques et y renvoyons. Nous ne fabriquons, ne vendons, ne stockons, n'expédions, n'inspectons et ne garantissons aucun produit, et nous ne sommes le vendeur d'aucun article présenté sur le site. Chaque produit est vendu par la boutique ou le vendeur qui le propose, seul responsable de sa qualité, sa sécurité, sa description, son prix, sa livraison, sa garantie et ses retours."
+    ],
+    [
+     "Offres et prix",
+     "Bazardino présente des produits et offres d'autres boutiques. Les prix, remises, stocks et délais peuvent changer à tout moment et le site de la boutique fait foi. Les descriptions sont rédigées avec l'aide de l'IA : vérifiez les détails sur la boutique avant d'acheter."
+    ],
+    [
+     "Acheter auprès des boutiques",
+     "Quand vous achetez via un lien de boutique, votre contrat est conclu avec cette boutique. Paiement, livraison, garantie, retours et remboursements relèvent de la boutique et de ses conditions."
+    ],
+    [
+     "Liens affiliés",
+     "De nombreux liens sur Bazardino sont des liens affiliés. Nous pouvons percevoir une commission sur vos achats, sans surcoût pour vous. En tant que Partenaire Amazon, Bazardino réalise un bénéfice sur les achats remplissant les conditions requises."
+    ],
+    [
+     "Annonces des utilisateurs",
+     "Les vendeurs sont responsables de leurs annonces et doivent posséder ce qu'ils vendent. Interdits : articles illégaux, dangereux, contrefaits, pour adultes ou volés, armes, drogues et contenus trompeurs. Bazardino n'est pas partie aux ventes entre utilisateurs et ne gère pas leurs paiements : rencontrez-vous en sécurité, vérifiez l'article et ne payez jamais d'avance une personne en qui vous n'avez pas confiance. Nous pouvons retirer toute annonce ou tout compte qui enfreint ces règles."
+    ],
+    [
+     "Votre compte",
+     "Protégez votre compte. N'harcelez pas les autres utilisateurs, n'envoyez pas de spam et n'essayez pas de détourner le site."
+    ],
+    [
+     "Responsabilité",
+     "Bazardino est fourni « en l'état ». Dans la limite permise par la loi, nous ne sommes pas responsables des produits achetés auprès des boutiques ou d'autres utilisateurs, ni des pertes liées à l'utilisation du site."
+    ],
+    [
+     "Modifications et droit applicable",
+     "Nous pouvons mettre à jour ces conditions ; la date ci-dessus indique la dernière version. Elles sont régies par le droit de l'État de Californie (États-Unis), sans préjudice des droits que vous accorde la loi de votre pays. Questions : contact@bazardino.com."
+    ]
+   ],
+   "updated": "Dernière mise à jour : 20 décembre 2026"
+  },
+  "ar": {
+   "title": "شروط الاستخدام",
+   "h1": "شروط الاستخدام",
+   "desc": "قواعد استخدام بازاردينو.",
+   "body": [
+    [
+     "استخدام بازاردينو",
+     "باستخدامك bazardino.com فإنك توافق على هذه الشروط. إن لم توافق فيرجى عدم استخدام الموقع."
+    ],
+    [
+     "ما هو بازاردينو",
+     "بازاردينو خدمة للبحث عن أفضل العروض: نبحث في المتاجر عن العروض الجيدة ونضع روابطها. لا نصنع أي منتج ولا نبيعه ولا نخزّنه ولا نشحنه ولا نفحصه ولا نضمنه، ولسنا البائع لأي شيء معروض على الموقع. يبيع كل منتج المتجرُ أو البائع الذي يعرضه، وهو وحده المسؤول عنه: جودته وسلامته ووصفه وسعره وتوصيله وضمانه وإرجاعه."
+    ],
+    [
+     "العروض والأسعار",
+     "يعرض بازاردينو منتجات وعروضًا من متاجر أخرى. قد تتغير الأسعار والخصومات والمخزون والتوصيل في أي وقت، والمعتمد هو موقع المتجر. تُكتب أوصاف المنتجات بمساعدة الذكاء الاصطناعي، فتحقّق من التفاصيل في المتجر قبل الشراء."
+    ],
+    [
+     "الشراء من المتاجر",
+     "عند الشراء عبر رابط متجر يكون تعاقدك مع ذلك المتجر. الدفع والتوصيل والضمان والإرجاع والاسترداد مسؤولية المتجر وفق شروطه."
+    ],
+    [
+     "روابط العمولة",
+     "كثير من الروابط في بازاردينو روابط عمولة، وقد نحصل على عمولة عند شرائك دون أي تكلفة إضافية عليك. بصفته شريكًا في برنامج أمازون، يربح بازاردينو من المشتريات المؤهلة."
+    ],
+    [
+     "إعلانات المستخدمين",
+     "البائعون مسؤولون عن إعلاناتهم ويجب أن يملكوا ما يبيعونه. يُمنع بيع المواد غير القانونية أو الخطرة أو المقلدة أو للبالغين أو المسروقة أو الأسلحة أو المخدرات أو المحتوى المضلل. بازاردينو ليس طرفًا في البيع بين المستخدمين ولا يتولى الدفع بينهم: التقوا بأمان، وافحصوا الغرض، ولا تدفعوا مقدمًا لمن لا تثقون به. يحق لنا حذف أي إعلان أو حساب يخالف هذه القواعد."
+    ],
+    [
+     "حسابك",
+     "حافظ على أمان حسابك. لا تضايق المستخدمين الآخرين ولا ترسل رسائل مزعجة ولا تحاول إساءة استخدام الموقع."
+    ],
+    [
+     "المسؤولية",
+     "يُقدَّم بازاردينو «كما هو». في حدود ما يسمح به القانون، لسنا مسؤولين عن المنتجات المشتراة من المتاجر أو من مستخدمين آخرين، ولا عن الخسائر الناتجة عن استخدام الموقع."
+    ],
+    [
+     "التغييرات والقانون",
+     "قد نحدّث هذه الشروط، ويشير التاريخ أعلاه إلى أحدث نسخة. تخضع هذه الشروط لقوانين ولاية كاليفورنيا بالولايات المتحدة. للأسئلة: contact@bazardino.com."
+    ]
+   ],
+   "updated": "آخر تحديث: 20 ديسمبر 2026"
+  }
+ }
+}
