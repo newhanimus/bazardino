@@ -119,7 +119,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
     <div class="kpi"><b id="kPending">0</b><span>live listings</span></div>
     <div class="kpi"><b id="kAll">$0</b><span>earned all time</span></div>
     <div class="kpi"><b id="kSpent">$0</b><span>spent this month</span></div>
-    <div class="kpi"><b id="kProfit">$0</b><span>profit this month</span></div>
+    <div class="kpi"><b id="kProfit" style="color:#ffe14d">$0</b><span>profit this month</span></div>
    </div>
   </div>
  </div>
@@ -476,7 +476,7 @@ async function paintCosts() {
   $("cMonth").textContent = money(month); $("cFixed").textContent = money(fixed); $("cAll").textContent = money(all);
   const earned = parseFloat(String($("mReal").textContent).replace(/[^0-9.]/g, "")) || 0;
   const profit = earned - month;
-  for (const id of ["cProfit", "kProfit"]) { $(id).textContent = (profit < 0 ? "-" : "") + money(Math.abs(profit)); $(id).style.color = profit < 0 ? "#e5484d" : ""; }
+  for (const id of ["cProfit", "kProfit"]) { $(id).textContent = (profit < 0 ? "-" : "") + money(Math.abs(profit)); $(id).style.color = id === "kProfit" ? "#ffe14d" : profit < 0 ? "#e5484d" : ""; }
   $("kSpent").textContent = money(month);
 }
 
