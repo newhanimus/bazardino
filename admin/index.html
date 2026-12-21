@@ -79,6 +79,17 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 .gate img{width:180px;height:auto}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:12px;font-weight:700;display:none;z-index:9}
 </style>
+<style>
+.mailbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.mailbar .on{background:#1a1a1a;color:#fff}
+.mailwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px;min-height:380px}
+.maillist{border:1px solid #0002;border-radius:12px;overflow:auto;max-height:520px}
+.mitem{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;text-align:left;padding:10px 12px;border:0;border-bottom:1px solid #0001;background:none;cursor:pointer;font:inherit;color:inherit}
+.mitem:hover,.mitem.on{background:#f5b83d22}.mitem.unread .mfrom,.mitem.unread .msubj{font-weight:800}
+.mfrom{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mtime{font-size:.8rem;opacity:.7}.msubj,.msum{grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.msum{font-size:.85rem;opacity:.7}
+.mailpane{border:1px solid #0002;border-radius:12px;padding:14px;min-width:0}.mailpane iframe{width:100%;min-height:360px;border:0;background:#fff;border-radius:8px}
+.mailpane form{display:grid;gap:8px}.mailpane input,.mailpane textarea,.mailpane select{font:inherit;padding:8px;border-radius:8px;border:1px solid #0003}
+@media(max-width:760px){.mailwrap{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <header>
@@ -131,6 +142,10 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
   <section class="card"><h2>Top products</h2><div id="topP"></div></section>
   <section class="card"><h2>Top countries</h2><div id="topC"></div></section>
 
+  <section class="card wide" id="mailCard">
+   <h2>✉️ Inbox <span class="note" id="mailAddr">contact@bazardino.com</span></h2>
+   <div id="mailBox"><p class="mute">Loading…</p></div>
+  </section>
   <section class="card wide" id="repCard">
    <h2>🚩 Reports from visitors <span class="note" id="repCount"></span></h2>
    <div id="repList"><p class="mute">No reports.</p></div>
@@ -263,6 +278,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
 import { getFirestore, doc, getDoc, setDoc, addDoc, deleteDoc, collection, query, where, orderBy, limit, getDocs, Timestamp, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const $ = (id) => document.getElementById(id);
@@ -309,7 +325,7 @@ async function load() {
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
   paintClicks(clicks);
-  await paintEarnings(clicks); paintCosts(); paintReports();
+  await paintEarnings(clicks); paintCosts(); paintReports(); mailInit();
   paintPending();
   fetch("/data/autopilot.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((a) => {
     $("lastRun").textContent = a && a.lastRun ? `Last autopilot run: ${a.lastRun}. Added: ${(a.added || []).join(", ") || "nothing new"}.` : "The autopilot hasn't run yet. Its first run is next Monday.";
@@ -340,6 +356,81 @@ function paintClicks(clicks) {
 
 
 
+
+// ---------- Inbox: contact@bazardino.com through the Zoho Mail API (server function zohoMail) ----------
+const fns = getFunctions(app, "us-central1"), zoho = httpsCallable(fns, "zohoMail");
+const MAIL = { folder: "inbox", list: null, account: null, open: null, content: "", compose: null, unread: 0, connected: null, error: "" };
+const mTime = (ms) => { if (!ms) return ""; const d = new Date(ms), n = new Date(); return d.toDateString() === n.toDateString() ? d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : d.toLocaleDateString([], { day: "numeric", month: "short" }); };
+const mName = (s) => String(s || "").replace(/<[^>]*>/g, "").replace(/"/g, "").trim() || s;
+const mAddr = (s) => (String(s || "").match(/[^\s<>",;]+@[^\s<>",;]+/) || [""])[0];
+const fnErr = (e) => String((e && (e.message || e.code)) || e).replace(/^.*?zoho:/, "zoho:");
+async function mailInit() {
+  try { MAIL.connected = (await zoho({ action: "status" })).data.connected; }
+  catch (e) { MAIL.connected = null; MAIL.error = e.code === "functions/not-found" || e.code === "functions/internal" ? "not-deployed" : fnErr(e); }
+  paintMail(); if (MAIL.connected) mailLoad();
+}
+async function mailLoad() {
+  MAIL.error = ""; $("mailBox").querySelector(".maillist") && ($("mailBox").querySelector(".maillist").style.opacity = .5);
+  try { const r = (await zoho({ action: "list", folder: MAIL.folder })).data; Object.assign(MAIL, { list: r.messages, account: r.account, unread: r.unread }); }
+  catch (e) { MAIL.error = fnErr(e); }
+  paintMail();
+}
+function paintMail() {
+  const box = $("mailBox");
+  if (MAIL.connected === null) { box.innerHTML = MAIL.error === "not-deployed" ? `<p class="mute">The inbox server isn't running yet. It needs the Firebase <b>Blaze</b> plan; once it's on, it starts automatically.</p>` : `<p class="mute">${MAIL.error ? "Couldn't reach the inbox: " + esc(MAIL.error) : "Loading…"}</p>`; return; }
+  if (!MAIL.connected) {
+    box.innerHTML = `<p>Connect contact@bazardino.com once, and you can read and answer your email here.</p>
+     <ol class="note" style="line-height:1.7"><li>Open <a href="https://api-console.zoho.com/" target="_blank" rel="noopener">api-console.zoho.com</a>, signed in as contact@bazardino.com, and choose <b>Self Client</b> → Create.</li>
+     <li>Copy the <b>Client ID</b> and <b>Client Secret</b> into the boxes below.</li>
+     <li>In <b>Generate Code</b>, paste this scope: <code>ZohoMail.messages.ALL,ZohoMail.folders.READ,ZohoMail.accounts.READ</code>, pick 10 minutes, describe it "Bazardino dashboard", and press Create.</li>
+     <li>Copy the code into the last box and press Connect within 10 minutes.</li></ol>
+     <form id="zohoForm" class="form" style="display:grid;gap:8px;max-width:520px">
+      <select name="dc" aria-label="Zoho region"><option value="com">zoho.com (US / worldwide)</option><option value="eu">zoho.eu</option><option value="in">zoho.in</option><option value="com.au">zoho.com.au</option></select>
+      <input name="clientId" placeholder="Client ID" autocomplete="off" required><input name="clientSecret" type="password" placeholder="Client Secret" autocomplete="off" required>
+      <input name="code" placeholder="Code (1000.…)" autocomplete="off" required><button class="primary" type="submit">Connect</button></form>`;
+    $("zohoForm").onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); const b = e.target.querySelector("button"); b.disabled = true;
+      try { await zoho({ action: "connect", ...d }); toast("Inbox connected"); MAIL.connected = true; mailLoad(); } catch (er) { toast("Couldn't connect: " + fnErr(er)); b.disabled = false; } };
+    return;
+  }
+  const addrs = (MAIL.account && MAIL.account.addresses) || ["contact@bazardino.com"];
+  if (MAIL.account) $("mailAddr").textContent = addrs.join(" · ");
+  const list = MAIL.list || [];
+  const items = MAIL.error ? `<p class="mute" style="padding:12px">Couldn't load email: ${esc(MAIL.error)}</p>` : !MAIL.list ? `<p class="mute" style="padding:12px">Loading…</p>` : list.length ? list.map((m) => `<button type="button" class="mitem ${m.unread ? "unread" : ""} ${MAIL.open && MAIL.open.messageId === m.messageId ? "on" : ""}" data-mid="${esc(m.messageId)}"><span class="mfrom">${esc(MAIL.folder === "sent" ? mName(m.to) : mName(m.sender || m.from))}</span><span class="mtime">${esc(mTime(m.time))}</span><span class="msubj">${m.attachments ? "📎 " : ""}${esc(m.subject || "(no subject)")}</span><span class="msum">${esc(m.summary)}</span></button>`).join("") : `<p class="mute" style="padding:12px">No emails yet.</p>`;
+  let pane = `<p class="mute">Pick an email to read it.</p>`;
+  if (MAIL.compose) {
+    const c = MAIL.compose;
+    pane = `<form id="mailForm"><b>${c.replyTo ? "Reply" : "New email"}</b>
+      <select name="fromAddress" aria-label="From">${addrs.map((a) => `<option ${a === c.from ? "selected" : ""}>${esc(a)}</option>`).join("")}</select>
+      <input name="toAddress" placeholder="To: name@example.com" value="${esc(c.to || "")}" required><input name="subject" placeholder="Subject" value="${esc(c.subject || "")}" required>
+      <textarea name="content" rows="12" required>${esc(c.content || "")}</textarea>
+      <div style="display:flex;gap:8px"><button class="primary" type="submit">Send</button><button type="button" id="mailCancel">Cancel</button></div></form>`;
+  } else if (MAIL.open) {
+    const m = MAIL.open;
+    pane = `<h3 style="margin:0 0 4px">${esc(m.subject || "(no subject)")}</h3><p class="note">${esc(m.sender || m.from)} &lt;${esc(mAddr(m.from))}&gt; · ${esc(new Date(m.time).toLocaleString())}<br>To: ${esc(m.to)}</p>
+      <p><button type="button" class="primary" id="mailReply">↩ Reply</button></p>${MAIL.content === null ? `<p class="mute">Loading…</p>` : `<iframe sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="Email"></iframe>`}`;
+  }
+  box.innerHTML = `<div class="mailbar"><button type="button" data-folder="inbox" class="${MAIL.folder === "inbox" ? "on" : ""}">Inbox${MAIL.unread ? ` (${MAIL.unread})` : ""}</button><button type="button" data-folder="sent" class="${MAIL.folder === "sent" ? "on" : ""}">Sent</button><button type="button" id="mailRefresh">↻ Refresh</button><button type="button" class="primary" id="mailNew">+ New email</button></div><div class="mailwrap"><div class="maillist">${items}</div><div class="mailpane">${pane}</div></div>`;
+  box.querySelectorAll("[data-folder]").forEach((b) => b.onclick = () => { MAIL.folder = b.dataset.folder; MAIL.open = null; MAIL.compose = null; MAIL.list = null; paintMail(); mailLoad(); });
+  $("mailRefresh").onclick = mailLoad;
+  $("mailNew").onclick = () => { MAIL.compose = { from: addrs[0] }; MAIL.open = null; paintMail(); };
+  box.querySelectorAll("[data-mid]").forEach((b) => b.onclick = async () => {
+    const m = list.find((x) => x.messageId === b.dataset.mid); if (!m) return;
+    MAIL.open = m; MAIL.compose = null; MAIL.content = null; paintMail();
+    try { MAIL.content = (await zoho({ action: "get", folderId: m.folderId, messageId: m.messageId })).data.content; if (m.unread) { m.unread = false; MAIL.unread = Math.max(0, MAIL.unread - 1); } }
+    catch (e) { MAIL.content = `<p>Couldn't open this email (${esc(fnErr(e))}).</p>`; }
+    if (MAIL.open === m) paintMail();
+  });
+  const fr = box.querySelector("iframe");
+  if (fr && MAIL.content != null) fr.srcdoc = `<!doctype html><meta charset="utf-8"><base target="_blank"><style>body{font:15px/1.5 system-ui,sans-serif;color:#17202a;margin:12px;word-wrap:break-word}img{max-width:100%;height:auto}</style>${MAIL.content}`;
+  const rp = $("mailReply");
+  if (rp) rp.onclick = () => { const m = MAIL.open, mine = addrs.find((a) => String(m.to).toLowerCase().includes(a.toLowerCase())) || addrs[0];
+    MAIL.compose = { replyTo: m.messageId, from: mine, to: mAddr(m.from), subject: /^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`, content: `\n\n— ${new Date(m.time).toLocaleString()}, ${mName(m.sender || m.from)}:\n> ${String(m.summary || "").replace(/\n/g, "\n> ")}` }; paintMail();
+    const ta = box.querySelector("textarea"); if (ta) { ta.focus(); ta.setSelectionRange(0, 0); } };
+  const cc = $("mailCancel"); if (cc) cc.onclick = () => { MAIL.compose = null; paintMail(); };
+  const f = $("mailForm");
+  if (f) f.onsubmit = async (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)), b = f.querySelector("[type=submit]"); b.disabled = true;
+    try { await zoho({ action: "send", replyTo: MAIL.compose.replyTo || "", ...d }); toast("Email sent"); MAIL.compose = null; paintMail(); } catch (er) { toast("Not sent: " + fnErr(er)); b.disabled = false; } };
+}
 // ---------- Reports sent with the site's "Report a listing" form ----------
 const REASON = { scam: "Scam or fraud", fake: "Fake product", price: "Wrong price / broken link", content: "Offensive or illegal", other: "Other" };
 async function paintReports() {
