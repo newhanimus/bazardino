@@ -102,6 +102,18 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 .mailpane{border:1px solid #0002;border-radius:12px;padding:14px;min-width:0}.mailpane iframe{width:100%;min-height:360px;border:0;background:#fff;border-radius:8px}
 .mailpane form{display:grid;gap:8px}.mailpane input,.mailpane textarea,.mailpane select{font:inherit;padding:8px;border-radius:8px;border:1px solid #0003}
 @media(max-width:760px){.mailwrap{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;margin:18px 0}
+.tabs button[aria-selected=true]{background:var(--brand);color:#fff}
+.meter{height:22px;border-radius:999px;background:var(--bg2);overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;background:var(--gold)}
+.stats{display:flex;gap:12px 26px;flex-wrap:wrap;margin-top:14px}.stats b{display:block;font-size:1.5rem}
+.idea{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.idea:last-child{border:0}.idea p{margin:4px 0 0}
+.idea .side{text-align:right}.idea .side b{font-size:1.3rem}
+.idea .act{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.idea .act input{width:110px}
+.idea.drop{opacity:.7}
+@media(max-width:600px){.idea{grid-template-columns:minmax(0,1fr)}.idea .side{text-align:left}}
 </style>
 </head>
 <body>
@@ -134,7 +146,37 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 </section>
 
 <main class="wrap" id="app" hidden>
- <div class="grid">
+ <div class="tabs" role="tablist" aria-label="Dashboard sections">
+  <button type="button" role="tab" id="tabMain" aria-controls="paneMain" aria-selected="true">Dashboard</button>
+  <button type="button" role="tab" id="tabLab" aria-controls="paneLab" aria-selected="false">💵 Money Lab</button>
+ </div>
+ <div class="grid" id="paneLab" role="tabpanel" aria-labelledby="tabLab" hidden>
+  <section class="card wide">
+   <h2>The next sale</h2>
+   <p id="labUnit" style="margin:0"></p>
+   <div class="meter"><i id="labBar" style="width:0"></i></div>
+   <p class="note" id="labNext" style="margin:0"></p>
+   <div class="stats">
+    <div><span class="note">Clicks, 30 days</span><b id="labClicks">0</b></div>
+    <div><span class="note">Expected sales (estimate)</span><b id="labSales">0</b></div>
+    <div><span class="note">Real orders, 30 days</span><b id="labOrders">0</b></div>
+    <div><span class="note">Autopilot</span><b id="labAuto" style="font-size:1rem"></b></div>
+   </div>
+   <p class="note">The estimate uses the buy rate, average order and commission you set on the Dashboard tab. Real orders come from your store accounts.</p>
+  </section>
+  <section class="card wide">
+   <h2>Ideas</h2>
+   <p class="note">Money you add here counts in your real earnings. Drop an idea if it has run 60 days and earned nothing.</p>
+   <div id="labList"><p class="mute">Loading…</p></div>
+   <form class="form" id="labForm">
+    <input id="labName" maxlength="60" placeholder="New idea" required aria-label="Idea name">
+    <input id="labPay" maxlength="60" placeholder="Pays (example: $1 per order)" aria-label="What it pays">
+    <input id="labWhy" maxlength="240" placeholder="How it makes money" aria-label="How it makes money" style="flex-basis:100%">
+    <button class="primary" type="submit">Add idea</button>
+   </form>
+  </section>
+ </div>
+ <div class="grid" id="paneMain" role="tabpanel" aria-labelledby="tabMain">
   <section class="card wide" id="allEarn">
    <h2>💰 All my earnings <span class="note" id="aeUpd"></span></h2>
    <div class="kpis" style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px">
@@ -338,7 +380,8 @@ async function load() {
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
   paintClicks(clicks);
-  await paintEarnings(clicks); paintCosts(); paintReports(); mailInit();
+  labClicks = snap ? clicks.length : null;
+  await paintEarnings(clicks); loadLab(); paintCosts(); paintReports(); mailInit();
   paintPending();
   fetch("/data/autopilot.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((a) => {
     $("lastRun").textContent = a && a.lastRun ? `Last autopilot run: ${a.lastRun}. Added: ${(a.added || []).join(", ") || "nothing new"}.` : "The autopilot hasn't run yet. Its first run is next Monday.";
@@ -544,6 +587,90 @@ $("earnForm").onsubmit = async (e) => {
   await addDoc(collection(db, "earnings"), { month: $("eMonth").value, source: $("eSrc").value, amount: Math.round(parseFloat($("eAmt").value) * 100) / 100, at: serverTimestamp() }).catch((er) => toast("Couldn't save: " + er.code));
   $("eAmt").value = ""; toast("Saved"); paintEarnings();
 };
+
+// ---------- Money Lab: small money ideas, their status and what each really earned ----------
+// Saved in earnings/_lab, which only the owner can read (settings/* is public). paintEarnings skips ids starting with "_".
+const LAB_SEED = [
+  { id: "affiliate", name: "Affiliate sales on Bazardino", pays: "", status: "running", auto: true, why: "The autopilot posts products and deals. Visitors click, some buy, the store pays you." },
+  { id: "boost", name: "Boost a listing for $1", pays: "$1 per boost, before card fees", status: "idea", why: "A seller pays $1 to keep a listing at the top for 7 days. Needs a payment link, a server function and active sellers." },
+  { id: "alerts", name: "Price-drop alerts", pays: "Same as a sale", status: "idea", why: "Visitors save a product and get an email when the price drops, so they come back and buy. Needs an email sender and sign-up consent." },
+  { id: "apify", name: "Pay-per-use tools on Apify", pays: "Usually under 1 cent per result", status: "idea", why: "People pay each time they run your tool. Only worth it for a tool few others offer: email and domain checkers already have about 19 copies." },
+  { id: "x402", name: "Selling an API to AI agents", pays: "About 1 cent per call", status: "dropped", why: "Dropped: one November 2026 count put the typical seller at 21 cents for the month." },
+  { id: "tasks", name: "Bots doing surveys or microtasks", pays: "Nothing", status: "dropped", why: "Dropped: these sites pay for human answers. Bots get the account closed and the money kept." },
+  { id: "trading", name: "Trading bots", pays: "Can lose money", status: "dropped", why: "Dropped: it risks your own money, and most small bots lose or break even." }
+];
+const LAB_ST = [["running", "Running"], ["building", "Building"], ["idea", "Idea"], ["dropped", "Dropped"]];
+const AFF_SRC = ["Amazon Associates", "Temu", "AliExpress", "eBay", "Walmart", "Target", "Awin (Etsy and others)", "CJ", "Rakuten", "TikTok Shop"];
+let lab = null, labClicks = null, labOk = false;
+async function loadLab() {
+  try {
+    const s = await getDoc(doc(db, "earnings", "_lab"));
+    lab = s.exists() ? JSON.parse(s.data().json) : LAB_SEED.map((x) => ({ ...x }));
+    labOk = true;
+  } catch (e) { labOk = false; $("labList").innerHTML = `<p class="mute">Couldn't load your ideas (${esc(e.code || "error")}). Reload to try again.</p>`; }
+  paintLab();
+}
+async function saveLab(msg) {
+  try { await setDoc(doc(db, "earnings", "_lab"), { json: JSON.stringify(lab), updatedAt: serverTimestamp() }); toast(msg || "Saved"); }
+  catch (e) { toast("Couldn't save: " + e.code); }
+  paintLab();
+}
+async function paintLab() {
+  const [snap, live] = await Promise.all([getDocs(collection(db, "earnings")).catch(() => null), getDoc(doc(db, "earnings", "_live")).catch(() => null)]);
+  const P = (live && live.exists() && live.data().platforms) || {};
+  const perSale = settings.aov * settings.rate / 100, need = settings.conv > 0 ? Math.max(1, Math.round(100 / settings.conv)) : 0;
+  $("labUnit").innerHTML = `One sale pays about <b>${esc(money(perSale))}</b>${need ? ` and takes about <b>${need} clicks</b>` : ""}.`;
+  const n = labClicks || 0, into = need ? n % need : 0;
+  $("labBar").style.width = (need ? into / need * 100 : 0) + "%";
+  $("labNext").textContent = labClicks == null ? "Clicks couldn't be loaded." : need ? `About ${need - into} more clicks to the next expected sale.` : "Set a buy rate on the Dashboard tab.";
+  $("labClicks").textContent = labClicks == null ? "–" : n;
+  $("labSales").textContent = labClicks == null ? "–" : (n * settings.conv / 100).toFixed(1);
+  $("labOrders").textContent = live && live.exists() ? Object.values(P).reduce((a, r) => a + num(r.orders30), 0) : "–";
+  $("labAuto").textContent = settings.paused ? "Paused" : `Products ${settings.weeklyProducts ? "on" : "off"} · Deals ${settings.dealsDaily ? "on" : "off"} · Social ${settings.autoSocial ? "on" : "off"}`;
+  if (!labOk) return;
+  const rows = snap ? snap.docs.filter((d) => !d.id.startsWith("_")).map((d) => d.data()) : null;
+  const order = LAB_ST.map((x) => x[0]);
+  $("labList").innerHTML = [...lab].sort((a, b) => order.indexOf(a.status) - order.indexOf(b.status)).map((x) => {
+    const got = rows && rows.filter((r) => (x.auto ? AFF_SRC.includes(r.source) : r.source === x.name)).reduce((a, r) => a + Number(r.amount || 0), 0);
+    const days = x.status === "running" && x.since ? Math.floor((Date.now() - x.since) / 864e5) : null;
+    return `<div class="idea ${x.status === "dropped" ? "drop" : ""}"><div><b>${esc(x.name)}</b><p>${esc(x.why)}</p>${days != null ? `<p class="note">Running for ${days} days${days >= 60 && got === 0 ? ". Nothing earned yet: time to drop it?" : ""}</p>` : ""}</div>
+     <div class="side"><b>${rows ? esc(money(got)) : "–"}</b><div class="note">earned</div><div class="note">${esc(x.auto ? `About ${money(perSale)} per sale` : x.pays)}</div></div>
+     <div class="act"><select data-lst="${esc(x.id)}" aria-label="Status of ${esc(x.name)}">${LAB_ST.map(([k, l]) => `<option value="${k}"${k === x.status ? " selected" : ""}>${l}</option>`).join("")}</select>
+     ${x.auto ? `<span class="note">Add store payouts under Real earnings on the Dashboard tab.</span>` : x.status === "dropped" ? "" : `<input type="number" step="0.01" min="0.01" placeholder="$ earned" aria-label="Money earned by ${esc(x.name)}" data-lamt="${esc(x.id)}"><button type="button" data-ladd="${esc(x.id)}">Add money</button>`}
+     ${x.own ? `<button type="button" data-ldel="${esc(x.id)}">Remove</button>` : ""}</div></div>`;
+  }).join("");
+}
+$("labList").addEventListener("change", (e) => {
+  const t = e.target.closest("[data-lst]"); if (!t) return;
+  const x = lab.find((i) => i.id === t.dataset.lst); x.status = t.value;
+  if (x.status === "running") x.since = Date.now(); else delete x.since;
+  saveLab("Status saved");
+});
+$("labList").addEventListener("click", async (e) => {
+  const a = e.target.closest("[data-ladd]"), d = e.target.closest("[data-ldel]");
+  if (d) { lab = lab.filter((i) => i.id !== d.dataset.ldel); return saveLab("Removed"); }
+  if (!a) return;
+  const x = lab.find((i) => i.id === a.dataset.ladd), v = Math.round(parseFloat(a.parentElement.querySelector("[data-lamt]").value) * 100) / 100;
+  if (!(v > 0)) return toast("Type an amount first");
+  a.disabled = true;
+  try { await addDoc(collection(db, "earnings"), { month: monthKey(new Date()), source: x.name, amount: v, at: serverTimestamp() }); toast("Added to your earnings"); await paintEarnings(); paintLab(); }
+  catch (er) { a.disabled = false; toast("Couldn't save: " + er.code); }
+});
+$("labForm").onsubmit = (e) => {
+  e.preventDefault(); if (!labOk) return toast("Ideas aren't loaded yet");
+  const name = $("labName").value.trim(); if (!name) return;
+  if (lab.some((i) => i.name.toLowerCase() === name.toLowerCase())) return toast("You already have that idea");
+  lab.push({ id: "o" + Date.now().toString(36), name, pays: $("labPay").value.trim(), why: $("labWhy").value.trim(), status: "idea", own: true });
+  $("labForm").reset(); saveLab("Idea added");
+};
+function showTab(on) {
+  $("paneLab").hidden = !on; $("paneMain").hidden = on;
+  $("tabLab").setAttribute("aria-selected", String(on)); $("tabMain").setAttribute("aria-selected", String(!on));
+  history.replaceState(null, "", on ? "#lab" : location.pathname + location.search);
+}
+$("tabMain").onclick = () => showTab(false);
+$("tabLab").onclick = () => { showTab(true); if (lab) paintLab(); };
+if (location.hash === "#lab") showTab(true);
 
 async function paintPending() {
   try {
