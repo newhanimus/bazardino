@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     env:
-      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      HAS_KEY: ${{ secrets.BAZARDINO_KEY_PASSWORD != '' && secrets.BAZARDINO_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,19 +25,18 @@ jobs:
         working-directory: mobile/android
         env: { VERSION_CODE: '${{ github.run_number }}', VERSION_NAME: '1.0.${{ github.run_number }}' }
         run: ./gradlew --no-daemon assembleDebug
-      - name: Signed Play bundle and APK (only when the upload key is in the secrets)
+      - name: Signed Play bundle and APK (only when the key password is in the secrets)
         if: env.HAS_KEY == 'true'
         working-directory: mobile/android
         env:
-          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KP: ${{ secrets.BAZARDINO_KEY_PASSWORD }}
+          KS: ${{ secrets.BAZARDINO_KEYSTORE_BASE64 }}
           VERSION_CODE: '${{ github.run_number }}'
           VERSION_NAME: '1.0.${{ github.run_number }}'
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
-          ANDROID_KEYSTORE="$RUNNER_TEMP/upload.jks" ./gradlew --no-daemon bundleRelease assembleRelease
+          # The upload key is kept only in the repository secrets (BAZARDINO_KEYSTORE_BASE64 + BAZARDINO_KEY_PASSWORD).
+          printf '%s' "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          ANDROID_KEYSTORE="$RUNNER_TEMP/upload.jks" ANDROID_KEYSTORE_PASSWORD="$KP" ANDROID_KEY_ALIAS=bazardino ANDROID_KEY_PASSWORD="$KP" ./gradlew --no-daemon bundleRelease assembleRelease
           rm -f "$RUNNER_TEMP/upload.jks"
       - uses: actions/upload-artifact@v4
         with:
