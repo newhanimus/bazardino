@@ -47,6 +47,16 @@ jobs:
             mobile/android/app/build/outputs/apk/release/*.apk
             mobile/android/app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
+      # Test APK on the "test-apk" branch (replaced each time), easy to open on a phone:
+      # github.com/<repo>/raw/test-apk/Bazardino-test.apk
+      - name: Test APK on the test-apk branch
+        run: |
+          mkdir -p "$RUNNER_TEMP/ta" && cd "$RUNNER_TEMP/ta"
+          cp "$GITHUB_WORKSPACE"/mobile/android/app/build/outputs/apk/debug/app-debug.apk Bazardino-test.apk
+          echo "Build ${{ github.run_number }}" > README.txt
+          git init -q -b test-apk && git add .
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "Test APK ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" test-apk
       # Started by hand: also put the signed bundle on the "play-bundle" branch (replaced each time), so it can be
       # loaded straight into the Play Console without unzipping the artifact.
       - name: Signed bundle on the play-bundle branch
