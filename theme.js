@@ -1,3 +1,9 @@
+/* Bazardino Android app: mark the page so app-only rules apply (no Google button: Google blocks sign-in inside apps). */
+(function () {
+  var app = /BazardinoApp/.test(navigator.userAgent) || !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  if (app) document.documentElement.classList.add("in-app");
+  window.BZ_IS_APP = app;
+})();
 /* Bazardino country themes: colors taken from each country's flag (contrast-checked for white text).
    Runs in <head> before the page paints, and again whenever the visitor picks another country. */
 (() => {

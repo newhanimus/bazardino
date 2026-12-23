@@ -467,3 +467,7 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 }
 
 .mswitch,.mswitch *,.mswitch *::before,.mswitch *::after{transition:none!important}
+
+/* Inside the Android app: Google sign-in is blocked by Google in app web views, so email sign-in only */
+.in-app .gbtn,.in-app .ordiv{display:none!important}
+.in-app body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}

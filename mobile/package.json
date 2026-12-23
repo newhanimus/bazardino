@@ -1,0 +1,20 @@
+{
+  "name": "bazardino-mobile",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Bazardino for Android: the bazardino.com app in a native shell.",
+  "scripts": {
+    "sync": "cap sync",
+    "assets": "capacitor-assets generate --android --iconBackgroundColor '#fff3dc' --iconBackgroundColorDark '#14182a' --splashBackgroundColor '#e8562a' --splashBackgroundColorDark '#14182a'"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/splash-screen": "^8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.1"
+  }
+}

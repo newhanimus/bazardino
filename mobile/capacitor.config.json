@@ -1,0 +1,27 @@
+{
+  "appId": "com.bazardino.app",
+  "appName": "Bazardino",
+  "webDir": "www",
+  "backgroundColor": "#e8562a",
+  "appendUserAgent": "BazardinoApp/1.0",
+  "server": {
+    "url": "https://bazardino.com",
+    "errorPath": "offline.html",
+    "allowNavigation": [
+      "bazardino.com",
+      "www.bazardino.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1100,
+      "launchAutoHide": true,
+      "backgroundColor": "#e8562a",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    }
+  }
+}
