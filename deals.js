@@ -16,7 +16,7 @@
   };
   const t = (k, v) => { let s = (TX[lang()] || TX.en)[k] ?? TX.en[k]; if (v) for (const [a, b] of Object.entries(v)) s = s.split("{" + a + "}").join(b); return s; };
   const ICON = { tech: "📱", home: "🏠", fashion: "👟", beauty: "💄", kids: "🧸", auto: "🚗", sports: "⚽", toys: "🧸", kitchen: "🍳", garden: "🌱", gaming: "🎮", health: "💊", travel: "🧳", pets: "🐾", other: "🛍️" };
-  const STORE_COLOR = { amazon: "#ff9900", walmart: "#0071ce", target: "#cc0000", ebay: "#e53238", aliexpress: "#e62e04", temu: "#fb7701", etsy: "#f1641e", bestbuy: "#0046be", other: "#5b4a3a" };
+  const STORE_COLOR = { amazon: "#ff9900", walmart: "#0071ce", target: "#cc0000", ebay: "#e53238", aliexpress: "#e62e04", temu: "#fb7701", shein: "#222222", etsy: "#f1641e", bestbuy: "#0046be", other: "#5b4a3a" };
   const countryName = () => { try { return new Intl.DisplayNames([lang()], { type: "region" }).of(country()); } catch { return country(); } };
   const day = () => new Date().toISOString().slice(0, 10);
   const fmtDate = (d) => { try { return new Date(d + "T12:00:00").toLocaleDateString(lang(), { day: "numeric", month: "short" }); } catch { return d; } };
@@ -74,6 +74,7 @@
     const PAYS = [];
     if (!["IN", "ID"].includes(country())) PAYS.push({ name: "AliExpress", domain: "aliexpress.com" });
     if (TEMU.has(country())) PAYS.push({ name: "Temu", domain: "temu.com" });
+    if (!["IN", "CN", "DZ"].includes(country())) PAYS.push({ name: "SHEIN", domain: "shein.com" });
     const local = (STORES[country()] || []).filter((x) => /^[a-z0-9.-]+$/.test(x.domain) && !PAYS.some((y) => y.domain === x.domain.replace(/^www\./, "")));
     const payLocal = (x) => !!(window.BZ && window.BZ.affiliate && window.BZ.affiliate(`https://www.${x.domain.replace(/^www\./, "")}/`) !== `https://www.${x.domain.replace(/^www\./, "")}/`);
     const shops = local.filter(payLocal).concat(PAYS, local.filter((x) => !payLocal(x)));

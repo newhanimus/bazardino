@@ -24,7 +24,7 @@
     "allegro.pl": "https://allegro.pl/listing?string={q}", "mediaexpert.pl": "https://www.mediaexpert.pl/search?query[menu_item]=&query[querystring]={q}", "x-kom.pl": "https://www.x-kom.pl/szukaj?q={q}", "empik.com": "https://www.empik.com/szukaj/produkt?q={q}",
     "elgiganten.se": "https://www.elgiganten.se/search?q={q}", "netonnet.se": "https://www.netonnet.se/search?query={q}", "komplett.se": "https://www.komplett.se/search?q={q}", "cdon.se": "https://cdon.se/search?q={q}",
     "trendyol.com": "https://www.trendyol.com/sr?q={q}", "hepsiburada.com": "https://www.hepsiburada.com/ara?q={q}", "n11.com": "https://www.n11.com/arama?q={q}", "teknosa.com": "https://www.teknosa.com/arama/?s={q}",
-    "ouedkniss.com": "https://www.ouedkniss.com/s/1?keywords={q}", aliexpress: "https://www.aliexpress.com/w/wholesale-{h}.html", temu: "https://www.temu.com/search_result.html?search_key={q}",
+    "ouedkniss.com": "https://www.ouedkniss.com/s/1?keywords={q}", aliexpress: "https://www.aliexpress.com/w/wholesale-{h}.html", temu: "https://www.temu.com/search_result.html?search_key={q}", shein: "https://www.shein.com/pdsearch/{q}/",
     jumia: "https://www.{d}/catalog/?q={q}", "avito.ma": "https://www.avito.ma/fr/maroc/{h}", "electroplanet.ma": "https://www.electroplanet.ma/recherche?q={q}",
     "mytek.tn": "https://www.mytek.tn/catalogsearch/result/?q={q}", "tunisianet.com.tn": "https://www.tunisianet.com.tn/recherche?s={q}", "tayara.tn": "https://www.tayara.tn/ads/k/{q}/",
     noon: "https://www.noon.com/{region}/search/?q={q}", "btech.com": "https://btech.com/en/catalogsearch/result/?q={q}", "jarir.com": "https://www.jarir.com/sa-en/catalogsearch/result?search={q}",
@@ -45,7 +45,7 @@
   };
   const NOON = { EG: "egypt-en", SA: "saudi-en", AE: "uae-en" };
   const family = (d) => /(^|\.)amazon\./.test(d) ? "amazon" : /(^|\.)ebay\./.test(d) ? "ebay" : /mercadolibre\./.test(d) ? "mercadolibre" : /^shopee\./.test(d) ? "shopee"
-    : /^jumia\./.test(d) ? "jumia" : /^lazada\./.test(d) ? "lazada" : /^daraz\./.test(d) ? "daraz" : /^zalora\./.test(d) ? "zalora" : d === "noon.com" ? "noon" : d === "aliexpress.com" ? "aliexpress" : d === "temu.com" ? "temu" : d;
+    : /^jumia\./.test(d) ? "jumia" : /^lazada\./.test(d) ? "lazada" : /^daraz\./.test(d) ? "daraz" : /^zalora\./.test(d) ? "zalora" : d === "noon.com" ? "noon" : d === "aliexpress.com" ? "aliexpress" : d === "temu.com" ? "temu" : d === "shein.com" ? "shein" : d;
   let STORES = null;
   const ready = fetch("/data/stores.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})).then((j) => { STORES = j || {}; });
   function link(domain, words, country) {

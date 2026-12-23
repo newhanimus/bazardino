@@ -34,6 +34,7 @@
     if (/(^|\.)ebay\./.test(h) && A.ebayCampid) return addParams(url, { mkcid: "1", mkrid: EBAY_ROT[h] || EBAY_ROT["ebay.com"], siteid: "0", campid: A.ebayCampid, toolid: "10001", mkevt: "1" });
     if (/aliexpress\./.test(h) && A.aliKey) return `https://s.click.aliexpress.com/deep_link.htm?aff_short_key=${encodeURIComponent(A.aliKey)}&dl_target_url=${encodeURIComponent(url)}`;
     if (/(^|\.)temu\.com$/.test(h) && A.temuTemplate) return fill(A.temuTemplate, url);
+    if (/(^|\.)shein\.[a-z.]+$/.test(h) && A.sheinTemplate) return fill(A.sheinTemplate, url);
     for (const m of A.impact || []) if (m.base && hostIs(h, m.domain)) return `${m.base.replace(/\?.*$/, "")}?u=${encodeURIComponent(url)}`;
     if (A.awinPub) for (const m of A.awin || []) if (m.mid && hostIs(h, m.domain)) return `https://www.awin1.com/cread.php?awinmid=${encodeURIComponent(m.mid)}&awinaffid=${encodeURIComponent(A.awinPub)}&ued=${encodeURIComponent(url)}`;
     if (A.rakutenId) for (const m of A.rakuten || []) if (m.mid && hostIs(h, m.domain)) return `https://click.linksynergy.com/deeplink?id=${encodeURIComponent(A.rakutenId)}&mid=${encodeURIComponent(m.mid)}&murl=${encodeURIComponent(url)}`;

@@ -8,6 +8,7 @@
   const country = () => (window.BZ ? window.BZ.country() : "US");
   const AMZ = { US: "amazon.com", CA: "amazon.ca", GB: "amazon.co.uk", IE: "amazon.co.uk", FR: "amazon.fr", LU: "amazon.fr", CH: "amazon.fr", BE: "amazon.fr", DZ: "amazon.fr", MA: "amazon.fr", TN: "amazon.fr", SN: "amazon.fr", CI: "amazon.fr", CM: "amazon.fr", DE: "amazon.de", AT: "amazon.de", ES: "amazon.es", PT: "amazon.es", IT: "amazon.it", NL: "amazon.nl", PL: "amazon.pl", SE: "amazon.se" };
   const EBAY = { US: "ebay.com", CA: "ebay.ca", GB: "ebay.co.uk", IE: "ebay.co.uk", FR: "ebay.fr", BE: "ebay.fr", LU: "ebay.fr", DE: "ebay.de", AT: "ebay.de", CH: "ebay.de", IT: "ebay.it", ES: "ebay.es", AU: "ebay.com.au", NZ: "ebay.com.au" };
+  const NO_SHEIN = new Set(["IN", "CN", "DZ"]); // SHEIN sells almost everywhere else
   const TEMU = new Set("US,CA,MX,BR,CL,CO,GB,IE,FR,BE,NL,LU,CH,DE,AT,ES,PT,IT,PL,SE,SA,AE,QA,KW,JO,JP,KR,SG,MY,PH,AU,NZ,ZA,PK,EG".split(","));
   const NO_AE = new Set(["IN", "ID"]);
   const DL = { "amazon.com": "en", "amazon.ca": "en", "amazon.co.uk": "en", "amazon.fr": "fr", "amazon.de": "de", "amazon.es": "es", "amazon.it": "it", "amazon.nl": "nl", "amazon.pl": "pl", "amazon.se": "sv", "ebay.com": "en", "ebay.ca": "en", "ebay.co.uk": "en", "ebay.com.au": "en", "ebay.fr": "fr", "ebay.de": "de", "ebay.it": "it", "ebay.es": "es" };
@@ -31,6 +32,7 @@
     { id: "aliexpress", name: "AliExpress", where: (c) => (NO_AE.has(c) ? null : "aliexpress.com"), all: () => "https://www.aliexpress.com/", cat: (d, k) => `https://www.aliexpress.com/w/wholesale-${kw(k, "en").replace(/\s+/g, "-")}.html?sortType=total_tranpro_desc` },
     { id: "ebay", name: "eBay", where: (c) => EBAY[c], all: (d) => `https://www.${d}/deals`, cat: (d, k) => `https://www.${d}/sch/i.html?_nkw=${e(kw(k, DL[d]))}&LH_BIN=1&LH_ItemCondition=1000` },
     { id: "temu", name: "Temu", where: (c) => (TEMU.has(c) ? "temu.com" : null), all: () => "https://www.temu.com/", cat: null },
+    { id: "shein", name: "SHEIN", where: (c) => (NO_SHEIN.has(c) ? null : "shein.com"), all: () => "https://www.shein.com/", cat: (d, k) => (["fashion", "beauty", "home", "kids", "sports"].includes(k) ? `https://www.shein.com/pdsearch/${e(kw(k, "en"))}/` : null) },
     { id: "bestbuy", name: "Best Buy", where: (c) => (c === "US" ? "bestbuy.com" : null), all: () => "https://www.bestbuy.com/site/electronics/top-deals/pcmcat1563299784494.c?id=pcmcat1563299784494", cat: (d, k) => (["tech", "home", "kids", "auto", "sports"].includes(k) ? `https://www.bestbuy.com/site/searchpage.jsp?st=${e(kw(k, "en"))}` : null) },
     { id: "walmart", name: "Walmart", where: (c) => (c === "US" ? "walmart.com" : null), all: () => "https://www.walmart.com/shop/deals", cat: (d, k) => `https://www.walmart.com/search?q=${e(kw(k, "en"))}&sort=best_seller` },
     { id: "target", name: "Target", where: (c) => (c === "US" ? "target.com" : null), all: () => "https://www.target.com/c/top-deals/-/N-4xw74", cat: (d, k) => `https://www.target.com/s?searchTerm=${e(kw(k, "en"))}&sortBy=bestselling` },
