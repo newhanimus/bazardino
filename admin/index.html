@@ -61,6 +61,9 @@ td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
 th{color:var(--mute);font-weight:600;font-size:14px}
 td.n{text-align:right;font-weight:800}
 .mswitch,.mswitch *{transition:none!important}
+.slfilter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.slfilter button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font-weight:700}.slfilter button.on{background:var(--brand,#e8562a);color:#fff;border-color:transparent}
+.slst{display:inline-block;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:700;background:#f5b83d33}.slst.ok{background:#2fae6033}.slst.bad{background:#e8562a33}
+td.item{max-width:420px}
 .card{min-width:0;overflow-wrap:anywhere}
 @media(max-width:700px){
  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block;width:auto}
@@ -145,6 +148,17 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
    </div>
    <table class="stack"><thead><tr><th>Store</th><th style="text-align:right">Clicks 7d</th><th style="text-align:right">Orders 30d</th><th style="text-align:right">Pending</th><th style="text-align:right">Confirmed</th><th style="text-align:right">Balance</th><th></th></tr></thead><tbody id="aeRows"></tbody></table>
    <p class="note">Filled in every morning from your AliExpress, Amazon, eBay and Temu accounts. Stores report with a delay (AliExpress about 2 days, Amazon about 1 day).</p>
+  </section>
+  <section class="card wide" id="salesCard">
+   <h2>🧾 Items sold through Bazardino <span class="note" id="slUpd"></span></h2>
+   <div class="kpis" style="display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 12px">
+    <div><div class="note">Items sold</div><b id="slCount" style="font-size:1.5rem">0</b></div>
+    <div><div class="note">Sales total</div><b id="slTotal" style="font-size:1.5rem">$0.00</b></div>
+    <div><div class="note">Your commission</div><b id="slComm" style="font-size:1.5rem">$0.00</b></div>
+   </div>
+   <div class="slfilter" id="slFilter"></div>
+   <table class="stack"><thead><tr><th>Date</th><th>Item</th><th>Store</th><th>Sale</th><th>Commission</th><th>Status</th></tr></thead><tbody id="slRows"></tbody></table>
+   <p class="note">Every order a visitor made after clicking a Bazardino link. Filled in every morning from the stores' order reports (AliExpress shows orders about 2 days late). Commission becomes yours once the order is delivered and the store confirms it.</p>
   </section>
   <section class="card wide">
    <h2>Affiliate clicks, last 30 days</h2>
@@ -333,7 +347,7 @@ function show(on) { $("gate").hidden = on; $("app").hidden = !on; $("heroBox").h
 async function load() {
   const s = await getDoc(doc(db, "settings", "automation")).catch(() => null);
   settings = { ...DEFAULTS, ...(s && s.exists() ? s.data() : {}) };
-  paintSettings(); paintDealSettings(); loadConn(); loadDeals(); loadCat(); paintAll();
+  paintSettings(); paintDealSettings(); loadConn(); loadDeals(); loadCat(); paintAll(); loadSales();
   const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - 29);
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
   const clicks = snap ? snap.docs.map((d) => d.data()) : [];
@@ -527,6 +541,50 @@ window.BZSaveEarnings = async (data) => {
   await setDoc(doc(db, "earnings", "_live"), { ...clean, updatedAt: serverTimestamp() });
   await paintAll();
   return "saved " + Object.keys(clean.platforms).join(",");
+};
+
+// Items sold: earnings/_sales keeps every order the stores report (merged by store + order id).
+const SL_NAMES = { aliexpress: "AliExpress", amazon: "Amazon", ebay: "eBay", temu: "Temu", walmart: "Walmart", bestbuy: "Best Buy" };
+let SL_ITEMS = [], SL_F = "all";
+function slStatus(t) { const v = String(t || "").toLowerCase(); if (/cancel|refund|invalid|reject/.test(v)) return ["bad", t]; if (/complet|confirm|paid out|settled|approved/.test(v)) return ["ok", t]; return ["", t || "Pending"]; }
+function paintSales() {
+  const list = SL_ITEMS.filter((x) => SL_F === "all" || x.store === SL_F).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const live = list.filter((x) => slStatus(x.status)[0] !== "bad");
+  $("slCount").textContent = String(live.length);
+  $("slTotal").textContent = money(live.reduce((a, x) => a + num(x.amount), 0));
+  $("slComm").textContent = money(live.reduce((a, x) => a + num(x.commission), 0));
+  const stores = [...new Set(SL_ITEMS.map((x) => x.store))];
+  $("slFilter").innerHTML = stores.length > 1 ? ["all", ...stores].map((k) => `<button type="button" data-slf="${esc(k)}" class="${SL_F === k ? "on" : ""}">${esc(k === "all" ? "All stores" : SL_NAMES[k] || k)}</button>`).join("") : "";
+  $("slRows").innerHTML = list.map((x) => { const [c, t] = slStatus(x.status); return `<tr><td data-l="Date">${esc(x.date || "")}</td><td class="item"><b>${esc(x.product || "Item")}</b>${x.qty > 1 ? ` <span class="note">× ${esc(x.qty)}</span>` : ""}${x.country ? `<div class="note">Buyer in ${esc(x.country)}</div>` : ""}</td><td data-l="Store">${esc(SL_NAMES[x.store] || x.store)}</td><td class="n" data-l="Sale">${esc(money(num(x.amount)))}</td><td class="n" data-l="Commission">${esc(money(num(x.commission)))}</td><td data-l="Status"><span class="slst ${c}">${esc(t)}</span></td></tr>`; }).join("") || `<tr><td colspan="6" class="mute">No sales yet. The first one shows up here the morning after the store reports it.</td></tr>`;
+}
+async function loadSales() {
+  const s = await getDoc(doc(db, "earnings", "_sales")).catch(() => null);
+  const d = s && s.exists() ? s.data() : {};
+  SL_ITEMS = Array.isArray(d.items) ? d.items : [];
+  const at = d.updatedAt && d.updatedAt.toDate ? d.updatedAt.toDate() : null;
+  $("slUpd").textContent = at ? "updated " + at.toLocaleString() : "";
+  paintSales();
+}
+$("slFilter").addEventListener("click", (e) => { const b = e.target.closest("[data-slf]"); if (!b) return; SL_F = b.dataset.slf; paintSales(); });
+// Called by the daily collector. items: [{store, orderId, date:"YYYY-MM-DD", product, amount, commission, status, qty?, country?}]
+window.BZSaveSales = async (items) => {
+  const s = await getDoc(doc(db, "earnings", "_sales")).catch(() => null);
+  const old = s && s.exists() && Array.isArray(s.data().items) ? s.data().items : [];
+  const map = new Map(old.map((x) => [x.store + ":" + x.orderId, x]));
+  let added = 0, changed = 0;
+  for (const r of items || []) {
+    if (!r || !r.store || !r.orderId) continue;
+    const o = { store: String(r.store).toLowerCase().slice(0, 20), orderId: String(r.orderId).slice(0, 40), date: String(r.date || "").slice(0, 10), product: String(r.product || "").slice(0, 160), status: String(r.status || "Pending").slice(0, 40) };
+    for (const f of ["amount", "commission"]) o[f] = typeof r[f] === "number" && isFinite(r[f]) && r[f] >= 0 && r[f] < 1e6 ? Math.round(r[f] * 100) / 100 : 0;
+    if (typeof r.qty === "number" && r.qty > 0 && r.qty < 1000) o.qty = Math.round(r.qty);
+    if (typeof r.country === "string" && r.country) o.country = r.country.slice(0, 40);
+    const k = o.store + ":" + o.orderId; if (map.has(k)) { if (JSON.stringify(map.get(k)) !== JSON.stringify(o)) changed++; } else added++;
+    map.set(k, o);
+  }
+  const all = [...map.values()].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 1500);
+  await setDoc(doc(db, "earnings", "_sales"), { items: all, updatedAt: serverTimestamp() });
+  await loadSales();
+  return `sales saved: ${added} new, ${changed} updated, ${all.length} total`;
 };
 async function paintEarnings() {
   const snap = await getDocs(collection(db, "earnings")).catch(() => null);
