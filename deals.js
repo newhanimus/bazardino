@@ -87,7 +87,7 @@
     $("hotPct").innerHTML = [0, 25, 50, 75].map((n) => `<button type="button" data-pct="${n}" aria-pressed="${pct === n}">${esc(n ? t("off", { n }) : t("all"))} <span class="cnt">${list.filter((d) => d.pct >= n).length}</span></button>`).join("");
     $("hotStores").innerHTML = stores.length > 1 ? [`<button type="button" data-store="" aria-pressed="${!store}">${esc(t("store"))}</button>`].concat(stores.map(([k, name]) => `<button type="button" data-store="${esc(k)}" aria-pressed="${store === k}">${esc(name)}</button>`)).join("") : "";
     const shown = list.filter((d) => d.pct >= pct && (!store || d.store === store)).sort((a, b) => pays(b) - pays(a) || b.pct - a.pct || String(b.found || "").localeCompare(String(a.found || "")));
-    $("hotGrid").innerHTML = shown.length ? shown.slice(0, 60).map(card).join("") : `<p class="mute">${esc(t("none"))}</p>`;
+    $("hotGrid").innerHTML = shown.length ? shown.slice(0, 200).map(card).join("") : `<p class="mute">${esc(t("none"))}</p>`;
   }
   function card(d) {
     const amz = isAmazon(d), col = STORE_COLOR[d.store] || STORE_COLOR.other;
