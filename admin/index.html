@@ -147,7 +147,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
     <div><div class="note">Orders, last 30 days</div><b id="aeOrd" style="font-size:1.5rem">0</b></div>
    </div>
    <table class="stack"><thead><tr><th>Store</th><th style="text-align:right">Clicks 7d</th><th style="text-align:right">Orders 30d</th><th style="text-align:right">Pending</th><th style="text-align:right">Confirmed</th><th style="text-align:right">Balance</th><th></th></tr></thead><tbody id="aeRows"></tbody></table>
-   <p class="note">Filled in every morning from your AliExpress, Amazon, eBay and Temu accounts. Stores report with a delay (AliExpress about 2 days, Amazon about 1 day).</p>
+   <p class="note">Filled in every morning from your AliExpress, Amazon, eBay, Temu and SHEIN accounts. Gifts and bonuses count in the balance. Stores report with a delay (AliExpress about 2 days, Amazon about 1 day).</p>
   </section>
   <section class="card wide" id="salesCard">
    <h2>🧾 Items sold through Bazardino <span class="note" id="slUpd"></span></h2>
@@ -351,7 +351,8 @@ async function load() {
   paintSettings(); paintDealSettings(); loadConn(); loadDeals(); loadCat(); paintAll(); loadSales();
   const since = new Date(); since.setHours(0, 0, 0, 0); since.setDate(since.getDate() - 29);
   const snap = await getDocs(query(collection(db, "clicks"), where("t", ">=", Timestamp.fromDate(since)), orderBy("t"))).catch((e) => { toast("Couldn't load clicks: " + e.code); return null; });
-  const clicks = snap ? snap.docs.map((d) => d.data()) : [];
+  // Only store visits: other taps (like the video sound button) are saved without a store.
+  const clicks = snap ? snap.docs.map((d) => d.data()).filter((c) => c.s && c.s !== "undefined") : [];
   paintClicks(clicks);
   await paintEarnings(clicks); paintCosts(); paintReports(); mailInit();
   paintPending();
@@ -520,7 +521,7 @@ $("costForm").onsubmit = async (e) => {
   $("cAmt").value = ""; $("cRec").checked = false; toast("Saved"); paintCosts();
 };
 // ---------- All earnings: one document filled daily by the earnings collector ----------
-const AE_STORES = [["aliexpress", "AliExpress", "https://portals.aliexpress.com/"], ["amazon", "Amazon (10 countries)", "https://affiliate-program.amazon.com/home/reports"], ["ebay", "eBay", "https://partner.ebay.com/secure/mediapartner/reports/pview.ihtml"], ["temu", "Temu", "https://www.temu.com/kuiper/kol-dashboard.html"], ["shein", "SHEIN", "https://www.shein.com/affiliate"]];
+const AE_STORES = [["aliexpress", "AliExpress", "https://portals.aliexpress.com/"], ["amazon", "Amazon (10 countries)", "https://affiliate-program.amazon.com/home/reports"], ["ebay", "eBay", "https://partner.ebay.com/secure/mediapartner/reports/pview.ihtml"], ["temu", "Temu", "https://www.temu.com/affiliate_recruit.html"], ["shein", "SHEIN", "https://www.shein.com/affiliate"]];
 const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
 async function paintAll() {
   const s = await getDoc(doc(db, "earnings", "_live")).catch(() => null);
