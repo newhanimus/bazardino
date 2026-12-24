@@ -6,7 +6,7 @@
         paste this file, then: AE.start(["US","FR","DZ"])      returns at once; runs about 8-12 minutes per 100 pages
         AE.status()                                             repeat until done is true
         AE.send()                                               opens /admin in this tab with the products in the #hash
-   2. On https://bazardino.com/admin/ : paste this file again, then
+   2. On https://bazardino.com/admin/ : load it with  await import("/admin/ae-collect.js")  , then
         await AE.merge(false)    dry run: counts only
         await AE.merge(true)     puts the new catalog in the dashboard's "catalog" box and presses its Save button
    "FR" stands for the whole EU, where AliExpress shows no before-price. Stops by itself after 5 errors. */

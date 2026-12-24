@@ -19,6 +19,7 @@ for (const f of ["index.html", "styles.css", "app.js", "feed.js", "dinopick.js",
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
+cpSync("scripts/ae-collect.js", `${OUT}/admin/ae-collect.js`); // the nightly task loads it on /admin
 const photoUrl = (p, w, h) => (/^photo-[0-9a-f-]+$/.test(String(p.photo || "")) ? `https://images.unsplash.com/${p.photo}?w=${w}&h=${h}&fit=crop&auto=format&q=70` : "");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const LANGS = {
