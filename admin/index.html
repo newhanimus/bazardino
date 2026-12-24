@@ -161,10 +161,11 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
    <p class="note">Every order a visitor made after clicking a Bazardino link. Filled in every morning from the stores' order reports (AliExpress shows orders about 2 days late). Commission becomes yours once the order is delivered and the store confirms it.</p>
   </section>
   <section class="card wide">
-   <h2>Affiliate clicks, last 30 days</h2>
+   <h2>All store clicks, last 30 days <span class="note" id="clkTotal"></span></h2>
    <div class="bars" id="bars"></div>
    <div class="axis"><span id="axFrom"></span><span>today</span></div>
-   <p class="note">Each click is a visitor opening Amazon from Bazardino. Amazon pays only when they buy, usually 1–10% of the price.</p>
+   <p id="clkStores" style="margin:10px 0 6px"></p>
+   <p class="note">Each click is a visitor opening any store (Amazon, AliExpress, eBay, Temu and the rest) from Bazardino. Stores pay only when the visitor buys, and only stores you've connected pay you.</p>
   </section>
   <section class="card"><h2>Top products</h2><div id="topP"></div></section>
   <section class="card"><h2>Top countries</h2><div id="topC"></div></section>
@@ -367,6 +368,12 @@ function paintClicks(clicks) {
   const max = Math.max(1, ...Object.values(per));
   $("bars").innerHTML = days.map((k, i) => `<i class="${i === 29 ? "today" : ""}" style="height:${per[k] / max * 100}%" title="${k}: ${per[k]} clicks"></i>`).join("");
   $("axFrom").textContent = days[0];
+  // Same clicks as the bars, grouped by store brand (amazon.com + amazon.fr = Amazon).
+  const BRANDS = { amazon: "Amazon", aliexpress: "AliExpress", ebay: "eBay", temu: "Temu", shein: "SHEIN" };
+  const byB = {};
+  for (const [k, v] of Object.entries(byS)) { const b = BRANDS[k.toLowerCase().split(".").find((x) => Object.hasOwn(BRANDS, x))] || k; byB[b] = (byB[b] || 0) + v; }
+  $("clkTotal").textContent = `${clicks.length} total`;
+  $("clkStores").innerHTML = Object.entries(byB).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(k)} <b>${v}</b>`).join(" · ");
   $("kToday").textContent = per[days[29]];
   $("k7").textContent = days.slice(23).reduce((a, k) => a + per[k], 0);
   const list = (o, name) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 6); const top = e[0]?.[1] || 1; return e.length ? e.map(([k, v]) => `<div class="row"><span>${esc(name(k))}</span><div class="t"><i style="width:${v / top * 100}%"></i></div><b>${v}</b></div>`).join("") : `<p class="mute">No clicks yet. They'll show here as visitors arrive.</p>`; };
