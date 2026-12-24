@@ -44,8 +44,8 @@ function stepDescribe() {
     <div class="two">
       ${regions ? `<label><span>${esc(t("region"))}</span><select id="sRegion">${regions}</select></label>` : ""}
       <label><span>${esc(t("city"))}</span><input id="sCity" maxlength="60" value="${esc(city)}" required></label>
-      <label><span>${esc(t("contact"))}</span><input id="sContact" inputmode="tel" maxlength="120" value="${esc(contact)}"></label>
     </div>
+    <label><span>${esc(t("contact"))}</span><input id="sContact" inputmode="tel" maxlength="120" value="${esc(contact)}"></label>
     <label class="chk"><input type="checkbox" id="sDeliv"${d.delivery || (toStore && st && st.delivery) ? " checked" : ""}><span>🚚 ${esc(t("deliv"))}</span></label>
     <p class="note">${esc(t("contactNote"))}</p>
     <button class="btn primary wide" type="button" id="sGo">${esc(t("go"))}</button>

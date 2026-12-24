@@ -575,3 +575,8 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .stdone{display:grid;gap:12px;justify-items:center;text-align:center}.stdone .row2,.stdone .wide{width:100%}.stdone p{margin:0}
 .sellform summary{cursor:pointer;font-weight:700;padding:8px 0}.sellform details label{margin-bottom:8px}
 .sellform label>span:not([class]){overflow-wrap:anywhere}
+@media(max-width:640px){.sbtns .btn.primary,.sbtns .btn.wa{flex:1 1 44%}.sbtns .btn:not(.primary):not(.wa):not(.sheart){flex:1}}
+#itemBody a.btn:not(.wa){background:var(--bg2);color:var(--ink)}
+.striphd .linkbtn{white-space:nowrap}
+@media(max-width:480px){.sellbtn{padding:0 11px 0 9px;gap:3px}.topin{gap:4px}.topacts{gap:5px}}
+.sbtns .btn{white-space:nowrap}
