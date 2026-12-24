@@ -409,7 +409,7 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 @keyframes bob{50%{transform:translateY(-8px)}}
 
 /* how it works: three floating cards that overlap the hero */
-.howstrip{position:relative;z-index:2;margin-top:-52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:0}
+.howstrip{position:relative;z-index:2;margin-top:-52px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:0}
 .howstrip>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px #0000000d,0 14px 34px #0000001f;font-size:15px}
 .howstrip .howmore{grid-column:1/-1;justify-self:end;margin:0;font-size:14px;font-weight:700;color:var(--brand2,var(--brand))}
 .seasons{padding-top:18px}
@@ -460,7 +460,7 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 @media(max-width:760px){
   .howstrip{gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 1px 2px #0000000d,0 14px 34px #0000001f;padding:4px 14px}
   .howstrip>div{background:none;border:0;border-radius:0;box-shadow:none;padding:9px 0;border-bottom:1px solid var(--line)}
-  .howstrip>div:nth-of-type(3){border-bottom:0}
+  .howstrip>div:nth-of-type(2){border-bottom:0}
   .howstrip .howmore{padding:2px 0 8px}
 }
 
@@ -491,5 +491,4 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .howstrip b{opacity:1;font-weight:800}
 .howstrip>div:nth-of-type(1) b{color:light-dark(#b23a2c,#f28b7c)}
 .howstrip>div:nth-of-type(2) b{color:light-dark(#1f756e,#5cc4b8)}
-.howstrip>div:nth-of-type(3) b{color:light-dark(#ad5510,#f2b04f)}
 .howstrip .howmore{justify-self:center;text-align:center;color:light-dark(#3f7a2e,#8fd275)}
