@@ -96,8 +96,8 @@
       getJSON("/data/products.json", { cache: "no-cache" }), getJSON("/data/stores.json"), window.BZ && window.BZ.affReady
     ]);
     const hidden = new Set((cfg && cfg.hidden) || []), ids = new Set(), pics = new Set();
-    // The catalog with the most recent date comes first, so its prices win when a product is in both.
-    const cats = [picks, live].filter(Boolean).sort((a, b) => String(b.updated || "").localeCompare(String(a.updated || ""))).flatMap(catalog);
+    // The catalog saved in /admin (fresh prices) wins; the built-in list is only a fallback.
+    const fresh = catalog(live), cats = fresh.length ? fresh : catalog(picks);
     items = (Array.isArray(deals) ? deals : (deals && deals.deals) || []).concat(mine || []).map(fromDeal).concat(cats)
       .filter((d) => d && !hidden.has(d.id) && !ids.has(d.id) && ids.add(d.id) && (!d.image || (!pics.has(d.image) && pics.add(d.image))));
     amazon = (Array.isArray(prods) ? prods : []).filter((p) => p && p.query && /^photo-[0-9a-f-]+$/.test(String(p.photo || "")));
