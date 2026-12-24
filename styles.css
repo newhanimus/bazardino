@@ -411,7 +411,6 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 /* how it works: three floating cards that overlap the hero */
 .howstrip{position:relative;z-index:2;margin-top:-52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-top:0}
 .howstrip>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 1px 2px #0000000d,0 14px 34px #0000001f;font-size:15px}
-.howstrip>div span{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:color-mix(in srgb,var(--brand) 14%,transparent);font-size:20px}
 .howstrip .howmore{grid-column:1/-1;justify-self:end;margin:0;font-size:14px;font-weight:700;color:var(--brand2,var(--brand))}
 .seasons{padding-top:18px}
 
@@ -452,7 +451,6 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
   .vidsound span{display:none}
   .howstrip{grid-template-columns:minmax(0,1fr);margin-top:-46px;gap:8px}
   .howstrip>div{padding:10px 12px;font-size:14px}
-  .howstrip>div span{width:34px;height:34px;font-size:17px;border-radius:10px}
   .band{padding:32px 0}
 }
 /* polish tweaks */
@@ -486,3 +484,12 @@ body,.top,.btn,.sellbtn,.card{transition:background-color .35s ease,border-color
 .feedend span:nth-child(2){animation-delay:.15s}.feedend span:nth-child(3){animation-delay:.3s}
 @keyframes feeddot{50%{opacity:.25;transform:translateY(-4px)}}
 @media(max-width:640px){.feed .dimg{aspect-ratio:1}.feed .dimg img{padding:6px}.feed .cover img{padding:0}.feed .dbadge{top:8px;inset-inline-start:8px;font-size:14px;padding:5px 8px}.feed .dbadge.mega{font-size:15px}.feed .dtitle{font-size:14px}}
+
+/* how it works: centered text, one logo color per line (banner red, awning teal, spice orange, dino green) */
+.howstrip{align-items:stretch}
+.howstrip>div{justify-content:center;text-align:center}
+.howstrip b{opacity:1;font-weight:800}
+.howstrip>div:nth-of-type(1) b{color:light-dark(#b23a2c,#f28b7c)}
+.howstrip>div:nth-of-type(2) b{color:light-dark(#1f756e,#5cc4b8)}
+.howstrip>div:nth-of-type(3) b{color:light-dark(#ad5510,#f2b04f)}
+.howstrip .howmore{justify-self:center;text-align:center;color:light-dark(#3f7a2e,#8fd275)}
