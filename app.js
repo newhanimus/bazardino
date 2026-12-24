@@ -217,8 +217,6 @@
     $("countryName").textContent = name;
     $("heroKicker").textContent = t("kicker", { flag: "", country: name }).replace(/\s+/g, " ").trim();
     $("heroTitle").textContent = t("heroTitle", { country: name });
-    $("dealsTitle").textContent = t("trending", { country: name });
-    $("dealsNote").textContent = t("trendingNote", { store: (shopsFor({ query: "x" }, 3).map((x) => x.name).join(", ")) || storeName(c.amz) });
     $("localTitle").textContent = t("local", { country: name });
     $("savedBtn").title = t("saved");
     const catOpts = `<option value="all">${esc(t("all"))}</option>` + CATS.map((k) => `<option value="${k}">${esc(t("cat_" + k))}</option>`).join("");
@@ -228,17 +226,12 @@
     $("fCond").value = S.cond;
     $("fSort").innerHTML = [["new", "sortNew"], ["low", "sortLow"], ["high", "sortHigh"]].map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join("");
     $("fSort").value = S.sort;
-    $("cats").innerHTML = ["all", ...CATS].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
+    $("cats").innerHTML = ["all", ...CATS.filter((k) => k !== "realestate" && k !== "services")].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
     $("yr").textContent = new Date().getFullYear();
   }
 
   /* ---------- filtering ---------- */
   const matches = (text) => !S.q || text.toLowerCase().includes(S.q.toLowerCase());
-  function dealsList() {
-    return S.products.filter((p) => (S.cat === "all" || p.category === S.cat)
-      && matches([p.name.en, p.name.fr, p.name.ar, p.query, L(p.sell.pitch)].join(" "))
-      && (!S.savedOnly || S.saved.has("p:" + p.id)));
-  }
   function localList() {
     let l = S.listings.filter((x) => x.country === S.country
       && (S.cat === "all" || x.category === S.cat)
@@ -251,21 +244,6 @@
   }
 
   /* ---------- rendering ---------- */
-  function dealCard(p) {
-    const key = "p:" + p.id, c = country();
-    return `<article class="card">
-      <button type="button" class="thumb" style="background:${pColor(p)}" data-open="${esc(key)}" aria-label="${esc(t("read"))}: ${esc(L(p.name))}">${pPic(p, 600)}
-        <span class="badge v-worth">${esc(t("dealTag"))}</span></button>
-      <button type="button" class="heart" data-save="${esc(key)}" aria-pressed="${S.saved.has(key)}" aria-label="${esc(t("saved"))}">${HEART}</button>
-      <div class="cbody">
-        <h3><button type="button" data-open="${esc(key)}">${esc(L(p.name))}</button></h3>
-        <div class="sig">${esc(L(p.signal))}</div>
-        <div class="cacts">
-          <button type="button" class="read" data-open="${esc(key)}">${esc(t("read"))}</button>
-          ${(() => { const sh = shopsFor(p, 1)[0]; return sh ? `<a class="shop" href="${esc(sh.url)}" data-aff="${esc(sh.url)}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(sh.domain)}">${esc(sh.name)}</a>` : `<a class="shop" href="${esc(amazonUrl(p))}" data-aff="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(storeName(c.amz))}</a>`; })()}
-        </div>
-      </div></article>`;
-  }
   function listingCard(x) {
     const key = "l:" + x.id, photo = safeImg(x.thumb);
     return `<article class="card">
@@ -280,8 +258,7 @@
   }
   function render() {
     // keep the heart toggles positioned on their card
-    const deals = dealsList(), local = localList();
-    $("dealsGrid").innerHTML = deals.length ? deals.map(dealCard).join("") : `<p class="mute">${esc(S.savedOnly ? t("savedNone") : t("noResults"))}</p>`;
+    const local = localList();
     $("localGrid").innerHTML = local.map(listingCard).join("");
     const anyHere = S.listings.some((x) => x.country === S.country);
     $("localEmpty").hidden = local.length > 0;
@@ -289,8 +266,8 @@
     $("emptySell").hidden = S.savedOnly || anyHere;
     $("savedCount").textContent = S.saved.size;
     $("savedBtn").setAttribute("aria-pressed", S.savedOnly);
-    if (window.BZDeals) window.BZDeals.render();
-    if (window.BZPicks) window.BZPicks.render(); if (window.BZDinoPick) window.BZDinoPick.render(); if (window.BZBest) window.BZBest.render(); if (window.BZSeasons) window.BZSeasons.paint();
+    if (window.BZFeed) window.BZFeed.render();
+    if (window.BZDinoPick) window.BZDinoPick.render(); if (window.BZSeasons) window.BZSeasons.paint();
     document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
   }
 
@@ -419,12 +396,15 @@
   };
   const passes = (text, hint) => (S.cat === "all" || catOf(text, hint) === S.cat) && matches(String(text || ""));
 
+  // The deals feed, or people's listings for kinds that stores don't sell (real estate, services).
+  const toFeed = () => document.getElementById($("picks").hidden ? "local" : "picks").scrollIntoView({ behavior: "smooth" });
+
   window.BZAPP = { country, t, reloadListings, cat: () => S.cat, query: () => S.q, catOf, passes, listing: (id) => S.listings.find((l) => l.id === id),
     getSaved: () => [...S.saved],
     isSaved: (k) => S.saved.has(k),
     savedOnly: () => S.savedOnly,
     setSaved: (arr) => { S.saved = new Set(arr); store.set("saved", arr); render(); },
-    showSaved: () => { S.savedOnly = true; render(); toast(t("savedOnly")); document.getElementById("deals").scrollIntoView({ behavior: "smooth" }); } };
+    showSaved: () => { S.savedOnly = true; render(); toast(t("savedOnly")); toFeed(); } };
 
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
@@ -437,7 +417,7 @@
       store.set("saved", [...S.saved]); render();
       window.BZAccount && window.BZAccount.savedChanged([...S.saved]);
     } else if (d.open) openItem(d.open);
-    else if (d.cat) { S.cat = d.cat; $("catSel").value = d.cat; render(); }
+    else if (d.cat) { S.cat = d.cat; $("catSel").value = d.cat; render(); toFeed(); }
     else if (d.country) { setCountry(d.country); $("countryDlg").close(); }
     else if (d.close !== undefined) el.closest("dialog").close();
   });
@@ -445,14 +425,14 @@
   $("countryBtn").addEventListener("click", () => { $("countrySearch").value = ""; renderCountries(); $("countryDlg").showModal(); $("countrySearch").focus(); });
   $("countrySearch").addEventListener("input", renderCountries);
   $("lang").addEventListener("change", (e) => { S.lang = e.target.value; store.set("lang", S.lang); applyText(); render(); document.dispatchEvent(new CustomEvent("bz:change")); });
-  $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.q = $("q").value.trim(); S.cat = $("catSel").value; render(); document.getElementById("deals").scrollIntoView({ behavior: "smooth" }); });
+  $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.q = $("q").value.trim(); S.cat = $("catSel").value; render(); toFeed(); });
   $("q").addEventListener("input", () => { S.q = $("q").value.trim(); render(); });
-  $("catSel").addEventListener("change", () => { S.cat = $("catSel").value; render(); });
+  $("catSel").addEventListener("change", () => { S.cat = $("catSel").value; render(); toFeed(); });
   $("fCond").addEventListener("change", (e) => { S.cond = e.target.value; render(); });
   $("fMin").addEventListener("input", (e) => { S.min = e.target.value; render(); });
   $("fMax").addEventListener("input", (e) => { S.max = e.target.value; render(); });
   $("fSort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
-  $("savedBtn").addEventListener("click", () => { S.savedOnly = !S.savedOnly; if (S.savedOnly) toast(t("savedOnly")); render(); });
+  $("savedBtn").addEventListener("click", () => { S.savedOnly = !S.savedOnly; if (S.savedOnly) toast(t("savedOnly")); render(); if (S.savedOnly) toFeed(); });
   ["sellBtn", "heroSell", "emptySell"].forEach((id) => $(id).addEventListener("click", openSell));
 
   /* ---------- boot ---------- */

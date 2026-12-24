@@ -15,7 +15,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "deals.js", "picks.js", "dinopick.js", "bestlinks.js", "amazon.js", "report.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin", "google22c2889d370ad004.html"]) {
+for (const f of ["index.html", "styles.css", "app.js", "feed.js", "dinopick.js", "report.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin", "google22c2889d370ad004.html"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
@@ -116,10 +116,10 @@ for (const p of products) {
 <a class="btn primary" style="margin-top:8px" href="${esc(d.url)}" data-aff="${esc(d.url)}" data-afflink="${esc(d.link || "")}" data-track="deal:${esc(d.id)}" data-store="${esc(d.store || "")}" target="_blank" rel="sponsored noopener">Get deal</a></li>`).join("\n");
   mkdirSync(`${OUT}/deals`, { recursive: true });
   writeFileSync(`${OUT}/deals/index.html`, `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Today's best deals: 25%, 50% and 75% off | Bazardino</title><meta name="description" content="Price drops of 25% to 75% and more from Walmart, Target, eBay, AliExpress, Temu, Amazon and other stores, found every day by Bazardino.">
+<title>Today's best deals: 20% to 90% off | Bazardino</title><meta name="description" content="Price drops of 20% and more from AliExpress, SHEIN, eBay and other stores, found every day by Bazardino.">
 <link rel="canonical" href="${SITE}/deals/"><meta property="og:image" content="${SITE}/assets/og.jpg"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/styles.css"><script src="/theme.js"></script></head>
-<body><header class="top"><div class="wrap topin"><a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="52" height="50"><span>Bazardino</span></a><div class="topacts"><a class="sellbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="/#hot">All deals</a></div></div></header>
-<main class="art" style="max-width:860px;margin:0 auto;padding:24px 16px"><h1>Today's best deals</h1><p class="lead">Price drops of 25%, 50% and 75% or more, updated every day. Prices change fast; the store's price at checkout is final.</p>
+<body><header class="top"><div class="wrap topin"><a class="brand" href="/"><img src="/assets/logo-160.webp" alt="" width="52" height="50"><span>Bazardino</span></a><div class="topacts"><a class="sellbtn" style="display:inline-flex;align-items:center;text-decoration:none" href="/#picks">All deals</a></div></div></header>
+<main class="art" style="max-width:860px;margin:0 auto;padding:24px 16px"><h1>Today's best deals</h1><p class="lead">Price drops of 20% or more, updated every day. Prices change fast; the store's price at checkout is final.</p>
 <ul style="display:grid;gap:12px;padding:0">${items || "<li>New deals are on their way.</li>"}</ul>
 </main><footer class="foot"><div class="wrap"><p class="note">As an Amazon Associate, Bazardino may earn from qualifying purchases.</p></div></footer>
 <script src="/config.js"></script><script src="/track.js"></script></body></html>`);
@@ -207,7 +207,7 @@ const V = Date.now().toString(36);
 import("node:fs").then(({ readdirSync, statSync }) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
   for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
-    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|deals|picks|dinopick|bestlinks|report|season|theme|shops|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|feed|dinopick|report|season|theme|shops|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
     writeFileSync(f, html);
   }
   // Both modules must import the same fb.js URL so they share one Firebase app.

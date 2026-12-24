@@ -22,12 +22,15 @@
   const fsJSON = (path) => (FB.apiKey ? getJSON(`${FS}/${path}?key=${FB.apiKey}`).then((d) => { const j = d && d.fields && d.fields.json && d.fields.json.stringValue; return j ? JSON.parse(j) : null; }).catch(() => null) : Promise.resolve(null));
   function decode(r, C) {
     try {
-      const [id, title, price, was, img, rating, sold, cr, mask, hc] = r;
-      if (!/^\d{8,20}$/.test(String(id)) || typeof title !== "string" || !(price > 0)) return null;
+      const [id, title, price, was, img, rating, sold, cr, mask, hc, , by] = r;
+      if (!/^\d{8,20}$/.test(String(id)) || typeof title !== "string" || !(price > 0 || by)) return null;
       const bits = BigInt("0x" + (mask || "0")), ships = (C || []).filter((c, i) => (bits >> BigInt(i)) & 1n);
-      return { id: "ae" + id, title, price, was: was > price ? was : 0, image: /^[A-Za-z0-9_.-]+$/.test(String(img || "")) ? "https://ae-pic-a1.aliexpress-media.com/kf/" + img : "", rating: +rating || 0, sold: +sold || 0, cr: +cr || 0, hc: !!hc, ships, url: `https://www.aliexpress.com/item/${id}.html` };
+      return { id: "ae" + id, title, us: [price, was], by: by || {}, price, was: was > price ? was : 0, image: /^[A-Za-z0-9_.-]+$/.test(String(img || "")) ? "https://ae-pic-a1.aliexpress-media.com/kf/" + img : "", rating: +rating || 0, sold: +sold || 0, cr: +cr || 0, hc: !!hc, ships, url: `https://www.aliexpress.com/item/${id}.html` };
     } catch { return null; }
   }
+  // AliExpress prices differ by country (same rule as feed.js): own price, EU price for the EU, else the US one.
+  const EU = "AT,BE,BG,CY,CZ,DE,DK,EE,ES,FI,FR,GR,HR,HU,IE,IT,LT,LU,LV,MT,NL,PL,PT,RO,SE,SI,SK".split(",");
+  const priced = (p, c) => { if (!p.us) return p; const eu = EU.includes(c), [price, was] = p.by[eu ? "FR" : c] || (eu ? [p.us[0], 0] : p.us); return { ...p, price, was: was > price ? was : 0 }; };
   const pct = (p) => (p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0);
   const score = (p) => Math.log10((p.sold || 0) + 10) * 14 + Math.min(p.price * (p.cr || 7) / 100, 3) * 3 + pct(p) / 20 + (p.rating || 0) + (p.hc ? 3 : 0);
   let list = [], limit = 24;
@@ -42,7 +45,7 @@
   }
   function render() {
     const c = country(), seen = new Set();
-    const shown = list.filter((p) => p.ships.includes(c) && (!words || words.test(p.title))).sort((a, b) => score(b) - score(a))
+    const shown = list.filter((p) => p.ships.includes(c)).map((p) => priced(p, c)).filter((p) => p.price > 0 && (!words || words.test(p.title))).sort((a, b) => score(b) - score(a))
       .filter((p) => { const k = p.image || p.title; if (seen.has(k)) return false; seen.add(k); return true; });
     grid.innerHTML = shown.length ? shown.slice(0, limit).map(card).join("") : `<p class="mute">${esc(T.none)}</p>`;
     const more = document.getElementById("seasonMore");

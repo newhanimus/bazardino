@@ -215,7 +215,7 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
 
   <section class="card wide" id="catCard">
    <h2>📦 Best-seller catalog <span class="note" id="catCount"></span></h2>
-   <p class="note">The products in "Best sellers" on the home page. To refresh: paste the catalog data here and press Save. Each product shows only in the countries it ships to.</p>
+   <p class="note">The AliExpress products in the home page deals. To refresh: paste the catalog data here and press Save. Each product shows only in the countries it ships to.</p>
    <textarea id="catData" rows="4" style="width:100%;font:12px monospace" placeholder='{"v":1,"items":[...]}'></textarea>
    <button type="button" id="catSave">Save catalog</button> <span class="note" id="catMsg"></span>
   </section>
@@ -645,7 +645,7 @@ const AMZ_STORES = ["amazon.com", "amazon.fr", "amazon.ca", "amazon.co.uk", "ama
 const PLATFORMS = [
   { key: "amazon", name: "Amazon Associates", rate: "1–10%", apply: "https://affiliate-program.amazon.com/", note: "One tracking ID per country store (US: affiliate-program.amazon.com, France: partenaires.amazon.fr, UK: affiliate-program.amazon.co.uk). Leave a store empty if you're not in it.", amazon: true },
   { key: "temu", name: "Temu", rate: "up to 30%, plus a reward per app download", apply: "https://www.temu.com/affiliate_recruit.html", note: "Paste your Temu affiliate link. If Temu gives you a format with the product link inside, put {url} there; otherwise every Temu deal opens through your link.", fields: [["temuTemplate", "Your Temu affiliate link or format", "https://temu.to/k/YOURCODE"]] },
-  { key: "shein", name: "SHEIN", rate: "about 10–20% per sale (more for new SHEIN customers), 30-day cookie", apply: "https://www.shein.com/affiliate", note: "Paste your SHEIN affiliate link. If SHEIN gives you a format with the product link inside, put {url} there; otherwise every SHEIN deal opens through your link.", fields: [["sheinTemplate", "Your SHEIN affiliate link or format", "https://onelink.shein.com/YOURCODE"]] },
+  { key: "shein", name: "SHEIN", rate: "about 10–20% per sale (more for new SHEIN customers), orders within 24 hours of the click", apply: "https://www.shein.com/affiliate", note: "Paste your SHEIN affiliate link. If SHEIN gives you a format with the product link inside, put {url} there; otherwise every SHEIN deal opens through your link.", fields: [["sheinTemplate", "Your SHEIN affiliate link or format", "https://onelink.shein.com/YOURCODE"]] },
   { key: "aliexpress", name: "AliExpress Portals", rate: "3–9%, worldwide incl. Algeria", apply: "https://portals.aliexpress.com/", note: "In Portals: Tools → Link generator. Your aff_short_key is in the links it makes.", fields: [["aliKey", "aff_short_key", "e.g. _dTabc12"]] },
   { key: "ebay", name: "eBay Partner Network", rate: "1–4%", apply: "https://partnernetwork.ebay.com/", note: "In EPN: Campaigns → your 10-digit campaign ID.", fields: [["ebayCampid", "Campaign ID", "5338xxxxxx"]] },
   { key: "impact", name: "Impact: Walmart, Target and hundreds of brands", rate: "1–8% (Target up to 8%)", apply: "https://impact.com/partners/", note: "Apply to Walmart at affiliates.walmart.com and Target at partners.target.com (both run on Impact). For each brand, make one tracking link in Impact and paste the part before the “?”. One brand per line.", lines: ["impact", "domain = tracking link", "walmart.com = https://goto.walmart.com/c/1234567/565706/9383\ntarget.com = https://goto.target.com/c/1234567/81938/2092"] },

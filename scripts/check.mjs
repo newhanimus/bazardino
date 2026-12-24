@@ -55,15 +55,22 @@ export function checkProducts(ps) {
   return bad;
 }
 
+export function checkPicks(j) {
+  if (!j || j.v !== 1 || !Array.isArray(j.C) || !Array.isArray(j.items)) return ["picks.json isn't a product catalog"];
+  if (j.items.length < 100) return [`only ${j.items.length} AliExpress products: the catalog looks wiped`];
+  const wrong = j.items.filter((r) => !Array.isArray(r) || !/^\d{8,20}$/.test(String(r[0])) || typeof r[1] !== "string" || typeof r[2] !== "number" || !/^[0-9a-f]+$/i.test(String(r[8])));
+  return wrong.length ? [`${wrong.length} AliExpress products in picks.json are broken`] : [];
+}
+
 export function runCheck() {
   const read = (f) => { try { return [JSON.parse(readFileSync(f, "utf8"))]; } catch (e) { return [null, `${f} can't be read: ${e.message}`]; } };
-  const [deals, e1] = read("data/deals.json"), [ps, e2] = read("data/products.json");
-  const bad = [...(e1 ? [e1] : checkDeals(deals)), ...(e2 ? [e2] : checkProducts(ps))];
+  const [deals, e1] = read("data/deals.json"), [ps, e2] = read("data/products.json"), [picks, e3] = read("data/picks.json");
+  const bad = [...(e1 ? [e1] : checkDeals(deals)), ...(e2 ? [e2] : checkProducts(ps)), ...(e3 ? [e3] : checkPicks(picks))];
   if (bad.length) {
     console.error(`SAFETY CHECK stopped this update: ${bad.length} problem(s). The site keeps its previous version.`);
     for (const b of bad.slice(0, 40)) console.error("SAFETY CHECK - " + b);
     process.exit(1);
   }
-  console.log(`Safety check passed: ${deals.length} deals, ${ps.length} products`);
+  console.log(`Safety check passed: ${deals.length} deals, ${ps.length} products, ${picks.items.length} AliExpress items`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) runCheck();

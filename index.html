@@ -91,44 +91,21 @@
   </section>
 
   <nav class="wrap seasons" id="seasons" aria-label="Seasonal deals"><!--SEASON_CHIPS--></nav>
-  <section class="band storedeals reveal" id="storeDeals" hidden></section>
-  <section class="band amazonpicks reveal" id="amazonPicks" hidden></section>
-  <section class="band dinopick reveal" id="dinopick" hidden></section>
-  <section class="band picks reveal" id="picks" hidden>
+  <section class="band feed" id="picks">
     <div class="wrap">
       <div class="sechead">
-        <h2 id="picksTitle">⭐ Best sellers</h2>
-        <p class="mute" id="picksNote"></p>
+        <h2 id="picksTitle">🔥 Today's deals</h2>
+        <p class="mute" id="picksNote" aria-live="polite"></p>
       </div>
       <div class="grid" id="picksGrid"></div>
-      <div class="picksmore"><button type="button" class="btn" id="picksMore" hidden></button></div>
-    </div>
-  </section>
-
-  <section class="band hot reveal" id="hot" hidden>
-    <div class="wrap">
-      <div class="sechead">
-        <h2 id="hotTitle">🔥 Deals</h2>
-        <p class="mute" id="hotNote"></p>
-      </div>
-      <div id="hotGridWrap">
-        <div class="chips hotchips" id="hotPct" role="group"></div>
-        <div class="chips hotchips" id="hotStores" role="group"></div>
-        <div class="grid" id="hotGrid"></div>
-      </div>
+      <div class="empty" id="picksEmpty" hidden></div>
+      <div id="picksEnd" class="feedend" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="picksmore"><button type="button" class="btn primary" id="picksMore" hidden></button></div>
       <div id="hotShops" class="hotshops"></div>
     </div>
   </section>
 
-  <section class="band reveal" id="deals">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 id="dealsTitle">Trending</h2>
-        <p class="mute" id="dealsNote"></p>
-      </div>
-      <div class="grid" id="dealsGrid"></div>
-    </div>
-  </section>
+  <section class="band dinopick reveal" id="dinopick" hidden></section>
 
   <section class="band alt reveal" id="local">
     <div class="wrap">
@@ -207,11 +184,8 @@
 <script src="track.js"></script>
 <script src="shops.js"></script>
 <script src="app.js"></script>
-<script src="deals.js"></script>
+<script src="feed.js"></script>
 <script src="dinopick.js" defer></script>
-<script src="bestlinks.js" defer></script>
-<script src="amazon.js" defer></script>
-<script src="picks.js"></script>
 <script type="module" src="sell.js"></script>
 <script type="module" src="chat.js"></script>
 <script type="module" src="account.js"></script>
