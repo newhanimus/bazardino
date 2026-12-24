@@ -2,6 +2,9 @@
 // in English, French and Arabic, plus sitemap.xml and robots.txt. Run: node scripts/build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from "node:fs";
 import vm from "node:vm";
+import { runCheck } from "./check.mjs";
+
+runCheck(); // stops here, before anything is built, if the deals or products data is broken
 
 const SITE = "https://bazardino.com";
 const OUT = "dist";
