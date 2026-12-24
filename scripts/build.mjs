@@ -15,7 +15,7 @@ const today = new Date().toISOString().slice(0, 10);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
-for (const f of ["index.html", "styles.css", "app.js", "feed.js", "dinopick.js", "report.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin", "google22c2889d370ad004.html"]) {
+for (const f of ["index.html", "styles.css", "app.js", "feed.js", "market.js", "regions.js", "ai.js", "store.js", "dinopick.js", "report.js", "season.js", "theme.js", "shops.js", "sell.js", "chat.js", "account.js", "fb.js", "config.js", "track.js", "assets", "data", "admin", "google22c2889d370ad004.html"]) {
   if (existsSync(f)) cpSync(f, `${OUT}/${f}`, { recursive: true });
 }
 
@@ -169,6 +169,33 @@ const chips = SEASONS.filter((x) => x.label && (!x.end || x.end >= today) && x.s
 const home = readFileSync(`${OUT}/index.html`, "utf8").replace("<!--SEO_LINKS-->", `<p class="mute seo">${links}</p>`).replace("<!--SEASON_CHIPS-->", chips);
 writeFileSync(`${OUT}/index.html`, home);
 
+// The market (/market/) and the store pages (/s/<link>, one file for all stores; see "rewrites" in firebase.json)
+// share the home page's header, footer and windows, with their own middle part from market/*.html.
+{
+  const dlg = (id, title) => `<dialog id="${id}Dlg" aria-labelledby="${id}Title">\n  <div class="dlghead"><h2 id="${id}Title">${title}</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>\n  <div id="${id}Body" class="sellform"></div>\n</dialog>\n`;
+  const make = (kind, main, title, desc, url) => {
+    let h = readFileSync("index.html", "utf8").replace(/<main id="main">[\s\S]*?<\/main>/, () => readFileSync(`market/${main}.html`, "utf8").trim())
+      .replace("<body>", `<body data-page="${kind}">`).replace("<!--SEO_LINKS-->", "")
+      .replace(/<script[^>]*src="(?:feed|dinopick|shops)\.js"[^>]*><\/script>\n/g, "").replace(/<script>\(function\(\)\{var v=document\.getElementById\('brandVid'\)[\s\S]*?<\/script>\n?/, "")
+      .replace('<script src="app.js"></script>', '<script src="regions.js"></script>\n<script src="app.js"></script>\n<script src="market.js"></script>')
+      .replace('<script type="module" src="chat.js"></script>', '<script type="module" src="sell.js"></script>\n<script type="module" src="store.js"></script>\n<script type="module" src="chat.js"></script>')
+      .replace('<div id="toast"', dlg("sell", "Sell my things") + "\n" + dlg("store", "Open my store") + '\n<div id="toast"')
+      .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>\n?/g, "")
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`)
+      .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*/g, `$1${esc(desc)}`)
+      .replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*/g, `$1${esc(title)}`)
+      .replace(/(<link rel="canonical" href=")[^"]*"/, `$1${SITE}${url}"`).replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}${url}`)
+      .replace(/((?:src|href|poster)=")(?!https?:|\/|#|mailto:|tel:|data:)(?:\.\/)?/g, "$1/");
+    if (kind === "store") h = h.replace(/<link rel="canonical"[^>]*>\n?/, "").replace(/<nav class="wrap cats"[^>]*><\/nav>\n?/, "");
+    if (!h.includes("market.js") || h.includes("brandVid") || h.includes("picksGrid")) throw new Error("market pages: index.html changed, update scripts/build.mjs");
+    mkdirSync(`${OUT}/${kind === "store" ? "s" : "market"}`, { recursive: true });
+    writeFileSync(`${OUT}/${kind === "store" ? "s" : "market"}/index.html`, h);
+  };
+  make("market", "main", "Buy and sell with people near you, free | Bazardino", "Sell your things to other people or open your own free store page: phones, computers, clothes, cars and more, from people and shops in your country.", "/market/");
+  make("store", "store", "Store | Bazardino", "A store on Bazardino: see its products, call or send a message.", "/market/");
+  urls.push({ loc: "/market/" });
+}
+
 const sm = urls.map((u) => {
   const alt = u.id ? Object.keys(LANGS).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITE}${urlFor(l, u.id)}"/>`).join("") : "";
   return `<url><loc>${SITE}${u.loc}</loc><lastmod>${today}</lastmod>${alt}</url>`;
@@ -208,10 +235,10 @@ const V = Date.now().toString(36);
 import("node:fs").then(({ readdirSync, statSync }) => {
   const walk = (d) => readdirSync(d).flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; });
   for (const f of walk(OUT).filter((f) => f.endsWith(".html"))) {
-    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|feed|dinopick|report|season|theme|shops|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
+    const html = readFileSync(f, "utf8").replace(/((?:src|href)="\/?(?:config|app|feed|market|regions|store|dinopick|report|season|theme|shops|track|sell|chat|account)\.js|href="\/?styles\.css)"/g, `$1?v=${V}"`);
     writeFileSync(f, html);
   }
   // Both modules must import the same fb.js URL so they share one Firebase app.
-  for (const f of ["sell.js", "chat.js", "account.js"]) writeFileSync(`${OUT}/${f}`, readFileSync(`${OUT}/${f}`, "utf8").replaceAll('"./fb.js"', `"./fb.js?v=${V}"`));
+  for (const f of ["sell.js", "store.js", "ai.js", "chat.js", "account.js", "report.js"]) writeFileSync(`${OUT}/${f}`, readFileSync(`${OUT}/${f}`, "utf8").replaceAll('"./fb.js"', `"./fb.js?v=${V}"`).replaceAll('"./ai.js"', `"./ai.js?v=${V}"`));
   console.log(`Built ${products.length * 3} product pages into ${OUT}/ (version ${V})`);
 });

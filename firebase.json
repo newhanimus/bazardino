@@ -6,6 +6,9 @@
       "**/node_modules/**"
     ],
     "cleanUrls": true,
+    "rewrites": [
+      { "source": "/s/**", "destination": "/s/index.html" }
+    ],
     "headers": [
       {
         "source": "**",

@@ -37,7 +37,7 @@ service cloud.firestore {
     // Sellers' listings. Anyone can read live ones; a signed-in seller creates their own;
     // the seller or the site owner can change or remove it.
     function validListing(d) {
-      return d.keys().hasOnly(['uid','sellerName','status','title','price','currency','category','condition','description','highlights','city','contact','country','thumb','photoCount','lang','createdAt'])
+      return d.keys().hasOnly(['uid','sellerName','status','title','price','currency','category','condition','description','highlights','city','contact','country','thumb','photoCount','lang','createdAt','region','delivery','storeId'])
         && d.title is string && d.title.size() > 0 && d.title.size() <= 80
         && (d.price is int || d.price is float) && d.price >= 0
         && d.currency is string && d.currency.size() == 3
@@ -51,8 +51,64 @@ service cloud.firestore {
         && d.thumb is string && d.thumb.size() <= 60000
         && (d.thumb == '' || d.thumb.matches('^data:image/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$'))
         && d.photoCount is int && d.photoCount >= 0 && d.photoCount <= 3
-        && d.status in ['live', 'hidden', 'sold'];
+        && d.status in ['live', 'hidden', 'sold']
+        && (!('region' in d) || (d.region is string && d.region.size() <= 40))
+        && (!('delivery' in d) || d.delivery is bool)
+        && (!('storeId' in d) || d.storeId == '' || (validSlug(d.storeId) && get(/databases/$(db)/documents/stores/$(d.storeId)).data.uid == d.uid && get(/databases/$(db)/documents/stores/$(d.storeId)).data.status == 'live'));
     }
+    // ---------- Stores: one public page per seller, at bazardino.com/s/<link>. The document id is the link. ----------
+    function validSlug(s) { return s is string && s.matches('^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$'); }
+    function shortText(v, n) { return v is string && v.size() <= n; }
+    function phoneText(v) { return v is string && v.size() <= 30 && v.matches('^[0-9+(). /-]*$'); }
+    function linkText(v) { return v is string && v.size() <= 150 && (v == '' || v.matches('^https://[^ \"\'<>]+$')); }
+    function validStore(d) {
+      return d.keys().hasOnly(['uid','status','lang','createdAt','updatedAt','name','type','tagline','about','country','region','city','address','phone','whatsapp','hours','delivery','facebook','instagram','tiktok','website','logo','color'])
+        && d.keys().hasAll(['uid','status','createdAt','updatedAt','name','type','country','phone'])
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 50
+        && d.type in ['computers','phones','appliances','clothes','shoes','beauty','furniture','kids','cars','parts','realestate','sports','tools','food','services','other']
+        && shortText(d.tagline, 100) && shortText(d.about, 1000) && d.country is string && d.country.size() == 2
+        && shortText(d.region, 40) && shortText(d.city, 60) && shortText(d.address, 120) && shortText(d.hours, 100)
+        && phoneText(d.phone) && phoneText(d.whatsapp) && d.delivery is bool && d.lang in ['en', 'fr', 'ar']
+        && linkText(d.facebook) && linkText(d.instagram) && linkText(d.tiktok) && linkText(d.website)
+        && d.logo is string && d.logo.size() <= 40000 && (d.logo == '' || d.logo.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'))
+        && d.color is string && d.color.matches('^#[0-9a-f]{6}$')
+        && d.updatedAt == request.time;
+    }
+    match /stores/{sid} {
+      // "resource == null": anyone may check that a link is still free.
+      allow get: if resource == null || resource.data.status == 'live' || isOwner() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow list: if resource.data.status == 'live' || isOwner() || (request.auth != null && resource.data.uid == request.auth.uid);
+      // One store per account: the store and storeOwners/<uid> are created together.
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid
+        && validSlug(sid) && !(sid in ['admin','bazardino','market','store','stores','support','help','contact','about','deals','login','official','new'])
+        && request.resource.data.status == 'live' && request.resource.data.createdAt == request.time
+        && !exists(/databases/$(db)/documents/storeOwners/$(request.auth.uid))
+        && getAfter(/databases/$(db)/documents/storeOwners/$(request.auth.uid)).data.slug == sid
+        && validStore(request.resource.data);
+      // The seller edits their own store; only the site owner can block it or unblock it.
+      allow update: if request.auth != null && request.resource.data.uid == resource.data.uid && request.resource.data.createdAt == resource.data.createdAt
+        && ((resource.data.uid == request.auth.uid && resource.data.status == 'live' && request.resource.data.status == 'live' && validStore(request.resource.data))
+          || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt']) && request.resource.data.status in ['live', 'blocked'] && isOwner()));
+      allow delete: if request.auth != null && ((resource.data.uid == request.auth.uid && resource.data.status == 'live') || isOwner());
+      match /media/{m} {
+        allow read: if true;
+        allow create, update: if request.auth != null && m == 'cover'
+          && getAfter(/databases/$(db)/documents/stores/$(sid)).data.uid == request.auth.uid
+          && request.resource.data.keys().hasOnly(['data']) && request.resource.data.data is string && request.resource.data.data.size() <= 300000
+          && request.resource.data.data.matches('^data:image/jpeg;base64,.*');
+        allow delete: if request.auth != null && (get(/databases/$(db)/documents/stores/$(sid)).data.uid == request.auth.uid || isOwner());
+      }
+    }
+    match /storeOwners/{uid} {
+      allow get: if request.auth != null && (request.auth.uid == uid || isOwner());
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['slug']) && validSlug(request.resource.data.slug)
+        && getAfter(/databases/$(db)/documents/stores/$(request.resource.data.slug)).data.uid == uid;
+      // Freed only when the store itself is deleted, so a blocked seller can't just open another one.
+      allow delete: if request.auth != null && (request.auth.uid == uid || isOwner())
+        && !existsAfter(/databases/$(db)/documents/stores/$(resource.data.slug));
+    }
+
     match /listings/{id} {
       allow read: if resource.data.status == 'live' || isOwner() || (request.auth != null && resource.data.uid == request.auth.uid);
       allow create: if request.auth != null && request.resource.data.uid == request.auth.uid

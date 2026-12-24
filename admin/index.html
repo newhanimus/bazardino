@@ -258,6 +258,12 @@ code{font-size:13px;background:var(--bg2);padding:1px 5px;border-radius:6px}
   </section>
 
   <section class="card">
+   <h2>🏪 Stores</h2>
+   <div id="storeList"><p class="mute">Loading…</p></div>
+   <p class="note">Anyone can open a store page for free. Block hides a store and its items; only you can unblock it.</p>
+  </section>
+
+  <section class="card">
    <h2>Newest listings</h2>
    <div id="pending"><p class="mute">Loading…</p></div>
    <p class="note">Sellers' listings go live as soon as the AI writes them. Remove anything that breaks the rules here.</p>
@@ -355,7 +361,7 @@ async function load() {
   const clicks = snap ? snap.docs.map((d) => d.data()).filter((c) => c.s && c.s !== "undefined") : [];
   paintClicks(clicks);
   await paintEarnings(clicks); paintCosts(); paintReports(); mailInit();
-  paintPending();
+  paintPending(); paintStores();
   fetch("/data/autopilot.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null).then((a) => {
     $("lastRun").textContent = a && a.lastRun ? `Last autopilot run: ${a.lastRun}. Added: ${(a.added || []).join(", ") || "nothing new"}.` : "The autopilot hasn't run yet. Its first run is next Monday.";
   }).catch(() => {});
@@ -624,6 +630,25 @@ $("pending").addEventListener("click", async (e) => {
   b.disabled = true;
   try { for (let i = 0; i < 3; i++) await deleteDoc(doc(db, "listings", b.dataset.rm, "photos", String(i))).catch(() => {}); await deleteDoc(doc(db, "listings", b.dataset.rm)); toast("Removed"); paintPending(); }
   catch (er) { b.disabled = false; toast("Couldn't remove: " + er.code); }
+});
+
+async function paintStores() {
+  try {
+    const rows = (await getDocs(query(collection(db, "stores"), orderBy("createdAt", "desc"), limit(100)))).docs.map((d) => ({ id: d.id, ...d.data() }));
+    $("storeList").innerHTML = rows.length ? `<table><tbody>${rows.map((r) => `<tr><td><a href="/s/${esc(r.id)}" target="_blank" rel="noopener">${esc(r.name)}</a>${r.status === "blocked" ? " · <b>Blocked</b>" : ""}<div class="note">${esc(r.type)} · ${esc([r.city, r.region, r.country].filter(Boolean).join(", "))} · ${esc(r.phone)}</div></td><td><button type="button" data-block="${esc(r.id)}" data-to="${r.status === "blocked" ? "live" : "blocked"}" style="min-height:36px">${r.status === "blocked" ? "Unblock" : "Block"}</button></td></tr>`).join("")}</tbody></table>` : `<p class="mute">No stores yet. They appear here as soon as sellers open one.</p>`;
+  } catch (e) { $("storeList").innerHTML = `<p class="mute">Couldn't load stores (${esc(e.code || "")}).</p>`; }
+}
+$("storeList").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-block]"); if (!b) return;
+  b.disabled = true; const id = b.dataset.block, to = b.dataset.to;
+  try {
+    const its = (await getDocs(query(collection(db, "listings"), where("storeId", "==", id)))).docs, from = to === "live" ? "hidden" : "live", next = to === "live" ? "live" : "hidden";
+    const items = async () => { for (const x of its) if (x.data().status === from) await setDoc(x.ref, { status: next }, { merge: true }); };
+    if (to === "blocked") await items();
+    await setDoc(doc(db, "stores", id), { status: to, updatedAt: serverTimestamp() }, { merge: true });
+    if (to === "live") await items();
+    toast(to === "live" ? "Unblocked" : "Blocked"); paintStores();
+  } catch (er) { b.disabled = false; toast("Couldn't change it: " + er.code); }
 });
 
 function paintSettings() {

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="impact-site-verification" value="6697502d-3d2e-469c-86e7-e1044e732e2e">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bazardino: trending products, and sell anything in 30 seconds with AI</title>
-<meta name="description" content="Bazardino is a friendly worldwide marketplace. Pick your country, discover trending products, sell what you don't need, and and sell anything in 30 seconds: just say what it is and AI writes the listing.">
+<title>Bazardino: the best deals from all the stores, 20% to 99% off</title>
+<meta name="description" content="The biggest discounts from AliExpress, SHEIN, eBay and more, delivered to your country, updated every day. Also buy and sell with people near you, or open your own free store page.">
 <meta property="og:title" content="Bazardino">
-<meta property="og:description" content="The friendly bazaar: trending products and local listings in your country. Sell anything in 30 seconds with AI.">
+<meta property="og:description" content="The biggest discounts from all the stores, every day. Buy and sell with people near you, or open your own free store page.">
 <meta property="og:image" content="https://bazardino.com/assets/og.jpg">
 <link rel="canonical" href="https://bazardino.com/">
 <meta property="og:url" content="https://bazardino.com/">
@@ -46,16 +46,17 @@
         <span id="inboxCount" class="badge" hidden>0</span>
       </button>
       <button class="acctbtn" id="acctBtn" type="button" title="Sign in"><span class="lbl">Sign in</span></button>
-      <button class="sellbtn" id="sellBtn" type="button" data-t="sell">Sell an item</button>
+      <button class="sellbtn" id="sellBtn" type="button" data-t="sell">Sell my things</button>
     </div>
   </div>
   <form class="wrap search" id="searchForm" role="search">
     <select id="catSel" aria-label="Category"></select>
-    <input id="q" type="search" autocomplete="off" data-tp="searchPh" placeholder="Search products and listings">
+    <input id="q" type="search" autocomplete="off" data-tp="searchPh" placeholder="Search deals">
     <button type="submit" data-t="search">Search</button>
   </form>
   <nav class="wrap cats" id="cats" aria-label="Categories"></nav>
 </header>
+<nav class="sitetabs" aria-label="Bazardino"><div class="wrap"><a href="/" data-tab="home"><span aria-hidden="true">🔥</span> <b data-t="tabDeals">Store deals</b></a><a href="/market/" data-tab="market"><span aria-hidden="true">🤝</span> <b data-t="tabMarket">Buy &amp; sell between people</b></a></div></nav>
 
 <main id="main">
   <section class="hero">
@@ -63,15 +64,15 @@
       <div>
         <p class="kicker" id="heroKicker"></p>
         <h1 id="heroTitle">The friendly bazaar</h1>
-        <p class="lead" data-t="heroSub">Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.</p>
+        <p class="lead" data-t="heroSub">The biggest discounts from all the stores, in one place. Dino and Hunter look for new ones every day.</p>
         <div class="herobtns">
           <a class="btn primary" href="#picks" data-t="heroDeals">See today's deals</a>
-          <button class="btn ghost" type="button" id="heroSell" data-t="sellFree">Sell for free</button>
+          <a class="btn ghost" id="heroSell" href="/market/" data-t="sellFree">Sell my things to other people</a>
         </div>
         <ul class="heropoints">
-          <li data-t="p1">AI writes your listing for you</li>
-          <li data-t="p2">The trending products everyone wants</li>
-          <li data-t="p3">Free to post, in 40+ countries</li>
+          <li data-t="p1">New deals every day</li>
+          <li data-t="p2">Biggest discounts first</li>
+          <li data-t="p3">Only what delivers to your country</li>
         </ul>
       </div>
       <div class="herovid">
@@ -106,32 +107,9 @@
 
   <section class="band dinopick reveal" id="dinopick" hidden></section>
 
-  <section class="band alt reveal" id="local">
-    <div class="wrap">
-      <div class="sechead">
-        <h2 id="localTitle">Local listings</h2>
-        <div class="filters">
-          <select id="fCond" aria-label="Condition"></select>
-          <input id="fMin" type="number" inputmode="numeric" min="0" data-tp="min" placeholder="Min price" aria-label="Min price">
-          <input id="fMax" type="number" inputmode="numeric" min="0" data-tp="max" placeholder="Max price" aria-label="Max price">
-          <select id="fSort" aria-label="Sort"></select>
-        </div>
-      </div>
-      <div class="grid" id="localGrid"></div>
-      <div class="empty" id="localEmpty" hidden>
-        <img src="assets/logo-160.webp" alt="" width="140" height="135">
-        <p id="localEmptyText"></p>
-        <button class="btn primary" type="button" id="emptySell" data-t="sellFree">Sell for free</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="band trust reveal">
-    <div class="wrap trustgrid">
-      <div><h3 data-t="t1h">Sell in 30 seconds</h3><p data-t="t1p">Tell us what you're selling in one sentence. Our AI writes a listing that makes buyers want it.</p></div>
-      <div><h3 data-t="t2h">Stay safe</h3><p data-t="t2p">Meet in a public place, check the item before paying, and never send money in advance.</p></div>
-      <div><h3 data-t="t3h">Made for your country</h3><p data-t="t3p">Local prices in your currency, local sellers, and the right online store for where you live.</p></div>
-    </div>
+  <section class="band alt reveal mkcta">
+    <div class="wrap mkctain"><div><h2 data-t="mkT">Sell your things to other people</h2><p data-t="mkP">Post what you don't use anymore, or open your own store page. It's free.</p></div>
+      <div class="herobtns"><a class="btn primary" href="/market/?sell=1" data-t="sellFree">Sell my things to other people</a><a class="btn" href="/market/?store=new" data-t="mkOpen">Open my store</a></div></div>
   </section>
 </main>
 
@@ -157,11 +135,6 @@
   <div id="itemBody"></div>
 </dialog>
 
-<dialog id="sellDlg" aria-labelledby="sellTitle">
-  <div class="dlghead"><h2 id="sellTitle">Sell with AI</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
-  <div id="sellBody" class="sellform"></div>
-</dialog>
-
 <dialog id="chatDlg" class="chatdlg" aria-labelledby="chatTitle">
   <div class="dlghead"><h2 id="chatTitle">Messages</h2><button class="x" type="button" data-close aria-label="Close">×</button></div>
   <div id="chatBody"></div>
@@ -185,7 +158,6 @@
 <script src="app.js"></script>
 <script src="feed.js"></script>
 <script src="dinopick.js" defer></script>
-<script type="module" src="sell.js"></script>
 <script type="module" src="chat.js"></script>
 <script type="module" src="account.js"></script>
 <script type="module" src="report.js"></script>

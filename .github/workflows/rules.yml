@@ -1,0 +1,25 @@
+name: Test security rules
+
+# Checks who can read and change stores and listings, with a local copy of the database. Touches nothing live.
+on:
+  push:
+    paths: ["firestore.rules", "tests/**", ".github/workflows/rules.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm i --no-save --no-package-lock firebase @firebase/rules-unit-testing
+      - run: npx -y firebase-tools@latest emulators:exec --only firestore --project demo-bazardino "node --test tests/rules.test.mjs"

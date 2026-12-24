@@ -14,11 +14,11 @@
   /* ---------- text ---------- */
   const T = {
     en: {
-      skip: "Skip to content", language: "Language", sell: "Sell an item", sellFree: "Sell for free", search: "Search",
-      searchPh: "Search products and listings", all: "All categories", browse: "Browse listings", heroDeals: "See today's deals", tagHot: "🔥 Hot today",
+      skip: "Skip to content", language: "Language", sell: "Sell my things", sellFree: "Sell my things to other people", tabDeals: "Store deals", tabMarket: "Buy & sell between people", mkT: "Sell your things to other people", mkP: "Post what you don't use anymore, or open your own store page with your products. It's free.", mkOpen: "Open my store", search: "Search",
+      searchPh: "Search deals", searchPhM: "Search items and stores", all: "All categories", browse: "Browse listings", heroDeals: "See today's deals", tagHot: "🔥 Hot today",
       kicker: "Bazardino {flag} {country}", heroTitle: "The friendly bazaar for {country}",
-      heroSub: "Discover the hottest products of the moment, and sell anything in 30 seconds: just say what it is and our AI writes the listing.",
-      p1: "AI writes your listing for you", p2: "The trending products everyone wants", p3: "Free to post, in 40+ countries",
+      heroSub: "The biggest discounts from all the stores, in one place. Dino and Hunter look for new ones every day.",
+      p1: "New deals every day", p2: "Biggest discounts first", p3: "Only what delivers to your country",
       trending: "Trending in {country}", trendingNote: "The most wanted products right now. Compare prices on {store}.", compareAt: "Also compare at:",
       local: "Local listings in {country}", noLocal: "No listings in {country} yet. Be the first to sell here, it's free.",
       noResults: "Nothing matches your search. Try another word or category.",
@@ -45,11 +45,11 @@
       dealTag: "Trending", localTag: "Local", fullPage: "Open the full product page"
     },
     fr: {
-      skip: "Aller au contenu", language: "Langue", sell: "Vendre", sellFree: "Vendre gratuitement", search: "Rechercher",
-      searchPh: "Rechercher produits et annonces", all: "Toutes les catégories", browse: "Voir les annonces", heroDeals: "Voir les bons plans", tagHot: "🔥 Top du jour",
+      skip: "Aller au contenu", language: "Langue", sell: "Vendre mes affaires", sellFree: "Vendre mes affaires à d'autres personnes", tabDeals: "Bons plans", tabMarket: "Entre particuliers", mkT: "Vendez vos affaires à d'autres personnes", mkP: "Publiez ce que vous n'utilisez plus, ou ouvrez votre propre page boutique avec vos produits. C'est gratuit.", mkOpen: "Ouvrir ma boutique", search: "Rechercher",
+      searchPh: "Rechercher une offre", searchPhM: "Rechercher un article ou une boutique", all: "Toutes les catégories", browse: "Voir les annonces", heroDeals: "Voir les bons plans", tagHot: "🔥 Top du jour",
       kicker: "Bazardino {flag} {country}", heroTitle: "Le bazar sympa de {country}",
-      heroSub: "Découvrez les produits les plus en vogue et vendez n'importe quoi en 30 secondes : dites ce que c'est, notre IA rédige l'annonce.",
-      p1: "L'IA rédige votre annonce", p2: "Les produits tendance que tout le monde veut", p3: "Publication gratuite, dans plus de 40 pays",
+      heroSub: "Les plus grosses remises de toutes les boutiques, au même endroit. Dino et Hunter en cherchent de nouvelles chaque jour.",
+      p1: "De nouvelles offres chaque jour", p2: "Les plus fortes remises d'abord", p3: "Uniquement ce qui est livré chez vous",
       trending: "Tendances en {country}", trendingNote: "Les produits les plus recherchés en ce moment. Comparez les prix sur {store}.", compareAt: "Comparez aussi sur :",
       local: "Annonces en {country}", noLocal: "Aucune annonce en {country} pour l'instant. Soyez le premier à vendre ici, c'est gratuit.",
       noResults: "Aucun résultat. Essayez un autre mot ou une autre catégorie.",
@@ -76,11 +76,11 @@
       dealTag: "Tendance", localTag: "Local", fullPage: "Ouvrir la fiche produit complète"
     },
     ar: {
-      skip: "انتقل إلى المحتوى", language: "اللغة", sell: "بِع منتجًا", sellFree: "بِع مجانًا", search: "بحث",
-      searchPh: "ابحث عن منتجات وإعلانات", all: "كل الفئات", browse: "تصفح الإعلانات", heroDeals: "شاهد عروض اليوم", tagHot: "🔥 الأكثر رواجاً",
+      skip: "انتقل إلى المحتوى", language: "اللغة", sell: "بِع أغراضك", sellFree: "بِع أغراضك لأشخاص آخرين", tabDeals: "عروض المتاجر", tabMarket: "بيع وشراء بين الناس", mkT: "بِع أغراضك لأشخاص آخرين", mkP: "انشر ما لم تعد تستعمله، أو افتح صفحة متجرك الخاصة بمنتجاتك. مجانًا.", mkOpen: "افتح متجرك", search: "بحث",
+      searchPh: "ابحث عن عرض", searchPhM: "ابحث عن سلعة أو متجر", all: "كل الفئات", browse: "تصفح الإعلانات", heroDeals: "شاهد عروض اليوم", tagHot: "🔥 الأكثر رواجاً",
       kicker: "بازاردينو {flag} {country}", heroTitle: "البازار الودود في {country}",
-      heroSub: "اكتشف أكثر المنتجات رواجًا الآن، وبِع أي شيء في 30 ثانية: قل ما هو ويكتب الذكاء الاصطناعي الإعلان.",
-      p1: "الذكاء الاصطناعي يكتب إعلانك", p2: "المنتجات الرائجة التي يريدها الجميع", p3: "النشر مجاني في أكثر من 40 دولة",
+      heroSub: "أكبر التخفيضات من كل المتاجر في مكان واحد. دينو وهانتر يبحثان عن عروض جديدة كل يوم.",
+      p1: "عروض جديدة كل يوم", p2: "أكبر الخصومات أولًا", p3: "فقط ما يُشحن إلى بلدك",
       trending: "الرائج في {country}", trendingNote: "أكثر المنتجات طلبًا الآن. قارن الأسعار على {store}.", compareAt: "قارن أيضًا على:",
       local: "إعلانات في {country}", noLocal: "لا توجد إعلانات في {country} بعد. كن أول من يبيع هنا، النشر مجاني.",
       noResults: "لا توجد نتائج. جرّب كلمة أو فئة أخرى.",
@@ -138,30 +138,13 @@
     services: '<path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3.5 17.5l3 3 5.7-5.7a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5z"/>',
     other: '<path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/>'
   };
-  const PICON = {
-    "candle-warmer": '<path d="M8 3h8l2 6H6z"/><path d="M12 9v4"/><rect x="8" y="14" width="8" height="7" rx="1.5"/><path d="M12 14v-1"/>',
-    "marshmallow-comforter": '<path d="M3 18v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5"/><path d="M3 15h18M5 18v2M19 18v2"/><path d="M6 10V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/>',
-    "tv-backlight": '<rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8.5 20h7M12 16v4"/><path d="M1.5 3.5l2 2M22.5 3.5l-2 2M1.5 17.5l2-2M22.5 17.5l-2-2"/>',
-    "slipper-socks": '<path d="M8 3h6v9l4.5 3.5a3 3 0 0 1-1.8 5.5H10a4 4 0 0 1-4-4V3z"/><path d="M8 7h6"/>',
-    "frost-cover": '<path d="M4.5 15l2-6h11l2 6z"/><path d="M3 15h18v3H3z"/><path d="M12 2v5M9.8 3.3l4.4 2.4M14.2 3.3 9.8 5.7"/>',
-    "razor-blades": '<path d="M5.5 4h13v4h-13z"/><path d="M12 8v13M8.5 6h7"/>',
-    "face-brush": '<circle cx="12" cy="8" r="5"/><path d="M12 13v8M9.5 6.5h.01M12 5.5h.01M14.5 6.5h.01M10 9h.01M14 9h.01M12 10h.01"/>',
-    "pillow-speaker": '<path d="M3.5 9c0-2 1-3 3-3h11c2 0 3 1 3 3v4c0 2-1 3-3 3h-11c-2 0-3-1-3-3z"/><path d="M8.5 11h.01M12 9.5a2 2 0 0 1 0 3M14.5 8a4 4 0 0 1 0 6"/>',
-    "crank-radio": '<rect x="3" y="8" width="15" height="11" rx="2"/><circle cx="8" cy="13.5" r="2.5"/><path d="M12.5 12h3M12.5 15h3M6 8l8-5M18 11h3v5"/>',
-    "wooden-train": '<rect x="3" y="9" width="10" height="7" rx="1"/><path d="M13 12h6v4h-6M6 9V6h4v3"/><circle cx="6" cy="18.5" r="1.5"/><circle cx="11" cy="18.5" r="1.5"/><circle cx="17" cy="18.5" r="1.5"/>',
-    "suction-hooks": '<path d="M5 6a7 3 0 0 0 14 0"/><path d="M12 9v6a3 3 0 0 1-6 0"/>',
-    "balcony-solar": '<path d="M3 17 6 7h12l3 10z"/><path d="M4.5 12h15M9 7l-1 10M15 7l1 10M12 17v4"/>',
-    "pizza-steel": '<path d="M12 3 3 19h18z"/><path d="M5.5 15h13"/><circle cx="11" cy="12" r="1"/><circle cx="13.5" cy="16.8" r="1"/>',
-    "compression-socks": '<path d="M9 2h6v11l3.5 3a3 3 0 0 1-2 5H11a4 4 0 0 1-4-4V2z"/><path d="M9 5h6M9 8h6"/>'
-  };
-  const PCOL = ["#e8562a", "#3b6fd8", "#2f9e5e", "#c2418c", "#e09a10", "#7451c9", "#14857a", "#b0562a"];
-  // Free-to-use Unsplash photo of this kind of product (not the exact Amazon item: Amazon only allows its photos through its API).
-  const pPhoto = (p, w) => (/^photo-[0-9a-f-]+$/.test(String(p.photo || "")) ? `https://images.unsplash.com/${p.photo}?w=${w || 600}&h=${Math.round((w || 600) * 0.75)}&fit=crop&auto=format&q=70` : "");
-  const pPic = (p, w) => pPhoto(p, w) ? `<img class="pphoto" src="${esc(pPhoto(p, w))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">${pIcon(p)}` : pIcon(p);
-  const pIcon = (p) => (PICON[p.id] ? `<svg viewBox="0 0 24 24" aria-hidden="true">${PICON[p.id]}</svg>` : svg(p.category));
-  const pColor = (p) => PCOL[Math.max(0, S.products.indexOf(p)) % PCOL.length];
   const HEART ='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.2 5 6.7 5c2 0 3.4 1.1 5.3 3 1.9-1.9 3.3-3 5.3-3 3.5 0 5.5 3.6 4.2 6.8C19.5 16.4 12 21 12 21z"/></svg>';
   const svg = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k] || ICON.other}</svg>`;
+
+  // Which page this is: "home" (store deals), "market" (people's items and stores) or "store" (one seller's page).
+  const PAGE = document.body.dataset.page || "home";
+  const PEOPLE_ONLY = ["realestate", "services"]; // kinds that only people sell, never in the store deals
+  const PAGE_CATS = PAGE === "home" ? CATS.filter((k) => !PEOPLE_ONLY.includes(k)) : CATS;
 
   /* ---------- state ---------- */
   const detectLang = () => { const l = (navigator.language || "en").slice(0, 2); return T[l] ? l : "en"; };
@@ -176,9 +159,12 @@
   };
   const S = {
     lang: store.get("lang", detectLang()), country: detectCountry(), cat: "all", q: "",
-    cond: "any", min: "", max: "", sort: "new", savedOnly: false,
-    saved: new Set(store.get("saved", [])), products: [], listings: []
+    savedOnly: false, saved: new Set(store.get("saved", []))
   };
+  { // links such as /market/?q=iphone&cat=tech
+    const u = new URLSearchParams(location.search), c = u.get("cat");
+    if (PAGE !== "store") { S.q = (u.get("q") || "").trim().slice(0, 80); if (c && PAGE_CATS.includes(c)) S.cat = c; }
+  }
   store.set("country", S.country); // one source of truth for deals, affiliate links and colors
   const t = (k, vars) => { let s = (T[S.lang] && T[S.lang][k]) ?? T.en[k] ?? k; if (vars) for (const [a, b] of Object.entries(vars)) s = s.split("{" + a + "}").join(b); return s; };
   const L = (o) => (o && typeof o === "object" ? o[S.lang] ?? o.en ?? "" : o ?? "");
@@ -188,22 +174,7 @@
   const cName = (code) => { try { return new Intl.DisplayNames([S.lang], { type: "region" }).of(code); } catch { return code; } };
   const locale = () => (S.lang === "ar" ? "ar-" : S.lang + "-") + S.country;
   const money = (n, cur) => { try { return new Intl.NumberFormat(locale(), { style: "currency", currency: cur, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n); } catch { return n + " " + cur; } };
-  const storeName = (amz) => "Amazon." + amz.replace(/^amazon\./, "");
-  const FRANCO = ["FR", "BE", "LU", "CH", "DZ", "MA", "TN", "SN", "CI", "CM"];
-  // Stores for a product, the ones that pay us a commission first. When no local store pays,
-  // AliExpress (pays, ships almost everywhere) leads and the local stores follow as "compare at".
-  const AE_NO = ["IN", "ID"];
-  const paid = (u) => !!(window.BZ && window.BZ.affiliate && window.BZ.affiliate(u) !== u);
-  const aeSearch = (q) => ({ name: "AliExpress", domain: "aliexpress.com", url: `https://www.aliexpress.com/w/wholesale-${encodeURIComponent(String(q || "").trim().replace(/\s+/g, "-"))}.html` });
-  const shopsFor = (p, max) => {
-    let list = window.BZShops ? window.BZShops.forProduct(FRANCO.includes(S.country) && p.name && p.name.fr ? p.name.fr : p.query, S.country, max + 8) : [];
-    const pays = list.filter((x) => paid(x.url)), rest = list.filter((x) => !paid(x.url));
-    list = pays.length || AE_NO.includes(S.country) ? pays.concat(rest) : [aeSearch(p.query)].concat(rest);
-    return list.slice(0, max);
-  };
-  const amazonUrl = (p) => { const c = country(); const tag = (CFG.amazonTags || {})[c.amz]; return `https://www.${c.amz}/s?k=${encodeURIComponent(p.query)}${tag ? "&tag=" + encodeURIComponent(tag) : ""}`; };
   const toast = (m) => { const el = $("toast"); el.textContent = m; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); };
-  const verdictLabel = (v) => t(v === "skip" ? "skipv" : v === "depends" ? "depends" : "worth");
 
   /* ---------- static text ---------- */
   function applyText() {
@@ -215,117 +186,24 @@
     const c = country(), name = cName(c.code);
     $("countryFlag").innerHTML = flagImg(c.code);
     $("countryName").textContent = name;
-    $("heroKicker").textContent = t("kicker", { flag: "", country: name }).replace(/\s+/g, " ").trim();
-    $("heroTitle").textContent = t("heroTitle", { country: name });
-    $("localTitle").textContent = t("local", { country: name });
+    if ($("heroKicker")) $("heroKicker").textContent = t("kicker", { flag: "", country: name }).replace(/\s+/g, " ").trim();
+    if ($("heroTitle")) $("heroTitle").textContent = t("heroTitle", { country: name });
     $("savedBtn").title = t("saved");
-    const catOpts = `<option value="all">${esc(t("all"))}</option>` + CATS.map((k) => `<option value="${k}">${esc(t("cat_" + k))}</option>`).join("");
-    $("catSel").innerHTML = catOpts; $("catSel").value = S.cat;
-    const conds = ["new", "likeNew", "used", "forParts"];
-    $("fCond").innerHTML = `<option value="any">${esc(t("anyCond"))}</option>` + conds.map((k) => `<option value="${k}">${esc(t(k))}</option>`).join("");
-    $("fCond").value = S.cond;
-    $("fSort").innerHTML = [["new", "sortNew"], ["low", "sortLow"], ["high", "sortHigh"]].map(([v, k]) => `<option value="${v}">${esc(t(k))}</option>`).join("");
-    $("fSort").value = S.sort;
-    $("cats").innerHTML = ["all", ...CATS.filter((k) => k !== "realestate" && k !== "services")].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
+    if (PAGE !== "home") $("q").placeholder = t("searchPhM");
+    $("catSel").innerHTML = `<option value="all">${esc(t("all"))}</option>` + PAGE_CATS.map((k) => `<option value="${k}">${esc(t("cat_" + k))}</option>`).join(""); $("catSel").value = S.cat;
+    if ($("cats")) $("cats").innerHTML = ["all", ...PAGE_CATS].map((k) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${svg(k)}${esc(k === "all" ? t("all") : t("cat_" + k))}</button>`).join("");
     $("yr").textContent = new Date().getFullYear();
   }
 
   /* ---------- filtering ---------- */
   const matches = (text) => !S.q || text.toLowerCase().includes(S.q.toLowerCase());
-  function localList() {
-    let l = S.listings.filter((x) => x.country === S.country
-      && (S.cat === "all" || x.category === S.cat)
-      && (S.cond === "any" || x.condition === S.cond)
-      && (S.min === "" || x.price >= +S.min) && (S.max === "" || x.price <= +S.max)
-      && matches([x.title, x.description, x.city].join(" "))
-      && (!S.savedOnly || S.saved.has("l:" + x.id)));
-    l.sort((a, b) => S.sort === "low" ? a.price - b.price : S.sort === "high" ? b.price - a.price : String(b.date).localeCompare(String(a.date)));
-    return l;
-  }
-
-  /* ---------- rendering ---------- */
-  function listingCard(x) {
-    const key = "l:" + x.id, photo = safeImg(x.thumb);
-    return `<article class="card">
-      <button type="button" class="thumb" style="background:${CAT_COLOR[x.category] || CAT_COLOR.other}" data-open="${esc(key)}" aria-label="${esc(x.title)}">
-        ${photo ? `<img src="${esc(photo)}" alt="" loading="lazy">` : svg(x.category)}</button>
-      <button type="button" class="heart" data-save="${esc(key)}" aria-pressed="${S.saved.has(key)}" aria-label="${esc(t("saved"))}">${HEART}</button>
-      <div class="cbody">
-        <div class="price">${esc(money(Number(x.price) || 0, x.currency || country().cur))}</div>
-        <h3><button type="button" data-open="${esc(key)}">${esc(x.title)}</button></h3>
-        <div class="meta">${esc(x.city)} · ${esc(t(x.condition) || "")}</div>
-      </div></article>`;
-  }
   function render() {
-    // keep the heart toggles positioned on their card
-    const local = localList();
-    $("localGrid").innerHTML = local.map(listingCard).join("");
-    const anyHere = S.listings.some((x) => x.country === S.country);
-    $("localEmpty").hidden = local.length > 0;
-    $("localEmptyText").textContent = S.savedOnly ? t("savedNone") : anyHere ? t("noResults") : t("noLocal", { country: cName(S.country) });
-    $("emptySell").hidden = S.savedOnly || anyHere;
     $("savedCount").textContent = S.saved.size;
     $("savedBtn").setAttribute("aria-pressed", S.savedOnly);
     if (window.BZFeed) window.BZFeed.render();
+    if (window.BZMarket) window.BZMarket.render();
     if (window.BZDinoPick) window.BZDinoPick.render(); if (window.BZSeasons) window.BZSeasons.paint();
-    document.querySelectorAll(".chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
-  }
-
-  /* ---------- item dialog ---------- */
-  const list = (arr) => `<ul>${(arr || []).map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
-  const CTX = { en: { msg: "Message seller", offer: "Make offer", ask: "Is this still available?" }, fr: { msg: "Écrire au vendeur", offer: "Faire une offre", ask: "Est-ce toujours disponible ?" }, ar: { msg: "راسل البائع", offer: "قدّم عرضًا", ask: "هل ما زال متوفرًا؟" } };
-  const CT = () => CTX[S.lang] || CTX.en;
-  function openItem(key) {
-    const [kind, id] = key.split(/:(.+)/);
-    const dlg = $("itemDlg"), body = $("itemBody");
-    if (kind === "p") {
-      const p = S.products.find((x) => x.id === id); if (!p) return;
-      const r = p.sell || {}, c = country();
-      $("itemTitle").textContent = L(p.name);
-      body.innerHTML = `
-        <div class="ibig" style="background:${pColor(p)}">${pPic(p, 900)}</div>
-        <div class="facts"><span>${esc(t("dealTag"))}</span><span>${esc(t("cat_" + p.category))}</span><span>${esc(L(p.signal))}</span></div>
-        <p style="margin:0;font-size:18px">${esc(L(r.pitch))}</p>
-        <section class="review">
-          <h3>${esc(t("honest"))}</h3>
-          <div class="good"><div class="lbl">${esc(t("pros"))}</div>${list(L(r.highlights))}</div>
-          <div><div class="lbl">${esc(t("bestFor"))}</div><p style="margin:2px 0 0">${esc(L(r.perfectFor))}</p></div>
-          <p class="note">${esc(t("aiNote"))}</p>
-        </section>
-        ${(() => { const sh = shopsFor(p, 4); if (!sh.length) return `<a class="btn primary wide" href="${esc(amazonUrl(p))}" data-aff="${esc(amazonUrl(p))}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(c.amz)}">${esc(t("seeOn", { store: storeName(c.amz) }))}</a>`;
-          return `<a class="btn primary wide" href="${esc(sh[0].url)}" data-aff="${esc(sh[0].url)}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(sh[0].domain)}">${esc(t("seeOn", { store: sh[0].name }))}</a>
-          ${sh.length > 1 ? `<div class="compare"><span class="note">${esc(t("compareAt"))}</span>${sh.slice(1).map((x) => `<a href="${esc(x.url)}" data-aff="${esc(x.url)}" target="_blank" rel="sponsored noopener" data-track="${esc(p.id)}" data-store="${esc(x.domain)}">${esc(x.name)}</a>`).join("")}</div>` : ""}`; })()}
-        <a class="note" href="${S.lang === "en" ? "" : "/" + S.lang}/p/${esc(p.id)}/">${esc(t("fullPage"))}</a>
-        <p class="note">${esc(t("disclosure"))}</p>`;
-    } else {
-      const x = S.listings.find((y) => y.id === id); if (!x) return;
-      const thumb = safeImg(x.thumb);
-      $("itemTitle").textContent = x.title;
-      const date = x.created ? x.created.toLocaleDateString(locale(), { day: "numeric", month: "long", year: "numeric" }) : "";
-      body.innerHTML = `
-        <div class="photos" id="lPhotos">${thumb ? `<img src="${esc(thumb)}" alt="">` : `<div class="ibig" style="background:${CAT_COLOR[x.category] || CAT_COLOR.other};width:100%">${svg(x.category)}</div>`}</div>
-        <div class="price">${esc(money(Number(x.price) || 0, x.currency || country().cur))}</div>
-        <div class="facts"><span>${esc(x.city)}</span><span>${esc(t(x.condition))}</span><span>${esc(t("cat_" + x.category))}</span>${date ? `<span>${esc(t("posted", { date }))}</span>` : ""}</div>
-        <p style="margin:0;white-space:pre-line">${esc(x.description)}</p>
-        ${(x.highlights || []).length ? `<section class="review"><div class="good"><div class="lbl">${esc(t("pros"))}</div>${list(x.highlights)}</div></section>` : ""}
-        <p class="note">${esc(t("safety"))}</p>
-        <button type="button" class="chipask" id="askAvail">💬 ${esc(CT().ask)}</button>
-        <div class="dealbtns">
-          <button type="button" class="btn primary" id="msgSeller">${esc(CT().msg)}</button>
-          ${Number(x.price) > 0 ? `<button type="button" class="btn" id="makeOffer">${esc(CT().offer)}</button>` : ""}
-        </div>
-        ${x.contact ? `<button type="button" class="btn wide" id="showContact">${esc(t("contact"))}</button><div class="contact" id="contactBox" hidden></div>` : ""}
-        <a class="note" href="#report" id="reportThis">${esc(t("reportThis"))}</a>`;
-      if ($("reportThis")) $("reportThis").onclick = (e) => { e.preventDefault(); dlg.close(); if (window.BZReport) window.BZReport("Listing " + x.id + ": " + String(x.title || "").slice(0, 80)); };
-      if ($("showContact")) $("showContact").onclick = () => { const b = $("contactBox"); b.textContent = x.contact || ""; b.hidden = false; $("showContact").hidden = true; };
-      const chat = (o) => { if (!window.BZChat) { toast("…"); return; } dlg.close(); window.BZChat.start(x, o); };
-      $("msgSeller").onclick = () => chat({});
-      $("askAvail").onclick = () => chat({ text: CT().ask });
-      if ($("makeOffer")) $("makeOffer").onclick = () => chat({ offer: true });
-      if (x.photoCount > 0) loadPhotos(x).then((ph) => { if (ph.length && $("lPhotos")) $("lPhotos").innerHTML = ph.map((u) => `<img src="${esc(u)}" alt="">`).join(""); });
-    }
-    dlg.showModal();
-    store.set("recent", [key, ...store.get("recent", []).filter((k) => k !== key)].slice(0, 20));
+    document.querySelectorAll("#cats .chip").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === S.cat));
   }
 
   /* ---------- country dialog ---------- */
@@ -339,43 +217,14 @@
   function setCountry(code) {
     S.country = code; store.set("country", code);
     const u = new URL(location.href); u.searchParams.set("country", code); history.replaceState(null, "", u);
-    applyText(); render(); reloadListings();
+    applyText(); render();
     document.dispatchEvent(new CustomEvent("bz:change"));
     if (window.BZTheme) window.BZTheme.apply(code);
   }
 
-  /* ---------- sell flow (AI, in sell.js) ---------- */
-  const openSell = () => { if (window.BZSell) window.BZSell.open(); else toast(t("opening")); };
+  /* ---------- selling happens on the market page ---------- */
+  const openSell = () => { if (window.BZSell) window.BZSell.open(); else if (PAGE === "home") location.href = "/market/?sell=1"; else toast(t("opening")); };
 
-  /* ---------- listings from Firestore (public REST, no SDK) ---------- */
-  const FB = CFG.firebase || {};
-  const FS = `https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
-  const val = (v) => v == null ? null : "stringValue" in v ? v.stringValue : "integerValue" in v ? Number(v.integerValue) : "doubleValue" in v ? v.doubleValue
-    : "booleanValue" in v ? v.booleanValue : "timestampValue" in v ? new Date(v.timestampValue) : "arrayValue" in v ? (v.arrayValue.values || []).map(val)
-    : "mapValue" in v ? obj(v.mapValue.fields || {}) : null;
-  const obj = (f) => Object.fromEntries(Object.entries(f).map(([k, v]) => [k, val(v)]));
-  async function fetchListings(code) {
-    if (!FB.projectId) return [];
-    const body = { structuredQuery: { from: [{ collectionId: "listings" }], where: { compositeFilter: { op: "AND", filters: [
-      { fieldFilter: { field: { fieldPath: "country" }, op: "EQUAL", value: { stringValue: code } } },
-      { fieldFilter: { field: { fieldPath: "status" }, op: "EQUAL", value: { stringValue: "live" } } }] } }, limit: 300 } };
-    try {
-      const r = await fetch(`${FS}:runQuery?key=${FB.apiKey}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-      const rows = r.ok ? await r.json() : [];
-      return rows.filter((x) => x.document).map((x) => { const d = obj(x.document.fields || {}); d.id = x.document.name.split("/").pop(); d.created = d.createdAt instanceof Date ? d.createdAt : null; d.date = d.created ? d.created.toISOString() : ""; return d; });
-    } catch { return []; }
-  }
-  async function loadPhotos(x) {
-    try {
-      const r = await fetch(`${FS}/listings/${encodeURIComponent(x.id)}/photos?key=${FB.apiKey}`);
-      const j = r.ok ? await r.json() : {};
-      return (j.documents || []).map((d) => safeImg(obj(d.fields || {}).data)).filter(Boolean);
-    } catch { return []; }
-  }
-  async function reloadListings(openId) {
-    S.listings = await fetchListings(S.country); render();
-    if (openId) { document.getElementById("local").scrollIntoView({ behavior: "smooth" }); if (S.listings.some((l) => l.id === openId)) openItem("l:" + openId); }
-  }
   // Shared category + search filter for the other sections (Best sellers, Deals).
   const CAT_MAP = { gaming: "tech", kitchen: "home", garden: "home", pets: "home", toys: "kids", health: "other", travel: "other" };
   const CAT_WORDS = [
@@ -396,19 +245,20 @@
   };
   const passes = (text, hint) => (S.cat === "all" || catOf(text, hint) === S.cat) && matches(String(text || ""));
 
-  // The deals feed, or people's listings for kinds that stores don't sell (real estate, services).
-  const toFeed = () => document.getElementById($("picks").hidden ? "local" : "picks").scrollIntoView({ behavior: "smooth" });
+  const toFeed = () => { const el = $("picks") || $("market"); if (el) el.scrollIntoView({ behavior: "smooth" }); };
 
-  window.BZAPP = { country, t, reloadListings, cat: () => S.cat, query: () => S.q, catOf, passes, listing: (id) => S.listings.find((l) => l.id === id),
+  window.BZAPP = { page: PAGE, country, currencyOf: (code) => (COUNTRIES.find((c) => c.code === code) || {}).cur || "USD", t, cat: () => S.cat, query: () => S.q, catOf, passes,
+    ui: { esc, svg, safeImg, money, cName, flagImg, locale, toast, HEART, CATS, CAT_COLOR, countries: () => COUNTRIES.map((c) => ({ code: c.code, name: cName(c.code) })).sort((a, b) => a.name.localeCompare(b.name, S.lang)) },
+    reloadListings: (id) => window.BZMarket && window.BZMarket.reload(id), listing: (id) => (window.BZMarket ? window.BZMarket.get(id) : null),
     getSaved: () => [...S.saved],
     isSaved: (k) => S.saved.has(k),
     savedOnly: () => S.savedOnly,
     setSaved: (arr) => { S.saved = new Set(arr); store.set("saved", arr); render(); },
-    showSaved: () => { S.savedOnly = true; render(); toast(t("savedOnly")); toFeed(); } };
+    showSaved: () => { if (PAGE === "store") { location.href = "/market/?saved=1"; return; } S.savedOnly = true; render(); toast(t("savedOnly")); toFeed(); } };
 
   /* ---------- events ---------- */
   document.addEventListener("click", (e) => {
-    const el = e.target.closest("[data-open],[data-save],[data-cat],button[data-country],[data-close]");
+    const el = e.target.closest("[data-save],[data-cat],button[data-country],[data-close]");
     if (!el) return;
     const d = el.dataset;
     if (d.save) {
@@ -416,8 +266,7 @@
       if (S.saved.has(d.save)) { S.saved.delete(d.save); toast(t("removedSave")); } else { S.saved.add(d.save); toast(t("addedSave")); }
       store.set("saved", [...S.saved]); render();
       window.BZAccount && window.BZAccount.savedChanged([...S.saved]);
-    } else if (d.open) openItem(d.open);
-    else if (d.cat) { S.cat = d.cat; $("catSel").value = d.cat; render(); toFeed(); }
+    } else if (d.cat) { S.cat = d.cat; $("catSel").value = d.cat; render(); toFeed(); }
     else if (d.country) { setCountry(d.country); $("countryDlg").close(); }
     else if (d.close !== undefined) el.closest("dialog").close();
   });
@@ -425,25 +274,18 @@
   $("countryBtn").addEventListener("click", () => { $("countrySearch").value = ""; renderCountries(); $("countryDlg").showModal(); $("countrySearch").focus(); });
   $("countrySearch").addEventListener("input", renderCountries);
   $("lang").addEventListener("change", (e) => { S.lang = e.target.value; store.set("lang", S.lang); applyText(); render(); document.dispatchEvent(new CustomEvent("bz:change")); });
-  $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.q = $("q").value.trim(); S.cat = $("catSel").value; render(); toFeed(); });
-  $("q").addEventListener("input", () => { S.q = $("q").value.trim(); render(); });
-  $("catSel").addEventListener("change", () => { S.cat = $("catSel").value; render(); toFeed(); });
-  $("fCond").addEventListener("change", (e) => { S.cond = e.target.value; render(); });
-  $("fMin").addEventListener("input", (e) => { S.min = e.target.value; render(); });
-  $("fMax").addEventListener("input", (e) => { S.max = e.target.value; render(); });
-  $("fSort").addEventListener("change", (e) => { S.sort = e.target.value; render(); });
-  $("savedBtn").addEventListener("click", () => { S.savedOnly = !S.savedOnly; if (S.savedOnly) toast(t("savedOnly")); render(); if (S.savedOnly) toFeed(); });
-  ["sellBtn", "heroSell", "emptySell"].forEach((id) => $(id).addEventListener("click", openSell));
+  $("searchForm").addEventListener("submit", (e) => { e.preventDefault(); S.q = $("q").value.trim(); S.cat = $("catSel").value; if (PAGE === "store") { location.href = `/market/?q=${encodeURIComponent(S.q)}&cat=${S.cat}`; return; } render(); toFeed(); });
+  $("q").addEventListener("input", () => { if (PAGE === "store") return; S.q = $("q").value.trim(); render(); });
+  $("catSel").addEventListener("change", () => { S.cat = $("catSel").value; if (PAGE !== "store") { render(); toFeed(); } });
+  $("savedBtn").addEventListener("click", () => { if (PAGE === "store") { location.href = "/market/?saved=1"; return; } S.savedOnly = !S.savedOnly; if (S.savedOnly) toast(t("savedOnly")); render(); if (S.savedOnly) toFeed(); });
+  document.addEventListener("click", (e) => { if (e.target.closest("#sellBtn,[data-sell]")) openSell(); });
 
   /* ---------- boot ---------- */
+  if (S.q) $("q").value = S.q;
+  if (new URLSearchParams(location.search).get("saved")) S.savedOnly = true;
   applyText(); render();
-  const getJSON = (u) => fetch(u, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).catch(() => []);
   if (window.BZTheme) window.BZTheme.apply(S.country);
-  Promise.all([getJSON("data/products.json"), fetchListings(S.country), window.BZShops ? window.BZShops.ready : null, window.BZ && window.BZ.affReady]).then(([p, l]) => {
-    S.products = Array.isArray(p) ? p : [];
-    S.listings = Array.isArray(l) ? l : [];
-    render();
-  });
+  document.querySelectorAll("[data-tab]").forEach((a) => { if (a.closest(".sitetabs")) a.setAttribute("aria-current", (a.dataset.tab === "home") === (PAGE === "home") ? "page" : "false"); });
 })();
 
 /* Scrolling bars (categories, seasonal strip): left/right arrows when the items don't fit, mouse-wheel and drag scrolling. */
