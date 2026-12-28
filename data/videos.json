@@ -1,6 +1,64 @@
 {
  "videos": [
   {
+   "id": "1005010513544564",
+   "title": "X8 Brushless Turbo Jet Fan Blower 150000RPM Powerful Electric Air Blower Vacuum Dust Cleaner Portable Dust Cle",
+   "name": "X8 Brushless Turbo Jet Fan Blower 150000RPM Powerful Electric",
+   "price": 8.19,
+   "was": 35.81,
+   "img": "S6e9d53c8c3af479c9d7d16c0de201319z.jpg",
+   "lyrics": "Ba-zar-di-no, ciao ciao ciao! / Turbo jet fan, small and keen, / Blows the dust and keeps it clean! / Portable blower, vacuum too, / Bazardino picked it for you!",
+   "sold": 9666,
+   "ships": [
+    "US",
+    "CA",
+    "MX",
+    "AR",
+    "CL",
+    "GB",
+    "IE",
+    "FR",
+    "BE",
+    "NL",
+    "LU",
+    "CH",
+    "DE",
+    "AT",
+    "ES",
+    "PT",
+    "IT",
+    "PL",
+    "SE",
+    "DZ",
+    "MA",
+    "TN",
+    "SA",
+    "AE",
+    "QA",
+    "KW",
+    "SN",
+    "CI",
+    "CM",
+    "NG",
+    "GH",
+    "KE",
+    "ZA",
+    "PK",
+    "JP",
+    "KR",
+    "SG",
+    "MY",
+    "PH",
+    "AU",
+    "NZ"
+   ],
+   "store": "aliexpress",
+   "url": "https://www.aliexpress.com/item/1005010513544564.html",
+   "video": "/assets/videos/1005010513544564.mp4",
+   "poster": "/assets/videos/1005010513544564.jpg",
+   "date": "2026-12-28"
+  },
+  {
    "id": "1005012499001058",
    "title": "M-VAVE（SK15）FM-1 Synthesizer, Portable Handheld Sound Source, 128 Presets, Built-in Speaker, Battery Powered",
    "name": "M-VAVE（SK15）FM-1 Synthesizer",
@@ -119,5 +177,5 @@
    "date": "2026-12-20"
   }
  ],
- "updated": "2026-12-21T19:43:41.432Z"
+ "updated": "2026-12-28T18:50:26.040Z"
 }
